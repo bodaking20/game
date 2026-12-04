@@ -1,11 +1,46 @@
-<div align="center">
+# ☕ قهوة المعلم (Qahwet El-Moallem)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+لعبة محاكاة وإدارة قهوة مصرية أصيلة تعمل على الويب (PWA أوفلاين) وعلى أندرويد (APK).
 
-  <h1>Built with AI Studio</h2>
+---
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## 📱 إزاي تجرّب اللعبة على تليفونك
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+### 1) رابط اللعب المباشر (GitHub Pages)
+بعد رفع المشروع وتفعيل GitHub Pages، افتح الرابط ده من تليفونك:
 
-</div>
+`https://<YOUR_GITHUB_USERNAME>.github.io/qahwet-el-moallem/`
+
+*(بدّل `<YOUR_GITHUB_USERNAME>` باسم حسابك على GitHub)*
+
+---
+
+### 2) تثبيت اللعبة على الشاشة الرئيسية (PWA — تشتغل أوفلاين)
+- **على أندرويد (Chrome):**
+  1. افتح رابط اللعبة.
+  2. اضغط زر **«ثبّت اللعبة على الموبايل»** اللي بيظهر في شاشة البداية أو جوه الإعدادات (أو من قائمة المتصفح `⋮` ← **إضافة إلى الشاشة الرئيسية / Install app**).
+  3. بعد كل تحديث ترفعه على `main`، هتظهرلك رسالة **«فيه تحديث جديد للعبة!»** جوه اللعبة — اضغط **«تحديث الآن»** عشان تجيب آخر نسخة فوراً.
+- **على آيفون (Safari):**
+  1. افتح الرابط في متصفح Safari.
+  2. اضغط زر **المشاركة (Share)** ← **إضافة إلى الشاشة الرئيسية (Add to Home Screen)**.
+
+---
+
+### 3) تحميل وتثبيت ملف الأندرويد (APK)
+1. من صفحة الريبو على GitHub، افتح تبويب **Actions** ← **Build Android Debug APK (Capacitor)** ← اضغط **Run workflow** (أو ارفع Tag زي `v1.0.0`).
+2. بعد ما البناء يخلص (حوالي 3–5 دقايق)، افتح صفحة **Releases** في الريبو ونزّل ملف:
+   `qahwet-el-moallem-debug.apk`
+3. افتح الملف من التنزيلات على تليفونك، ولو طلب إذن أمان فعّل:
+   **الإعدادات ← التطبيقات ← تثبيت التطبيقات غير المعروفة (Install unknown apps)** للمتصفح أو مدير الملفات، وبعدها اضغط **تثبيت (Install)**.
+
+---
+
+## 🛠️ أوامر التطوير والاختبار
+
+```bash
+npm install        # تثبيت الحزم
+npm run dev        # تشغيل محلي على المنفذ 3000
+npm run build      # بناء نسخة الإنتاج
+npm test           # تشغيل اختبارات الوحدة (Unit Tests)
+npm run lint       # فحص TypeScript
+```

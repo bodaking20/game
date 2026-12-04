@@ -1,0 +1,55 @@
+{
+  "maxAdsPerHour": 6,
+  "cooldownSeconds": 45,
+  "previewDurationSeconds": 3,
+  "placements": {
+    "double_celebrity_tip": {
+      "id": "double_celebrity_tip",
+      "title": "ضاعف بقشيش الضيف المشهور ×٢",
+      "description": "شوف إعلان قصير بموافقتك وخد ضعف بقشيش الضيف المشهور فوراً!",
+      "rewardLabel": "×٢ بقشيش"
+    },
+    "summon_rare_celebrity": {
+      "id": "summon_rare_celebrity",
+      "title": "استدعي ضيف نادر بدري",
+      "description": "شوف إعلان قصير بموافقتك وعجّل بزيارة ضيف مشهور نادر للقهوة دلوقتي!",
+      "rewardLabel": "زيارة فورية"
+    },
+    "retry_decision": {
+      "id": "retry_decision",
+      "title": "إعادة محاولة القرار",
+      "description": "جرّب اختيار تاني في الحدث الاقتصادي بموافقتك.",
+      "rewardLabel": "محاولة تانية"
+    },
+    "double_season_points": {
+      "id": "double_season_points",
+      "title": "ضاعف نقاط الموسم",
+      "description": "ضاعف نقاط Season Pass للمهمة دي.",
+      "rewardLabel": "×٢ نقاط"
+    },
+    "complete_board_order": {
+      "id": "complete_board_order",
+      "title": "كمّل طلب لوحة الحي",
+      "description": "كمّل الطلب الصعب في لوحة الجيران فوراً.",
+      "rewardLabel": "إكمال فوري"
+    },
+    "double_contract_reward": {
+      "id": "double_contract_reward",
+      "title": "ضاعف مكافأة عقد التوريد",
+      "description": "ضاعف مكافأة العقد الأسبوعي عند التسليم.",
+      "rewardLabel": "×٢ مكافأة"
+    },
+    "double_rush_stars": {
+      "id": "double_rush_stars",
+      "title": "ضاعف مكافأة المطبخ السري",
+      "description": "ضاعف مكافأة نجوم جولة المطبخ السري.",
+      "rewardLabel": "×٢ مكافأة"
+    },
+    "free_antique_crate": {
+      "id": "free_antique_crate",
+      "title": "صندوق تحف مجاني من العتبة",
+      "description": "شوف إعلان قصير بموافقتك وافتح صندوق تحف مجاني بفرصة عالية للنادر والملحمي!",
+      "rewardLabel": "صندوق مجاني"
+    }
+  }
+}

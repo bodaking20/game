@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "sequences": [
+    {
+      "id": "opening",
+      "kind": "opening",
+      "title": "البداية: وصية الحاج عبد الحميد",
+      "subtitle": "من مفتاح قهوة قديمة لقلب الحي كله",
+      "musicTrack": "tarab",
+      "panels": [
+        {
+          "id": "open_1",
+          "imageUrl": "/assets/storyboard/inheritance.jpg",
+          "kenBurns": "zoom-in",
+          "speaker": "الراوي",
+          "speakerTitle": "ليلة هادية في إمبابة",
+          "dialogue": "بعد أربعين سنة من الكرم والجدعنة، رحل الحاج عبد الحميد وترك القهوة ساكتة، والشارع كله حزين على غياب صوته.",
+          "durationMs": 5600
+        },
+        {
+          "id": "open_2",
+          "imageUrl": "/assets/storyboard/inheritance.jpg",
+          "kenBurns": "pan-left",
+          "speaker": "عم سعيد البقال",
+          "speakerTitle": "دفتر الديون",
+          "dialogue": "الحق يتقال يا ابني... الحاج ساب لك المحل واسمه الكبير، بس كمان ساب دفتر ديون متراكم بـ ٢٬٠٠٠ جنيه للموردين والحي.",
+          "durationMs": 5800
+        },
+        {
+          "id": "open_3",
+          "imageUrl": "/assets/storyboard/inheritance.jpg",
+          "kenBurns": "zoom-out",
+          "speaker": "المعلم",
+          "speakerTitle": "مفتاح القهوة",
+          "dialogue": "مفتاح قهوة عمي في إيدي دلوقتي... مش هبيعها ومش هقفلها. هسدّ كل مليم وأرجّع للقهوة هيبتها وسط القاهرة كلها.",
+          "durationMs": 5600
+        },
+        {
+          "id": "open_4",
+          "imageUrl": "/assets/storyboard/first_tea.jpg",
+          "kenBurns": "zoom-in",
+          "speaker": "المعلم",
+          "speakerTitle": "أول نصبة شاي",
+          "dialogue": "مع أول خيط فجر، ولّعنا الفحم ولمّعنا السماور النحاس، وطلعت ريحة الشاي الكشري بالنعناع في الشارع من تاني.",
+          "durationMs": 5600
+        },
+        {
+          "id": "open_5",
+          "imageUrl": "/assets/storyboard/first_tea.jpg",
+          "kenBurns": "pan-right",
+          "speaker": "الواد بليغ",
+          "speakerTitle": "أول زبون",
+          "dialogue": "يا معلم! أول زبون دخل وبيطلب شاي مظبوط في الخمسينة... إيدي بتترعش شوية بس هنعملها بأصولها!",
+          "durationMs": 5400
+        },
+        {
+          "id": "open_6",
+          "imageUrl": "/assets/storyboard/neighborhood.jpg",
+          "kenBurns": "pan-left",
+          "speaker": "أهل الحي",
+          "speakerTitle": "لمة الجدعان",
+          "dialogue": "واحد ورا التاني، أهل الحتة رجعوا يقعدوا ع البامبو، الدومينو رنّ على الطربيزة، والنور رجع ينوّر الشارع كله.",
+          "durationMs": 5800
+        },
+        {
+          "id": "open_7",
+          "imageUrl": "/assets/storyboard/celebration.jpg",
+          "kenBurns": "zoom-out",
+          "speaker": "المعلم",
+          "speakerTitle": "الطريق للإمبراطورية",
+          "dialogue": "النهاردة بنبدأ بـ ٣ طربيزات في إمبابة... وبكرة اسم «قهوة المعلم» هيملى كل أحياء القاهرة. توكلنا على الله!",
+          "durationMs": 5800
+        }
+      ]
+    },
+    {
+      "id": "ch1_intro",
+      "kind": "chapter_intro",
+      "chapterId": 1,
+      "title": "الفصل الأول: البداية من الصفر",
+      "subtitle": "سدّ الدين وبداية الشهرة في إمبابة",
+      "musicTrack": "tarab",
+      "panels": [
+        {
+          "id": "ch1_i1",
+          "imageUrl": "/assets/storyboard/inheritance.jpg",
+          "kenBurns": "zoom-in",
+          "speaker": "المعلم",
+          "speakerTitle": "الفصل الأول",
+          "dialogue": "أول مهمة قدامنا: نخدم أول ١٠٠ زبون بإخلاص، نرفع سمعة القهوة، ونسدّ دين الحاج عبد الحميد عشان نبدأ على نضافة.",
+          "durationMs": 5500
+        },
+        {
+          "id": "ch1_i2",
+          "imageUrl": "/assets/storyboard/first_tea.jpg",
+          "kenBurns": "pan-right",
+          "speaker": "حمادة الصبي",
+          "speakerTitle": "الطاقم جاهز",
+          "dialogue": "أنا جاهز بالصينية يا معلم! لو بليغ غلط في أي سكر ناديني فوراً وهلحق الزبون قبل ما يزعل.",
+          "durationMs": 5200
+        }
+      ]
+    },
+    {
+      "id": "ch1_outro",
+      "kind": "chapter_outro",
+      "chapterId": 1,
+      "title": "ختام الفصل الأول: خالصين يا حاج!",
+      "subtitle": "الدين اتسدّ والشارع بيشهد بنجاحك",
+      "musicTrack": "lotus",
+      "panels": [
+        {
+          "id": "ch1_o1",
+          "imageUrl": "/assets/storyboard/neighborhood.jpg",
+          "kenBurns": "zoom-out",
+          "speaker": "عم سعيد البقال",
+          "speakerTitle": "إمبابة فرحانة",
+          "dialogue": "شرّفت عمك يا معلم! الدين خلص والقهوة بقت عامرة ليل نهار، دلوقتي وقت التوسع الحقيقي.",
+          "durationMs": 5500
+        },
+        {
+          "id": "ch1_o2",
+          "imageUrl": "/assets/storyboard/celebration.jpg",
+          "kenBurns": "pan-left",
+          "speaker": "المعلم",
+          "speakerTitle": "الخطوة الجاية",
+          "dialogue": "الناس بتسأل على ركن الشيشة والرصيف... جهزوا نفسكم للفصل التاني!",
+          "durationMs": 5200
+        }
+      ]
+    },
+    {
+      "id": "ch2_intro",
+      "kind": "chapter_intro",
+      "chapterId": 2,
+      "title": "الفصل الثاني: التوسع والشيشة",
+      "subtitle": "رخصة الحي وركن الفحم المولع",
+      "musicTrack": "tarab",
+      "panels": [
+        {
+          "id": "ch2_i1",
+          "imageUrl": "/assets/storyboard/neighborhood.jpg",
+          "kenBurns": "zoom-in",
+          "speaker": "الأستاذ عبد الفتاح",
+          "speakerTitle": "موظف الحي",
+          "dialogue": "القهوة كبرت يا معلم! عايز تفرش ع الرصيف براحتك؟ طلّع الرخصة الرسمية ووسّع محلك بالقانون.",
+          "durationMs": 5500
+        },
+        {
+          "id": "ch2_i2",
+          "imageUrl": "/assets/storyboard/first_tea.jpg",
+          "kenBurns": "pan-left",
+          "speaker": "المعلم",
+          "speakerTitle": "توسع جديد",
+          "dialogue": "هنعيّن ماسك شيشة شاطر، نطلع رخصة الرصيف، ونخلي السهرة عندنا ليها طعم تاني.",
+          "durationMs": 5200
+        }
+      ]
+    },
+    {
+      "id": "ch2_outro",
+      "kind": "chapter_outro",
+      "chapterId": 2,
+      "title": "ختام الفصل الثاني: سيد الشارع",
+      "subtitle": "إمبابة كلها بتقعد عندك",
+      "musicTrack": "lotus",
+      "panels": [
+        {
+          "id": "ch2_o1",
+          "imageUrl": "/assets/storyboard/neighborhood.jpg",
+          "kenBurns": "zoom-out",
+          "speaker": "الأسطى محسن المكوجي",
+          "speakerTitle": "شهادة الجيران",
+          "dialogue": "الشارع كله نور يا معلم! الرخصة متعلقة وريحة الفواكه جايبة الزباين من أول الكوبري.",
+          "durationMs": 5500
+        },
+        {
+          "id": "ch2_o2",
+          "imageUrl": "/assets/storyboard/celebration.jpg",
+          "kenBurns": "pan-right",
+          "speaker": "المعلم",
+          "speakerTitle": "عين على وسط البلد",
+          "dialogue": "جه الوقت نطلع بره الحي ونفتح أول فرع جديد في قلب وسط البلد!",
+          "durationMs": 5200
+        }
+      ]
+    },
+    {
+      "id": "ch3_intro",
+      "kind": "chapter_intro",
+      "chapterId": 3,
+      "title": "الفصل الثالث: غزو وسط البلد",
+      "subtitle": "منافسة الكبار وقهوة المثقفين",
+      "musicTrack": "lotus",
+      "panels": [
+        {
+          "id": "ch3_i1",
+          "imageUrl": "/assets/storyboard/neighborhood.jpg",
+          "kenBurns": "pan-right",
+          "speaker": "المعلم",
+          "speakerTitle": "فرع وسط البلد",
+          "dialogue": "وسط البلد زباينها ذويقة ومنافسينها تقال... لكن القهوة الأصيلة عمرها ما بتخسر.",
+          "durationMs": 5500
+        },
+        {
+          "id": "ch3_i2",
+          "imageUrl": "/assets/storyboard/first_tea.jpg",
+          "kenBurns": "zoom-in",
+          "speaker": "المعلم عرفة",
+          "speakerTitle": "جودة أعلى",
+          "dialogue": "هنطوّر النصبة ونقدّم شيشة فواكه وسحلب بالمكسرات يخلي المثقفين يحكوا عننا.",
+          "durationMs": 5200
+        }
+      ]
+    },
+    {
+      "id": "ch3_outro",
+      "kind": "chapter_outro",
+      "chapterId": 3,
+      "title": "ختام الفصل الثالث: نجم وسط البلد",
+      "subtitle": "المنافسين رفعوا القبعة",
+      "musicTrack": "lotus",
+      "panels": [
+        {
+          "id": "ch3_o1",
+          "imageUrl": "/assets/storyboard/celebration.jpg",
+          "kenBurns": "zoom-in",
+          "speaker": "المعلم",
+          "speakerTitle": "انتصار الجودة",
+          "dialogue": "كسبنا احترام وسط البلد كلها من غير ما ننسى أصلنا! دلوقتي النيل بينادي علينا.",
+          "durationMs": 5500
+        }
+      ]
+    },
+    {
+      "id": "ch4_intro",
+      "kind": "chapter_intro",
+      "chapterId": 4,
+      "title": "الفصل الرابع: على ضفاف النيل",
+      "subtitle": "كورنيش الوراق وزحمة بولاق",
+      "musicTrack": "tarab",
+      "panels": [
+        {
+          "id": "ch4_i1",
+          "imageUrl": "/assets/storyboard/celebration.jpg",
+          "kenBurns": "pan-left",
+          "speaker": "المعلم",
+          "speakerTitle": "توسع السلسلة",
+          "dialogue": "فرع على الكورنيش في الوراق، وفرع للزحمة والماتشات في بولاق... حلم السلسلة بقى حقيقة.",
+          "durationMs": 5500
+        },
+        {
+          "id": "ch4_i2",
+          "imageUrl": "/assets/storyboard/neighborhood.jpg",
+          "kenBurns": "zoom-out",
+          "speaker": "عم رجب الفكهاني",
+          "speakerTitle": "بركة الشغل",
+          "dialogue": "بضاعة الفاكهة والعصاير جاهزة لكل فروعك يا معلم، ربنا يباركلك في رزقك!",
+          "durationMs": 5200
+        }
+      ]
+    },
+    {
+      "id": "ch4_outro",
+      "kind": "chapter_outro",
+      "chapterId": 4,
+      "title": "ختام الفصل الرابع: ملك الكورنيش",
+      "subtitle": "من النيل لقلب القاهرة",
+      "musicTrack": "lotus",
+      "panels": [
+        {
+          "id": "ch4_o1",
+          "imageUrl": "/assets/storyboard/celebration.jpg",
+          "kenBurns": "zoom-out",
+          "speaker": "المعلم",
+          "speakerTitle": "المحطة الأخيرة",
+          "dialogue": "فاضل خطوة واحدة وتبقى إمبراطورية القاهرة كاملة: كافيه الزمالك الفاخر!",
+          "durationMs": 5500
+        }
+      ]
+    },
+    {
+      "id": "ch5_intro",
+      "kind": "chapter_intro",
+      "chapterId": 5,
+      "title": "الفصل الخامس: إمبراطورية القاهرة",
+      "subtitle": "الزمالك وقرار الهوية الكبير",
+      "musicTrack": "lotus",
+      "panels": [
+        {
+          "id": "ch5_i1",
+          "imageUrl": "/assets/storyboard/celebration.jpg",
+          "kenBurns": "zoom-in",
+          "speaker": "المعلم",
+          "speakerTitle": "قمة الحلم",
+          "dialogue": "وصلنا للزمالك! من ٣ طربيزات ودين في إمبابة لأفخم كافيهات القاهرة... بس قدامنا قرار يحدد مصير الاسم.",
+          "durationMs": 5800
+        },
+        {
+          "id": "ch5_i2",
+          "imageUrl": "/assets/storyboard/inheritance.jpg",
+          "kenBurns": "zoom-out",
+          "speaker": "ذكرى الحاج عبد الحميد",
+          "speakerTitle": "الأصل والتجديد",
+          "dialogue": "سواء اخترت الأصالة والتراث أو الكافيه العصري، المهم الزبون يقوم من عندك مبسوط وبيدعي لك.",
+          "durationMs": 5600
+        }
+      ]
+    },
+    {
+      "id": "ch5_outro",
+      "kind": "chapter_outro",
+      "chapterId": 5,
+      "title": "النهاية: أسطورة قهوة المعلم",
+      "subtitle": "اسمك اتكتب في تاريخ القاهرة",
+      "musicTrack": "lotus",
+      "panels": [
+        {
+          "id": "ch5_o1",
+          "imageUrl": "/assets/storyboard/celebration.jpg",
+          "kenBurns": "zoom-in",
+          "speaker": "المعلم",
+          "speakerTitle": "ألف مبروك يا كبير!",
+          "dialogue": "الفوانيس منورة من إمبابة للزمالك، وأهل الحي كلهم فخورين بيك. القهوة عمرها ما هتطفي نورها!",
+          "durationMs": 6000
+        },
+        {
+          "id": "ch5_o2",
+          "imageUrl": "/assets/storyboard/neighborhood.jpg",
+          "kenBurns": "zoom-out",
+          "speaker": "أهل الحي",
+          "speakerTitle": "دايماً عامرة",
+          "dialogue": "تسلم إيدك يا معلم! شاي مظبوط في الخمسينة، والرحلة مكملة مع كل فصل وموسم جديد.",
+          "durationMs": 5800
+        }
+      ]
+    }
+  ]
+}

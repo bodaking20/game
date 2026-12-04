@@ -1,0 +1,74 @@
+{
+  "rooftop": {
+    "unlockCost": 1450,
+    "minReputation": 3.7,
+    "extraTableSlots": 3,
+    "moodBonus": 12,
+    "eveningTipMultiplier": 1.18,
+    "title": "تجهيز جلسة السطح (الروف البلدي)",
+    "description": "حوّل سطح القهوة جنب غية الحمام والخزانات لجلسة ليل تحفة! بتزود ٣ طربيزات فوق السعة، +١٢٪ مود، و+١٨٪ بقشيش بالليل."
+  },
+  "shishaStages": [
+    {
+      "stage": 1,
+      "itemId": "shisha_regular",
+      "label": "المرحلة ١: شيشة بلدي عادية",
+      "minReputation": 3.0,
+      "minShishaMasterLevel": 1,
+      "hint": "افتحها بعد تعيين ماسك الشيشة وسمعة ٣.٠★"
+    },
+    {
+      "stage": 2,
+      "itemId": "shisha_fruit",
+      "label": "المرحلة ٢: شيشة فواكه",
+      "minReputation": 3.7,
+      "minShishaMasterLevel": 2,
+      "hint": "بتحتاج شيشة بلدي مفتوحة + ماسك شيشة مستوى ٢ + سمعة ٣.٧★"
+    },
+    {
+      "stage": 3,
+      "itemId": "shisha_vip",
+      "label": "المرحلة ٣: شيشة فاخرة VIP",
+      "minReputation": 4.3,
+      "minShishaMasterLevel": 3,
+      "hint": "بتحتاج شيشة فواكه مفتوحة + ماسك شيشة مستوى ٣ + سمعة ٤.٣★"
+    }
+  ],
+  "petRewards": {
+    "cat": {
+      "cooldownSeconds": 35,
+      "baseMoney": 45,
+      "reputationDelta": 0.04,
+      "messages": [
+        "مياو! بسبس اتبسطت بالأكل وجابتلك بركة في الرزق!",
+        "القطة البلدي بتتمسّح في رجلك والزباين مبسوطين من حنيتك!",
+        "أكلت القطة — لقيت زبون سابلك بقشيش محترم وهو بيضحك!"
+      ]
+    },
+    "birds": {
+      "cooldownSeconds": 45,
+      "baseMoney": 55,
+      "reputationDelta": 0.05,
+      "messages": [
+        "صوصو! العصافير وحمام السطح غنّوا فوق القهوة وجو الحتة بقى تحفة!",
+        "رميت حب للعصافير — القهوة اتملت بركة وهداوة والزباين زادت!",
+        "حمام السطح رفرَف فوق اليافطة وجابلك رزق حلو يا معلم!"
+      ]
+    }
+  },
+  "prestige": {
+    "minTotalEarned": 3500,
+    "minCompletedChapters": 1,
+    "earningsBonusPerLevel": 0.25,
+    "speedBonusPerLevel": 0.1,
+    "tokenRewardBase": 40,
+    "titles": [
+      "معلم جديد",
+      "معلم أصيل",
+      "كبير الحتة",
+      "شيخ القهاوي",
+      "إمبراطور وسط البلد",
+      "أسطورة القاهرة"
+    ]
+  }
+}

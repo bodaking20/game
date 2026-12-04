@@ -1,0 +1,6 @@
+{
+  "name": "قهوة المعلم — لعبة قهوة مصرية",
+  "description": "لعبة محاكاة وإدارة قهوة مصرية أصيلة بأسلوب Isometric 2.5D مع أرباح أوفلاين، موظفين، شيشة، وشخصيات الحي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

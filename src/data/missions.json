@@ -1,0 +1,275 @@
+{
+  "dailyPool": [
+    {
+      "id": "daily_tea_20",
+      "title": "براد شاي شغال نار",
+      "description": "قدّم ٢٠ كوباية شاي للزباين النهاردة",
+      "metric": "teaServedToday",
+      "target": 20,
+      "rewardMoney": 140,
+      "rewardRep": 0.08,
+      "rewardTokens": 1
+    },
+    {
+      "id": "daily_calm_customer",
+      "title": "الزبون دايماً على حق",
+      "description": "هدّي زبون زعلان ولحق طلبه الغلط",
+      "metric": "mistakesFixedToday",
+      "target": 1,
+      "rewardMoney": 110,
+      "rewardRep": 0.1,
+      "rewardTokens": 1
+    },
+    {
+      "id": "daily_clean_5",
+      "title": "القهوة بتبرق",
+      "description": "خلّي عامل الأرضية ينضّف القهوة ٥ مرات",
+      "metric": "floorCleansToday",
+      "target": 5,
+      "rewardMoney": 100,
+      "rewardRep": 0.06,
+      "rewardTokens": 1
+    },
+    {
+      "id": "daily_orders_15",
+      "title": "شغل عالي يا معلم",
+      "description": "قدّم ١٥ طلب مظبوط النهاردة",
+      "metric": "ordersServedToday",
+      "target": 15,
+      "rewardMoney": 130,
+      "rewardRep": 0.07,
+      "rewardTokens": 1
+    },
+    {
+      "id": "daily_coffee_6",
+      "title": "ريحة البن في الشارع",
+      "description": "قدّم ٦ فنجان قهوة تركي النهاردة",
+      "metric": "coffeeServedToday",
+      "target": 6,
+      "rewardMoney": 120,
+      "rewardRep": 0.06,
+      "rewardTokens": 1
+    },
+    {
+      "id": "daily_earn_250",
+      "title": "إيراد حلو للخزنة",
+      "description": "اجمع ٢٥٠ ج من الطلبات النهاردة",
+      "metric": "moneyEarnedToday",
+      "target": 250,
+      "rewardMoney": 150,
+      "rewardRep": 0.08,
+      "rewardTokens": 2
+    }
+  ],
+  "weeklyMissions": [
+    {
+      "id": "weekly_5stars_7days",
+      "title": "أسبوع خمس نجوم",
+      "description": "حقق تقييم ٥ نجوم لمدة ٧ أيام (كل يوم تقييمك ٤.٨+ بيتحسب)",
+      "metric": "fiveStarDaysThisWeek",
+      "target": 7,
+      "rewardMoney": 750,
+      "rewardRep": 0.25,
+      "rewardTokens": 8
+    },
+    {
+      "id": "weekly_unlock_drink",
+      "title": "منيو متجدد",
+      "description": "افتح مشروب أو صنف جديد في المنيو الأسبوع ده",
+      "metric": "menuUnlockedThisWeek",
+      "target": 1,
+      "rewardMoney": 420,
+      "rewardRep": 0.15,
+      "rewardTokens": 5
+    },
+    {
+      "id": "weekly_serve_80",
+      "title": "القهوة ما بتفضاش",
+      "description": "قدّم ٨٠ طلب للزباين خلال الأسبوع",
+      "metric": "ordersServedThisWeek",
+      "target": 80,
+      "rewardMoney": 520,
+      "rewardRep": 0.18,
+      "rewardTokens": 6
+    }
+  ],
+  "storyQuests": [
+    {
+      "id": "story_debt_repay",
+      "chapterId": 1,
+      "npcId": "hajj",
+      "title": "سدّ دين الحاج عبد الحميد",
+      "description": "اسدّد دين القهوة (٦٠٠ ج) من تاب القصة عشان المحل يرجع يقف على رجليه",
+      "metric": "debtPaidAmount",
+      "target": 600,
+      "rewardMoney": 200,
+      "rewardRep": 0.15,
+      "rewardTokens": 3
+    },
+    {
+      "id": "story_grocer_recharge",
+      "chapterId": 2,
+      "npcId": "grocer",
+      "title": "كارت شحن عم سعيد البقال",
+      "description": "عم سعيد عايز يشغّل كارت شحن في البقالة؛ ساعده بـ ٢٠٠ ج من تاب الحي وقدّم ٨ شاي",
+      "metric": "grocerRechargeHelped",
+      "target": 1,
+      "costMoney": 200,
+      "rewardMoney": 380,
+      "rewardRep": 0.22,
+      "rewardTokens": 4
+    },
+    {
+      "id": "story_fruiterer_lemons",
+      "chapterId": 2,
+      "npcId": "fruiterer",
+      "title": "اتفاق الليمون مع الفكهاني",
+      "description": "افتح العصاير الساقعة أو قدّم ١٥ طلب عشان تتفق مع المعلم حسن على توريد طازة",
+      "metric": "totalServed",
+      "target": 25,
+      "rewardMoney": 260,
+      "rewardRep": 0.15,
+      "rewardTokens": 3
+    },
+    {
+      "id": "story_rival_quality",
+      "chapterId": 3,
+      "npcId": "neighbor",
+      "title": "الرد بالشغل على الكافيه الفخم",
+      "description": "هدّي ٣ زباين زعلانين وطوّر النصبة عشان تثبت إن خدمتك أحسن من المنافس",
+      "metric": "totalMistakesFixed",
+      "target": 3,
+      "rewardMoney": 450,
+      "rewardRep": 0.2,
+      "rewardTokens": 5
+    },
+    {
+      "id": "story_downtown_open",
+      "chapterId": 4,
+      "npcId": "inspector",
+      "title": "رخصة وافتتاح وسط البلد",
+      "description": "افتح فرع وسط البلد من خريطة القاهرة عشان تبدأ التوسع الحقيقي",
+      "metric": "downtownUnlocked",
+      "target": 1,
+      "rewardMoney": 700,
+      "rewardRep": 0.25,
+      "rewardTokens": 8
+    }
+  ],
+  "emergencyPool": [
+    {
+      "id": "emg_power_cut",
+      "title": "انقطاع كهربا مفاجئ!",
+      "description": "النور قطع في الحتة! خلّص ٤ طلبات على نور الفوانيس قبل ما الزباين يمشوا",
+      "metric": "ordersDelta",
+      "target": 4,
+      "durationSeconds": 45,
+      "rewardMoney": 220,
+      "rewardRep": 0.14,
+      "rewardTokens": 2,
+      "penaltyRep": -0.1,
+      "trafficBoost": 0.9
+    },
+    {
+      "id": "emg_ahly_match",
+      "title": "ماتش للأهلي شغال!",
+      "description": "الشارع كله جاي يتفرج على الماتش! قدّم ٦ طلبات قبل صفارة النهاية",
+      "metric": "ordersDelta",
+      "target": 6,
+      "durationSeconds": 50,
+      "rewardMoney": 310,
+      "rewardRep": 0.18,
+      "rewardTokens": 3,
+      "penaltyRep": -0.06,
+      "trafficBoost": 1.45
+    },
+    {
+      "id": "emg_vip_visit",
+      "title": "زبون مهم جاي القهوة!",
+      "description": "فنان كبير معدي على الحتة! قدّم ٣ طلبات ولحق أي غلطة بسرعة",
+      "metric": "ordersDelta",
+      "target": 3,
+      "durationSeconds": 40,
+      "rewardMoney": 280,
+      "rewardRep": 0.22,
+      "rewardTokens": 3,
+      "penaltyRep": -0.12,
+      "trafficBoost": 1.15
+    },
+    {
+      "id": "emg_clean_campaign",
+      "title": "حملة نظافة من الحي!",
+      "description": "عربية التفتيش في الشارع! خلّي عامل الأرضية ينضف مرتين أو وصل النظافة ٨٥٪",
+      "metric": "cleanlinessOrCleans",
+      "target": 2,
+      "durationSeconds": 45,
+      "rewardMoney": 240,
+      "rewardRep": 0.15,
+      "rewardTokens": 2,
+      "penaltyRep": -0.12,
+      "trafficBoost": 1.0
+    }
+  ],
+  "achievements": [
+    {
+      "id": "ach_first_10_tea",
+      "badge": "🍵",
+      "title": "أول ١٠ شاي",
+      "description": "قدّم ١٠ كوبايات شاي في القهوة",
+      "metric": "totalTeaServed",
+      "target": 10,
+      "rewardMoney": 120,
+      "rewardTokens": 2
+    },
+    {
+      "id": "ach_1000_tea",
+      "badge": "🏆",
+      "title": "أول ألف شاي",
+      "description": "قدّم ١٠٠٠ كوباية شاي على أصوله",
+      "metric": "totalTeaServed",
+      "target": 1000,
+      "rewardMoney": 2500,
+      "rewardTokens": 25
+    },
+    {
+      "id": "ach_shisha_king",
+      "badge": "💨",
+      "title": "ملك الشيشة",
+      "description": "قدّم ٥٠ حجر شيشة للزباين",
+      "metric": "totalShishaServed",
+      "target": 50,
+      "rewardMoney": 900,
+      "rewardTokens": 12
+    },
+    {
+      "id": "ach_5stars_30days",
+      "badge": "⭐",
+      "title": "٥ نجوم ٣٠ يوم",
+      "description": "حافظ على تقييم ٥ نجوم لمدة ٣٠ يوم",
+      "metric": "totalFiveStarDays",
+      "target": 30,
+      "rewardMoney": 3000,
+      "rewardTokens": 30
+    },
+    {
+      "id": "ach_peacemaker",
+      "badge": "🤝",
+      "title": "منقذ الزباين",
+      "description": "هدّي ١٠ زباين زعلانين ولحق طلباتهم",
+      "metric": "totalMistakesFixed",
+      "target": 10,
+      "rewardMoney": 450,
+      "rewardTokens": 6
+    },
+    {
+      "id": "ach_abdelrahman_fan",
+      "badge": "☕",
+      "title": "ظبّط عبدالرحمن",
+      "description": "رضّي الزبون عبدالرحمن ٣ مرات من غير ما يزعل",
+      "metric": "abdelrahmanSatisfied",
+      "target": 3,
+      "rewardMoney": 380,
+      "rewardTokens": 5
+    }
+  ]
+}

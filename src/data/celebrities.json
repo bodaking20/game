@@ -1,0 +1,1137 @@
+{
+  "tvUpgrade": {
+    "cost": 420,
+    "title": "تلفزيون القهوة ٥٥ بوصة",
+    "description": "بيشغّل ماتشات القمة ويجيب المحلل التلفزيوني والمشجع الألتراس ويزود الزباين وقت الماتش!",
+    "moodBonus": 8,
+    "matchTrafficMultiplier": 1.45
+  },
+  "derbyMatch": {
+    "durationSeconds": 110,
+    "cooldownSeconds": 180,
+    "celebritySpawnBoost": 2.4,
+    "redTableLabel": "ترابيزة الحمرا",
+    "whiteTableLabel": "ترابيزة البيضا",
+    "completionRewardMoney": 260,
+    "completionRewardRep": 0.22,
+    "completionRewardTokens": 5,
+    "banterRed": [
+      "القاضية ممكن يا رجالة!",
+      "كوباية شاي تقيل على روح الهداف الأحمر!",
+      "يا عم الكورة في الجون بس الحكم مستعجل!",
+      "النهاردة الفانلة الحمرا هتعمل عظمة!"
+    ],
+    "banterWhite": [
+      "الفن والهندسة في نص الملعب يا معلم!",
+      "قهوة مظبوطة لترابيزة البيضا كلها!",
+      "باصة واحدة من القائد الأبيض تقلب الماتش!",
+      "المتعة كلها عندنا، والملعب لسه طويل!"
+    ]
+  },
+  "visitCooldownSeconds": 75,
+  "visitDurationSeconds": 90,
+  "guests": [
+    {
+      "id": "football_red_striker",
+      "title": "الهداف الأحمر",
+      "category": "football",
+      "categoryLabel": "نجوم الكورة",
+      "rarity": "legendary",
+      "spriteKey": "celeb_red_striker",
+      "shirtColor": "#dc2626",
+      "accentColor": "#fde047",
+      "appearanceConditions": {
+        "minReputation": 3.8,
+        "requiresMatch": true,
+        "requiresTv": true
+      },
+      "conditionHint": "بيظهر وقت ماتش القمة لما يكون عندك تلفزيون وسمعة 3.8★",
+      "entranceScene": {
+        "type": "crowd",
+        "propLabel": "جمهور القهوة متجمع حواليه",
+        "headline": "الهداف الأحمر وصل القهوة!",
+        "description": "نزل من عربيته بهدوء لابس تي شيرت أحمر سادة، والزباين سابت الطاولة وقامت تصفرله وتسلّم عليه."
+      },
+      "favoriteDrink": "tea",
+      "favoriteDrinkLabel": "شاي بالنعناع سكر خفيف (ريجيم رياضي)",
+      "tipAmount": 420,
+      "specialReward": {
+        "type": "boost",
+        "label": "بوست حماس الماتش",
+        "description": "+40% سرعة زباين وبقشيش لمدة 90 ثانية",
+        "value": 90,
+        "autographTitle": "توقيع الهداف الأحمر على كوستر القهوة",
+        "autographStory": "مضى بقلم جاف أزرق وكتب: «الشاي هنا أحلى من جون الدقيقة 90!»"
+      },
+      "dialogues": {
+        "greeting": "مساء الفل يا معلم! جيت أشرب كوباية شاي بعيد عن دوشة التمرين.",
+        "specialOrderLine": "اعملي شاي بنعناع وسكر خفيف... الكوتش لو شاف السكر هيديني لفة جري!",
+        "weirdQuestion": "قولي يا معلم بصراحة، لو شطت ضربة جزاء هنا في الشارع... أجيبها يمين ولا شمال؟",
+        "weirdChoices": [
+          {
+            "label": "في المقص اليمين يا كابتن ومفيش حارس يمسكها!",
+            "reply": "أيوة كده الكلام الصح! إنت دماغك كورة أوي يا معلم!",
+            "bonusTip": 110,
+            "repDelta": 0.14
+          },
+          {
+            "label": "بانينكا في النص على الهدوء، تشلل الأعصاب!",
+            "reply": "ههه يا جريء! دي لو ضاعت الجمهور هيقفل القهوة علينا!",
+            "bonusTip": 75,
+            "repDelta": 0.1
+          }
+        ],
+        "selfieLine": "يلا يا رجالة سيلفي جماعي مع أحلى قهوجي في الحتة!",
+        "farewellLine": "تسلم إيدك يا معلم، الماتش الجاي هجيب الفرقة كلها هنا!"
+      }
+    },
+    {
+      "id": "football_red_keeper",
+      "title": "الحارس الأسطورة الأحمر",
+      "category": "football",
+      "categoryLabel": "نجوم الكورة",
+      "rarity": "legendary",
+      "spriteKey": "celeb_blue_keeper",
+      "shirtColor": "#b91c1c",
+      "accentColor": "#facc15",
+      "appearanceConditions": {
+        "minReputation": 4.0,
+        "requiresMatch": true,
+        "requiresTv": true
+      },
+      "conditionHint": "بيظهر في ليالي ماتش القمة مع تلفزيون وسمعة 4.0★",
+      "entranceScene": {
+        "type": "car",
+        "propLabel": "عربية دفع رباعي فخمة ركنت قدام القهوة",
+        "headline": "الحارس الأسطورة الأحمر نزل الشارع!",
+        "description": "ركن العربية السودا الفخمة ونزل بابتسامة واثقة وجوانتي قديم في إيده، والشارع كله هتف له."
+      },
+      "favoriteDrink": "coffee",
+      "favoriteDrinkLabel": "قهوة تركي سادة (تركيز ١٠٠٪)",
+      "tipAmount": 460,
+      "specialReward": {
+        "type": "gem",
+        "label": "١٢ عملة تميّز + قفاز موقّع",
+        "description": "هدية نادرة من الحارس الأسطورة وتوقيع على صورة تذكارية",
+        "value": 12,
+        "autographTitle": "توقيع الحارس الأسطورة الأحمر",
+        "autographStory": "كتب على المنديل: «زي ما بصُد الكورة، المعلم بيصُد أي طلب غلط!»"
+      },
+      "dialogues": {
+        "greeting": "أهلاً يا معلم! سمعت إن قهوتك هنا عليها حراسة مشددة من كتر الحلاوة.",
+        "specialOrderLine": "فنجان قهوة سادة بوش تقيل... الحارس لازم عينه تبقى في وسط راسه!",
+        "weirdQuestion": "تفتكر الصبي بتاعك لو نزل حارس مرمى، يمسك الصينية ولا يمسك الكورة أحسن؟",
+        "weirdChoices": [
+          {
+            "label": "الصبي ده لو نزل الجون مش هيدخل فيه ولا كوباية شاي!",
+            "reply": "ههه عجبني الدفاع عن طاقمك! روح الفريق أهم حاجة.",
+            "bonusTip": 120,
+            "repDelta": 0.14
+          },
+          {
+            "label": "لا خليه في الصينية أحسن، الجون ده عايز أساطير زيك!",
+            "reply": "الله يكرمك يا معلم، ذوقك عالي زي فنجانك!",
+            "bonusTip": 90,
+            "repDelta": 0.12
+          }
+        ],
+        "selfieLine": "يلا يا شباب، صورة واحدة بتحدي الجوانتي!",
+        "farewellLine": "القهوة دي ليها هيبة يا معلم، أشوفك بعد الماتش الجاي!"
+      }
+    },
+    {
+      "id": "football_white_captain",
+      "title": "القائد الأبيض",
+      "category": "football",
+      "categoryLabel": "نجوم الكورة",
+      "rarity": "legendary",
+      "spriteKey": "celeb_white_striker",
+      "shirtColor": "#f8fafc",
+      "accentColor": "#dc2626",
+      "appearanceConditions": {
+        "minReputation": 3.8,
+        "requiresMatch": true,
+        "requiresTv": true
+      },
+      "conditionHint": "بيظهر وقت ماتش القمة مع تلفزيون وسمعة 3.8★",
+      "entranceScene": {
+        "type": "crowd",
+        "propLabel": "تصفيق وهتاف من ترابيزة البيضا",
+        "headline": "القائد الأبيض شرّف القهوة!",
+        "description": "دخل لابس قميص أبيض أنيق وبنظرة هادية كلها فن وهندسة، والزباين رحبوا بيه بروح رياضية جميلة."
+      },
+      "favoriteDrink": "coffee",
+      "favoriteDrinkLabel": "قهوة مظبوطة على السبرتاية",
+      "tipAmount": 430,
+      "specialReward": {
+        "type": "boost",
+        "label": "بوست فن وهندسة",
+        "description": "+35% بقشيش وسمعة لمدة 90 ثانية",
+        "value": 90,
+        "autographTitle": "توقيع القائد الأبيض",
+        "autographStory": "وقّع على فنجان تذكاري وكتب: «المظبوط فن وهندسة... زي الكورة بالظبط.»"
+      },
+      "dialogues": {
+        "greeting": "مساء الجمال يا معلم، قعدة القهوة البلدي دي مفيش زيها في الدنيا.",
+        "specialOrderLine": "فنجان قهوة مظبوط، ويكون معمول بمزاج عشان الطاسة تصفى.",
+        "weirdQuestion": "إيه أصعب يا معلم: تعمل باصة بين تلات مدافعين ولا ترضي عبدالرحمن في قهوته؟",
+        "weirdChoices": [
+          {
+            "label": "ترضي عبدالرحمن أصعب طبعاً، ده بيعد حبات السكر!",
+            "reply": "ههههه والله عندك حق! ده أصعب من نهائي البطولة!",
+            "bonusTip": 115,
+            "repDelta": 0.14
+          },
+          {
+            "label": "الباصة السحرية بتاعتك يا كابتن محدش يعرف يعملها غيرك!",
+            "reply": "حبيبي يا معلم، الكلام الحلو ده يجيب جون لوحده!",
+            "bonusTip": 95,
+            "repDelta": 0.11
+          }
+        ],
+        "selfieLine": "يلا يا جماعة، ترابيزة الحمرا والبيضا سوا في الصورة دي!",
+        "farewellLine": "أحلى روح رياضية شفتها، لينا قاعدة تانية قريب!"
+      }
+    },
+    {
+      "id": "football_fast_winger",
+      "title": "الجناح السريع",
+      "category": "football",
+      "categoryLabel": "نجوم الكورة",
+      "rarity": "rare",
+      "spriteKey": "celeb_fast_winger",
+      "shirtColor": "#2563eb",
+      "accentColor": "#f8fafc",
+      "appearanceConditions": {
+        "minReputation": 3.4
+      },
+      "conditionHint": "بيظهر لما توصل سمعة 3.4★",
+      "entranceScene": {
+        "type": "car",
+        "propLabel": "عربية سبورت زرقا وقفت بسرعة البرق",
+        "headline": "الجناح السريع وصل في ثانيتين!",
+        "description": "نزل لابس تيشيرت أزرق رياضي وسماعة في ودنه، وجري على أقرب كرسي فاضي قبل ما حد يلحق يرمش."
+      },
+      "favoriteDrink": "cold_drinks",
+      "favoriteDrinkLabel": "ليمون بالنعناع متلج",
+      "tipAmount": 270,
+      "specialReward": {
+        "type": "boost",
+        "label": "بوست سرعة الجناح",
+        "description": "+30% سرعة تحضير ومشي لمدة 75 ثانية",
+        "value": 75,
+        "autographTitle": "توقيع الجناح السريع",
+        "autographStory": "الإمضاء نفسه طالع مايل من كتر السرعة!"
+      },
+      "dialogues": {
+        "greeting": "سريع سريع يا معلم! عندي ١٠ دقايق قبل التمرين.",
+        "specialOrderLine": "ليمون بالنعناع متلج بسرعة الصاروخ عشان النفس يرد!",
+        "weirdQuestion": "مين أسرع: أنا في الهجمة المرتدة ولا الصبي بتاعك وهو شايل الصينية؟",
+        "weirdChoices": [
+          {
+            "label": "الصبي لما بيسمع «واحد شاي عالرصيف» بيكسر حاجز الصوت!",
+            "reply": "ههه خلاص هاخده معايا الجناح الشمال!",
+            "bonusTip": 80,
+            "repDelta": 0.1
+          },
+          {
+            "label": "إنت طبعاً يا كابتن، الكاميرا نفسها بتتعب وهي بتجيبك!",
+            "reply": "تسلم يا معلم! خد البقشيش ده على الطاير!",
+            "bonusTip": 65,
+            "repDelta": 0.08
+          }
+        ],
+        "selfieLine": "يلا سيلفي سريع قبل ما الكوتش يرن!",
+        "farewellLine": "أحلى ليمون شربته! سلام يا معلم!"
+      }
+    },
+    {
+      "id": "football_foreign_coach",
+      "title": "المدرب الأجنبي المشهور",
+      "category": "football",
+      "categoryLabel": "نجوم الكورة",
+      "rarity": "rare",
+      "spriteKey": "celeb_coach",
+      "shirtColor": "#1e3a8a",
+      "accentColor": "#facc15",
+      "appearanceConditions": {
+        "minReputation": 3.7,
+        "requiresTv": true
+      },
+      "conditionHint": "بيظهر لما تجيب تلفزيون وسمعتك توصل 3.7★",
+      "entranceScene": {
+        "type": "bodyguards",
+        "propLabel": "مترجم وبوديجارد ماشيين جنبه",
+        "headline": "الكوتش الأجنبي دخل القهوة!",
+        "description": "داخل بسبورة تكتيك صغيرة في إيده ومترجم بيشرحله يعني إيه «واحد في الخمسينة»، والكل بيبص بانبهار."
+      },
+      "favoriteDrink": "coffee",
+      "favoriteDrinkLabel": "قهوة تركي دبل تكتيك",
+      "tipAmount": 340,
+      "specialReward": {
+        "type": "gem",
+        "label": "٨ عملات تميّز + خطة تكتيكية",
+        "description": "رسم خطة ترتيب الطربيزات 4-3-3 وادّاك جواهر تميّز!",
+        "value": 8,
+        "autographTitle": "توقيع المدرب الأجنبي",
+        "autographStory": "رسم سهمين على ورقة وقال: «Tea 4-3-3, very good!»"
+      },
+      "dialogues": {
+        "greeting": "أهلاً ماي فريند! أنا أحب... «القعدة البلدي» جداً!",
+        "specialOrderLine": "ممكن كوفي... «مظبوط»؟ المترجم قالي دي أحسن تاكتيك هنا!",
+        "weirdQuestion": "إنت بتلعب الطربيزات بتاعتك خطة 4-4-2 ولا ضغط عالي على الرصيف؟",
+        "weirdChoices": [
+          {
+            "label": "ضغط عالي بالصينية وهجمات مرتدة بالشاي السخن يا كوتش!",
+            "reply": "برافو! فيري مودرن تكتيك! أنا مبسوط جداً!",
+            "bonusTip": 100,
+            "repDelta": 0.13
+          },
+          {
+            "label": "دفاع منطقة عند النصبة وتقفيل مساحات عشان مفيش غلطة!",
+            "reply": "مممم... أورجانيزيشن عالي! بحترم الانضباط ده!",
+            "bonusTip": 85,
+            "repDelta": 0.11
+          }
+        ],
+        "selfieLine": "سيلفي ويز ذا بوس أوف ذيس كافيه! تشيييز!",
+        "farewellLine": "شكراً جزيلاً يا معلم... سي يو نيكست ماتش!"
+      }
+    },
+    {
+      "id": "football_famous_referee",
+      "title": "الحكم الدولي المشهور",
+      "category": "football",
+      "categoryLabel": "نجوم الكورة",
+      "rarity": "common",
+      "spriteKey": "celeb_famous_referee",
+      "shirtColor": "#0f172a",
+      "accentColor": "#facc15",
+      "appearanceConditions": {
+        "minReputation": 3.1
+      },
+      "conditionHint": "بيظهر بداية من سمعة 3.1★",
+      "entranceScene": {
+        "type": "crowd",
+        "propLabel": "صفارة خفيفة وضحك من الزباين",
+        "headline": "الحكم الدولي عدّى عالقهوة!",
+        "description": "دخل وهو بيبص في ساعته بتركيز، وكل زبون قاعد على القهوة قاله بهزار: «مفيش فاول علينا يا كابتن!»"
+      },
+      "favoriteDrink": "tea",
+      "favoriteDrinkLabel": "شاي كشري سادة من غير إنذارات",
+      "tipAmount": 195,
+      "specialReward": {
+        "type": "artifact",
+        "label": "كارت أصفر تذكاري موقّع",
+        "description": "توقيع نادر مع بقشيش محترم ورفع سمعة",
+        "value": 1,
+        "autographTitle": "توقيع الحكم الدولي على كارت أصفر",
+        "autographStory": "كتب على الكارت: «إنذار أخير لأي حد يشتكي من قهوة المعلم!»"
+      },
+      "dialogues": {
+        "greeting": "مساء الخير يا معلم، ما تقلقش مش جاي أدي حد كارت أحمر!",
+        "specialOrderLine": "واحد شاي كشري مظبوط، ومش عايز أرجع للفار عشان أعد السكر!",
+        "weirdQuestion": "لو زبون وقع منه الكوباية غصب عنه... أديله إنذار ولا ألعب إتاحة فرصة؟",
+        "weirdChoices": [
+          {
+            "label": "إتاحة فرصة يا كابتن ونجيبله كوباية غيرها على حساب القهوة!",
+            "reply": "يا سلام على الروح الحلوة! قرار تحكيمي ١٠ على ١٠!",
+            "bonusTip": 65,
+            "repDelta": 0.11
+          },
+          {
+            "label": "كارت أصفر تحذيري عشان ياخد باله المرة الجاية!",
+            "reply": "ههه صارم زيي! بس بلاش طرد عشان الزباين متزعلش.",
+            "bonusTip": 50,
+            "repDelta": 0.07
+          }
+        ],
+        "selfieLine": "يلا سيلفي بس مفيش تسلل في الكادر!",
+        "farewellLine": "وقت بدل ضايع لذيذ جداً يا معلم، أشوفك على خير!"
+      }
+    },
+    {
+      "id": "football_tv_analyst",
+      "title": "المحلل التلفزيوني الثرثار",
+      "category": "football",
+      "categoryLabel": "نجوم الكورة",
+      "rarity": "common",
+      "spriteKey": "celeb_tv_analyst",
+      "shirtColor": "#334155",
+      "accentColor": "#38bdf8",
+      "appearanceConditions": {
+        "minReputation": 3.0,
+        "requiresTv": true
+      },
+      "conditionHint": "بيظهر أول ما تركب تلفزيون وسمعتك 3.0★ (وفرصة أعلى وقت الماتش!)",
+      "entranceScene": {
+        "type": "camera_crew",
+        "propLabel": "ميكروفون صغير وكلام ما بيخلصش",
+        "headline": "المحلل الثرثار فتح استوديو تحليلي في القهوة!",
+        "description": "دخل وهو بيتكلم في التليفون بصوت عالي عن «التحولات الهجومية»، وبمجرد ما قعد بدأ يحلل طريقة صب الشاي."
+      },
+      "favoriteDrink": "sahlab",
+      "favoriteDrinkLabel": "سحلب بالمكسرات يطرّي الزور",
+      "tipAmount": 210,
+      "specialReward": {
+        "type": "boost",
+        "label": "بوست كلام الاستوديو",
+        "description": "الزباين اتجمعت تسمعه: +25% زباين لمدة 60 ثانية",
+        "value": 60,
+        "autographTitle": "توقيع المحلل التلفزيوني",
+        "autographStory": "كتب مقال كامل من ٥ سطور عشان بس يوقّع اسمه!"
+      },
+      "dialogues": {
+        "greeting": "بص يا سيدي من الآخر ومن غير ما نطول — رغم إني هطول شوية — قهوتك دي عالمية!",
+        "specialOrderLine": "هاتلي مشروب يطرّي الصوت عشان عندي ٣ ساعات هوا بالليل!",
+        "weirdQuestion": "شايف طريقة مسكة الصبي للصينية؟ ده تحوّل هجومي ولا انتشار عرضي؟",
+        "weirdChoices": [
+          {
+            "label": "ده انتشار عرضي مع سرعة ارتداد للنصبة يا كابتن!",
+            "reply": "الله عليك! إنت لازم تيجي معايا الأستوديو الأسبوع الجاي!",
+            "bonusTip": 75,
+            "repDelta": 0.1
+          },
+          {
+            "label": "يا كابتن اشرب كوبايتك قبل ما تبرد وسيب التحليل لبعدين!",
+            "reply": "هههه عندك حق، حتى مراتي بتقولي نفس الجملة!",
+            "bonusTip": 55,
+            "repDelta": 0.08
+          }
+        ],
+        "selfieLine": "استنى أظبط الجاكيت! يلا سيلفي حصري من قلب الحدث!",
+        "farewellLine": "هتكلم عن قهوتك في البرنامج بالليل... استعد للزحمة!"
+      }
+    },
+    {
+      "id": "football_ultras_fan",
+      "title": "كابو المدرج (المشجع المهووس)",
+      "category": "football",
+      "categoryLabel": "نجوم الكورة",
+      "rarity": "common",
+      "spriteKey": "celeb_ultras_fan",
+      "shirtColor": "#ef4444",
+      "accentColor": "#ffffff",
+      "appearanceConditions": {
+        "minReputation": 3.0,
+        "requiresMatch": true
+      },
+      "conditionHint": "بيظهر بحماس زيادة وقت ماتش القمة!",
+      "entranceScene": {
+        "type": "crowd",
+        "propLabel": "كوفية مشجّع وطبلية حماسية",
+        "headline": "كابو المدرج ولّع القهوة حماس!",
+        "description": "دخل لافف كوفية على رقبته وبيسقف بحماس، وفي ثانية خلى ترابيزة الحمرا وترابيزة البيضا يضحكوا ويهتفوا سوا."
+      },
+      "favoriteDrink": "tea",
+      "favoriteDrinkLabel": "شاي تقيل خمسينة لزوم الهتاف",
+      "tipAmount": 185,
+      "specialReward": {
+        "type": "boost",
+        "label": "بوست حماس المدرج",
+        "description": "المود طار للسما! +30% بقشيش لمدة 60 ثانية",
+        "value": 60,
+        "autographTitle": "توقيع كابو المدرج",
+        "autographStory": "رسم قلب وكورة وكتب: «أحلى مدرج في القاهرة هو قهوة المعلم!»"
+      },
+      "dialogues": {
+        "greeting": "يا معلمممم! فين التلفزيون؟ النهاردة هنهد القهوة تشجيع من غير ما نكسر ولا كوباية!",
+        "specialOrderLine": "شاي تقيل يحرّك الحنجرة عشان الهتاف يوصل لآخر الشارع!",
+        "weirdQuestion": "تسمحلي أعلّي صوت الماتش شوية ولا عم سعيد البقال هيزعل؟",
+        "weirdChoices": [
+          {
+            "label": "علّيه شوية يا عم، عم سعيد نفسه بيتفرج من على باب الدكان!",
+            "reply": "أيوة كده يا معلم! إنت راجل بتفهم في الجو!",
+            "bonusTip": 70,
+            "repDelta": 0.11
+          },
+          {
+            "label": "خليه وسط عشان نسمع المعلق ونحترم الجيران يا بطل!",
+            "reply": "تؤمر يا كبير، الذوق والأخلاق قبل أي حاجة!",
+            "bonusTip": 55,
+            "repDelta": 0.09
+          }
+        ],
+        "selfieLine": "واحد اتنين تلاتة... سيلفي المدرج كله!",
+        "farewellLine": "أحلى ماتش اتفرجت عليه في حياتي، راجعلك الماتش الجاي!"
+      }
+    },
+    {
+      "id": "actor_action_star",
+      "title": "نجم الأكشن",
+      "category": "actors",
+      "categoryLabel": "نجوم التمثيل",
+      "rarity": "legendary",
+      "spriteKey": "celeb_action_star",
+      "shirtColor": "#1c1917",
+      "accentColor": "#f59e0b",
+      "appearanceConditions": {
+        "minReputation": 4.1
+      },
+      "conditionHint": "بيظهر لما توصل سمعة عالية 4.1★",
+      "entranceScene": {
+        "type": "bodyguards",
+        "propLabel": "اتنين بوديجارد ونظارة شمس بالليل",
+        "headline": "نجم الأكشن دخل القهوة بموسيقى تصويرية!",
+        "description": "نزل بنظارة شمس سودا وجاكيت جلد وحوله بوديجارد، وكل اللي في الشارع افتكر إن فيه فيلم بيتصوّر."
+      },
+      "favoriteDrink": "coffee",
+      "favoriteDrinkLabel": "قهوة سادة بتاعت الجدعان",
+      "tipAmount": 480,
+      "specialReward": {
+        "type": "gem",
+        "label": "١٤ عملة تميّز + نظارة تذكارية",
+        "description": "هدية فخمة من نجم الشباك وتوقيع نادر",
+        "value": 14,
+        "autographTitle": "توقيع نجم الأكشن",
+        "autographStory": "كتب بخط عريض: «الشجاعة إنك تعمل قهوة مظبوطة في الزحمة — عاشت إيدك!»"
+      },
+      "dialogues": {
+        "greeting": "ثقة في الله... القهوة دي هتبقى رقم واحد في مصر!",
+        "specialOrderLine": "فنجان قهوة سادة تقيل، ومن غير دوبلير يا معلم!",
+        "weirdQuestion": "في الفيلم الجديد فيه مشهد خناقة في قهوة... تفتكر أعمله هنا ولا الكراسي البامبو غالية عليك؟",
+        "weirdChoices": [
+          {
+            "label": "الكراسي فداك يا نجم، بس المشهد يبقى فيه كوباية شاي من عندنا!",
+            "reply": "ههه يا ابن اللعيبة! دعاية مجانية في السينما... موافق!",
+            "bonusTip": 135,
+            "repDelta": 0.15
+          },
+          {
+            "label": "خليه مشهد صلح على كوبايتين ليمون، الكراسي لسه جديدة!",
+            "reply": "حكيم يا معلم! والصلح خير فعلاً!",
+            "bonusTip": 95,
+            "repDelta": 0.11
+          }
+        ],
+        "selfieLine": "يلا يا بطل... نظرة الأكشن للكاميرا!",
+        "farewellLine": "إنت معلم بجد... أشوفك في العرض الخاص!"
+      }
+    },
+    {
+      "id": "actor_drama_queen",
+      "title": "نجمة الدراما",
+      "category": "actors",
+      "categoryLabel": "نجوم التمثيل",
+      "rarity": "rare",
+      "spriteKey": "celeb_drama_actress",
+      "shirtColor": "#7e22ce",
+      "accentColor": "#f5d0fe",
+      "appearanceConditions": {
+        "minReputation": 3.6
+      },
+      "conditionHint": "بتظهر بداية من سمعة 3.6★",
+      "entranceScene": {
+        "type": "car",
+        "propLabel": "عربية كلاسيك فخمة ونزول هادي",
+        "headline": "نجمة الدراما شرّفت القهوة!",
+        "description": "دخلت بإطلالة راقية وهدوء يخطف العين، وسألت عن أهدى ترابيزة عشان تراجع سكريبت مسلسل رمضان."
+      },
+      "favoriteDrink": "sahlab",
+      "favoriteDrinkLabel": "سحلب بالقرفة والمكسرات",
+      "tipAmount": 320,
+      "specialReward": {
+        "type": "boost",
+        "label": "بوست سحر الدراما",
+        "description": "+30% سمعة ومود للقهوة لمدة 80 ثانية",
+        "value": 80,
+        "autographTitle": "توقيع نجمة الدراما",
+        "autographStory": "كتبت بخط أنيق: «أدفى مشهد في اليوم كان على قهوة المعلم.»"
+      },
+      "dialogues": {
+        "greeting": "مساء الهدوء يا معلم... محتاجة مكان أصيل أقرأ فيه سكريبت الحلقة الأخيرة.",
+        "specialOrderLine": "مج سحلب دافي بقرفة خفيفة... عشان أندمج في الدور!",
+        "weirdQuestion": "تفتكر البطلة في الحلقة ٣٠ تسامح خطيبها ولا تسيبه وتفتح مشروع قهوة؟",
+        "weirdChoices": [
+          {
+            "label": "تفتح مشروع قهوة طبعاً! الشغل الحلال عمره ما بيخذلك!",
+            "reply": "برافو عليك! والله هقترح النهاية دي على المؤلف!",
+            "bonusTip": 95,
+            "repDelta": 0.13
+          },
+          {
+            "label": "تسامحه لو عزمها هنا على شاي بنعناع!",
+            "reply": "ههه رومانسية مصرية أصيلة! عجبتني الفكرة.",
+            "bonusTip": 80,
+            "repDelta": 0.11
+          }
+        ],
+        "selfieLine": "يلا صورة لطيفة عشان الجمهور يعرف المكان التحفة ده!",
+        "farewellLine": "أشكرك جداً يا معلم، المكان هنا فيه طاقة حلوة أوي."
+      }
+    },
+    {
+      "id": "actor_comedy_king",
+      "title": "الممثل الكوميدي",
+      "category": "actors",
+      "categoryLabel": "نجوم التمثيل",
+      "rarity": "common",
+      "spriteKey": "celeb_comedian",
+      "shirtColor": "#ea580c",
+      "accentColor": "#fef08a",
+      "appearanceConditions": {
+        "minReputation": 3.0
+      },
+      "conditionHint": "بيظهر بداية من سمعة 3.0★ — دايماً بيدخل بالضحك!",
+      "entranceScene": {
+        "type": "crowd",
+        "propLabel": "القهوة كلها بتضحك من قبل ما يقعد",
+        "headline": "نجم الكوميديا دخل القهوة وبدأ الإيفيهات!",
+        "description": "أول ما عدّى من الباب قال إيفيه على الكراسي البامبو، والزباين والباريستا ما قدروش يمسكوا نفسهم من الضحك."
+      },
+      "favoriteDrink": "tea",
+      "favoriteDrinkLabel": "شاي بلبن أو شاي بالنعناع — المهم يضحّك!",
+      "tipAmount": 200,
+      "specialReward": {
+        "type": "boost",
+        "label": "بوست الضحكة الحلوة",
+        "description": "زباين مبسوطة على الآخر: +25% بقشيش لمدة 65 ثانية",
+        "value": 65,
+        "autographTitle": "توقيع نجم الكوميديا",
+        "autographStory": "رسم وش بيضحك وكتب: «لو زعلت... تعال اشرب شاي هنا وانسى!»"
+      },
+      "dialogues": {
+        "greeting": "إزيك يا معلم! القهوة دي بتبيع شاي ولا بتبيع سعادة بالجملة؟",
+        "specialOrderLine": "واحد شاي خفيف كده عشان عندي عرض مسرحي ومش عايز أنام على الخشبة!",
+        "weirdQuestion": "هو ليه كل ما أطلب قهوة مظبوطة في أي حتة، السكر بيزعل ويمشي؟",
+        "weirdChoices": [
+          {
+            "label": "عشان مش عندنا يا نجم... هنا السكر بيسمع الكلام بالتصفير!",
+            "reply": "هههه حلوة دي! هاخدها إيفيه في العرض النهاردة!",
+            "bonusTip": 70,
+            "repDelta": 0.1
+          },
+          {
+            "label": "يمكن إنت اللي دمك سكر زيادة فالكوباية بتتكسف!",
+            "reply": "أوبااا! المعلم طلع شاعر كمان! خد أحلى بقشيش!",
+            "bonusTip": 80,
+            "repDelta": 0.11
+          }
+        ],
+        "selfieLine": "يلا سيلفي بالضحكة العريضة، مفيش تكشيرة هنا!",
+        "farewellLine": "يا سيدي ربنا يديم الضحكة والرزق... سلام يا معلم!"
+      }
+    },
+    {
+      "id": "actor_famous_director",
+      "title": "المخرج المشهور",
+      "category": "actors",
+      "categoryLabel": "نجوم التمثيل",
+      "rarity": "rare",
+      "spriteKey": "celeb_famous_director",
+      "shirtColor": "#44403c",
+      "accentColor": "#d49b38",
+      "appearanceConditions": {
+        "minReputation": 3.7
+      },
+      "conditionHint": "بيظهر لما توصل سمعة 3.7★ عشان يعاين اللوكيشن",
+      "entranceScene": {
+        "type": "camera_crew",
+        "propLabel": "مخرج بيعمل كادر بإيديه في الهوا",
+        "headline": "المخرج الكبير بيعاين قهوتك كلوكيشن!",
+        "description": "وقف في نص القهوة وعمل مربع بإيديه يبص على الفوانيس والنصبة وقال: «الإضاءة هنا سينمائية يا معلم!»"
+      },
+      "favoriteDrink": "coffee",
+      "favoriteDrinkLabel": "قهوة فرنساوي أو تركي محوّج",
+      "tipAmount": 310,
+      "specialReward": {
+        "type": "artifact",
+        "label": "كلاكيت سينما موقّع",
+        "description": "تحفة توقيع نادرة ترفع هيبة القهوة",
+        "value": 1,
+        "autographTitle": "توقيع المخرج الكبير",
+        "autographStory": "كتب: «مشهد ١ — لقطة ١ — أحلى كادر في القاهرة!»"
+      },
+      "dialogues": {
+        "greeting": "أكشن! إضاءة الفوانيس عندك على البلاط البلدي... لوحة فنية!",
+        "specialOrderLine": "فنجان قهوة محوّجة عشان أركّز في تقسيم الكادرات.",
+        "weirdQuestion": "لو هنصور مشهد هنا، تحب نركز الكاميرا على النصبة النحاس ولا على الشارع؟",
+        "weirdChoices": [
+          {
+            "label": "على النصبة والباريستا وهو بيصب الشاي — دي روح المكان!",
+            "reply": "عينك عين مخرج يا معلم! لقطة كلوز أب عبقرية!",
+            "bonusTip": 95,
+            "repDelta": 0.13
+          },
+          {
+            "label": "لقطة واسعة تجيب القهوة والجيران والشارع كله سوا!",
+            "reply": "ماستر شوت أصيل! بيحكي حكاية الحي كله!",
+            "bonusTip": 85,
+            "repDelta": 0.12
+          }
+        ],
+        "selfieLine": "يلا سيلفي بكادر سينمائي... ٣، ٢، ١، أكشن!",
+        "farewellLine": "فركش! أحلى قهوة قعدت فيها السنة دي."
+      }
+    },
+    {
+      "id": "actor_trending_actress",
+      "title": "الممثلة الشابة الترند",
+      "category": "actors",
+      "categoryLabel": "نجوم التمثيل",
+      "rarity": "common",
+      "spriteKey": "celeb_trending_actress",
+      "shirtColor": "#ec4899",
+      "accentColor": "#fef3c7",
+      "appearanceConditions": {
+        "minReputation": 3.2
+      },
+      "conditionHint": "بتظهر بداية من سمعة 3.2★",
+      "entranceScene": {
+        "type": "camera_crew",
+        "propLabel": "موبايل بيصور ستوري وضحكة حلوة",
+        "headline": "الممثلة الترند بتعمل ستوري من قهوتك!",
+        "description": "دخلت بتصوّر المكان ستوري وقالت لمتابعينها: «لقيت أجدع وألطف قهوة بلدي في القاهرة يا جماعة!»"
+      },
+      "favoriteDrink": "cold_drinks",
+      "favoriteDrinkLabel": "كركديه ساقع متلج (أحلى في التصوير!)",
+      "tipAmount": 225,
+      "specialReward": {
+        "type": "boost",
+        "label": "بوست ستوري ترند",
+        "description": "الناس جت من الستوري! +35% زباين لمدة 60 ثانية",
+        "value": 60,
+        "autographTitle": "توقيع الممثلة الترند",
+        "autographStory": "وقعت ورسمت نجمة وقالت: «القهوة دي هتطلع ترند رقم ١!»"
+      },
+      "dialogues": {
+        "greeting": "هاااي يا معلم! المكان هنا فظيع بجد، الألوان والجو تحفة!",
+        "specialOrderLine": "ممكن كركديه ساقع بنعناع؟ لونه بيطلع خطير في الستوري!",
+        "weirdQuestion": "إيه أحلى زاوية أصور فيها الكوباية عشان تجيب مليون لايك؟",
+        "weirdChoices": [
+          {
+            "label": "تحت الفانوس النحاس والخلفية النصبة — شكلها حكاية!",
+            "reply": "واااو فعلاً! الفلتر مش محتاج يتغير حتى!",
+            "bonusTip": 75,
+            "repDelta": 0.12
+          },
+          {
+            "label": "جنب القطة اللي قدام القهوة، القطة دي نجمة الشارع!",
+            "reply": "يا خلاصي! القطة دي هتجيب مشاهدات أكتر مني!",
+            "bonusTip": 65,
+            "repDelta": 0.1
+          }
+        ],
+        "selfieLine": "يلا سيلفي سريع قبل ما أعمل التاج للقهوة!",
+        "farewellLine": "ميرسي يا معلم! هتلاقي المتابعين عندك بكرة الصبح!"
+      }
+    },
+    {
+      "id": "singer_mahraganat_star",
+      "title": "مطرب المهرجانات الترند",
+      "category": "singers",
+      "categoryLabel": "نجوم الغناء",
+      "rarity": "rare",
+      "spriteKey": "celeb_mahraganat",
+      "shirtColor": "#facc15",
+      "accentColor": "#18181b",
+      "appearanceConditions": {
+        "minReputation": 3.5
+      },
+      "conditionHint": "بيظهر بداية من سمعة 3.5★",
+      "entranceScene": {
+        "type": "car",
+        "propLabel": "عربية متزينة وإيقاع طبلة خفيف",
+        "headline": "مطرب المهرجانات وصل والحتة كلها اتقلبت!",
+        "description": "نزل بلبس ألوان مبهجة وسلسلة دهبي وحيّا كل الناس في الشارع: «أحلى مسا على أهل إمبابة والقاهرة كلها!»"
+      },
+      "favoriteDrink": "shisha_fruit",
+      "favoriteDrinkLabel": "عصير أو شيشة فواكه لو مفتوحة — شغّل الدماغ!",
+      "tipAmount": 315,
+      "specialReward": {
+        "type": "boost",
+        "label": "بوست التراك الترند",
+        "description": "+35% سرعة زباين لمدة 75 ثانية",
+        "value": 75,
+        "autographTitle": "توقيع مطرب المهرجانات",
+        "autographStory": "كتب: «أحلى مسا على قهوة المعلم — التراك الجاي باسمكم!»"
+      },
+      "dialogues": {
+        "greeting": "أحلى مسا عالرجولة كلها! القهوة دي مسمّعة في كل حتة يا معلم!",
+        "specialOrderLine": "ظبطلي حاجة تروق المزاج عشان بكتب كوبليه جديد!",
+        "weirdQuestion": "عايز قافية تمشي مع «قهوة المعلم» في التراك الجديد... تقترح إيه؟",
+        "weirdChoices": [
+          {
+            "label": "«في قهوة المعلم... اللي يدخل يتعلّم!»",
+            "reply": "أوبااااا! يا جامد! التراك ده هيعدي ١٠٠ مليون مشاهدة!",
+            "bonusTip": 100,
+            "repDelta": 0.13
+          },
+          {
+            "label": "«شاي مظبوط عالنصبة... واللي يزعل مالوش حسبة!»",
+            "reply": "هههه حريقة يا معلم! الموزع هيطير بيها!",
+            "bonusTip": 85,
+            "repDelta": 0.1
+          }
+        ],
+        "selfieLine": "يلا سيلفي بالعلامة الشهيرة... أحلى مسا!",
+        "farewellLine": "سلام يا كبير... أول ما التراك ينزل هشغلهولك هنا!"
+      }
+    },
+    {
+      "id": "singer_golden_era",
+      "title": "مطربة الزمن الجميل",
+      "category": "singers",
+      "categoryLabel": "نجوم الغناء",
+      "rarity": "legendary",
+      "spriteKey": "celeb_tarab_singer",
+      "shirtColor": "#065f46",
+      "accentColor": "#fde68a",
+      "appearanceConditions": {
+        "minReputation": 4.2,
+        "nightOnly": true
+      },
+      "conditionHint": "بتظهر في سهرات الليل لما توصل سمعة 4.2★",
+      "entranceScene": {
+        "type": "car",
+        "propLabel": "سيارة فخمة وصمت احترام في الشارع",
+        "headline": "مطربة الزمن الجميل نورت السهرة!",
+        "description": "الشارع كله هدي فجأة احتراماً لها، ودخلت بشال حرير وابتسامة دافية رجّعت روح الطرب الأصيل في القهوة."
+      },
+      "favoriteDrink": "tea",
+      "favoriteDrinkLabel": "شاي بالياسمين والنعناع الدافي",
+      "tipAmount": 500,
+      "specialReward": {
+        "type": "gem",
+        "label": "١٥ عملة تميّز + منديل طرب موقّع",
+        "description": "أعلى تكريم فني في القهوة!",
+        "value": 15,
+        "autographTitle": "توقيع مطربة الزمن الجميل",
+        "autographStory": "كتبت بخط رقيق: «الأصالة لا تموت... وقهوتك تحفظ روح مصر الحلوة.»"
+      },
+      "dialogues": {
+        "greeting": "مساء الطرب والأصالة يا معلم... صوت الفوانيس والونس هنا يفكرني بأيام زمان.",
+        "specialOrderLine": "فنجان دافي هادي على مهلك... الفن والقهوة ما بيحبوش الاستعجال.",
+        "weirdQuestion": "تحب تسمع مقطوعة عود هادية في السهرة ولا ضحكة الزباين هي أحلى موسيقى؟",
+        "weirdChoices": [
+          {
+            "label": "الاتنين سوا يا هانم: عود أصيل مع ونس الناس الطيبة!",
+            "reply": "يا سلام على الإحساس! ده سر نجاح المكان ده فعلاً.",
+            "bonusTip": 140,
+            "repDelta": 0.18
+          },
+          {
+            "label": "صوت طربك يكفي يملى الحارة كلها بهجة!",
+            "reply": "ربنا يجبر بخاطرك يا ابني... ذوقك رفيع أوي.",
+            "bonusTip": 115,
+            "repDelta": 0.15
+          }
+        ],
+        "selfieLine": "صورة تذكارية جميلة تفضل على حيط القهوة دايماً.",
+        "farewellLine": "تصبح على خير يا معلم، خلّي القهوة دي دايماً منورة بأهلها."
+      }
+    },
+    {
+      "id": "singer_shaabi_star",
+      "title": "المطرب الشعبي",
+      "category": "singers",
+      "categoryLabel": "نجوم الغناء",
+      "rarity": "common",
+      "spriteKey": "celeb_oud_master",
+      "shirtColor": "#92400e",
+      "accentColor": "#fde68a",
+      "appearanceConditions": {
+        "minReputation": 3.1
+      },
+      "conditionHint": "بيظهر بداية من سمعة 3.1★",
+      "entranceScene": {
+        "type": "crowd",
+        "propLabel": "موال قصير وتصفيق أهل الحتة",
+        "headline": "المطرب الشعبي دخل بموال يفرّح القلب!",
+        "description": "دخل وهو بيدندن موال على الجدعنة والرزق الحلال، وكل جيران الشارع سلموا عليه بحرارة."
+      },
+      "favoriteDrink": "tea",
+      "favoriteDrinkLabel": "شاي كشري بالنعناع الأخضر",
+      "tipAmount": 215,
+      "specialReward": {
+        "type": "boost",
+        "label": "بوست موال الجدعنة",
+        "description": "+25% بقشيش ومود لمدة 70 ثانية",
+        "value": 70,
+        "autographTitle": "توقيع المطرب الشعبي",
+        "autographStory": "كتب بيت موال: «يا معلم الخير كله عندك... شايَك يداوي اللي تعب.»"
+      },
+      "dialogues": {
+        "greeting": "يا ليل يا عين! سلامو عليكم يا أحلى ناس في الدنيا!",
+        "specialOrderLine": "شاي بالنعناع يسند الصوت قبل فرح الليلة يا معلم!",
+        "weirdQuestion": "لو غنيت موال عن القهوة، أبدأه بالباريستا ولا بصبي القهوة؟",
+        "weirdChoices": [
+          {
+            "label": "ابدأ بالصبي عشان بيجري طول النهار وبيتعب مع الكل!",
+            "reply": "الله عليك يا أصيل! اللي بيقدّر رجالته ربنا بيكرمه!",
+            "bonusTip": 75,
+            "repDelta": 0.12
+          },
+          {
+            "label": "ابدأ بالحاج عبد الحميد اللي ساب لنا القهوة والبركة!",
+            "reply": "عاش اللي ما بينساش الأصل! موال للحاج مخصوص!",
+            "bonusTip": 80,
+            "repDelta": 0.13
+          }
+        ],
+        "selfieLine": "يلا يا رجالة صورة للذكرى مع أحلى معلم!",
+        "farewellLine": "ربنا يوسع رزقك يا معلم... نورت الدنيا!"
+      }
+    },
+    {
+      "id": "singer_music_producer",
+      "title": "الموزّع الموسيقي",
+      "category": "singers",
+      "categoryLabel": "نجوم الغناء",
+      "rarity": "common",
+      "spriteKey": "celeb_music_producer",
+      "shirtColor": "#312e81",
+      "accentColor": "#a78bfa",
+      "appearanceConditions": {
+        "minReputation": 3.2
+      },
+      "conditionHint": "بيظهر بداية من سمعة 3.2★",
+      "entranceScene": {
+        "type": "camera_crew",
+        "propLabel": "هيدفون حوالين رقبته ولابتوب صغير",
+        "headline": "الموزّع الموسيقي بيدوّر على إيقاع الشارع!",
+        "description": "دخل وهو بيسجّل صوت معالق الشاي وهي بتقلب في الكوبايات وقال: «الإيقاع ده هيبقى بيت عالمي!»"
+      },
+      "favoriteDrink": "coffee",
+      "favoriteDrinkLabel": "قهوة تركي سادة للسهر في الأستوديو",
+      "tipAmount": 230,
+      "specialReward": {
+        "type": "artifact",
+        "label": "فلاشة ألحان موقّعة",
+        "description": "توقيع موسيقي نادر على كوستر القهوة",
+        "value": 1,
+        "autographTitle": "توقيع الموزّع الموسيقي",
+        "autographStory": "رسم نوتة موسيقية وكتب: «أحلى إيقاع في مصر — صوت معالق الشاي هنا!»"
+      },
+      "dialogues": {
+        "greeting": "يا معلم! صوت تقليب السكر عندك ده 120 BPM بالظبط... عبقري!",
+        "specialOrderLine": "فنجان قهوة يسهرني في الأستوديو لحد الفجر!",
+        "weirdQuestion": "ممكن أسجّل صوت الباريستا وهو بينده «واحد مظبوط وصلّحه» وأحطه في مقدمة أغنية؟",
+        "weirdChoices": [
+          {
+            "label": "سجّله يا فنان! بس تكتب اسم قهوة المعلم في التتر!",
+            "reply": "اتفقنا! ده هيبقى أشهر سامبل في الشرق الأوسط!",
+            "bonusTip": 80,
+            "repDelta": 0.11
+          },
+          {
+            "label": "الباريستا بيتكسف من المايك، خد صوت الكنكة وهي بتغلي أحلى!",
+            "reply": "يا دماغك! صوت الكنكة ده لوحده يعمل مزاج!",
+            "bonusTip": 70,
+            "repDelta": 0.09
+          }
+        ],
+        "selfieLine": "يلا سيلفي بالهيدفون يا معلم!",
+        "farewellLine": "تسلم إيدك يا فنان النصبة... أشوفك في الألبوم الجاي!"
+      }
+    },
+    {
+      "id": "other_youtuber",
+      "title": "اليوتيوبر المشهور",
+      "category": "others",
+      "categoryLabel": "مشاهير السوشيال والحي",
+      "rarity": "rare",
+      "spriteKey": "celeb_youtuber",
+      "shirtColor": "#dc2626",
+      "accentColor": "#ffffff",
+      "appearanceConditions": {
+        "minReputation": 3.5
+      },
+      "conditionHint": "بيظهر لما توصل سمعة 3.5★ عشان يصور تحدي جديد",
+      "entranceScene": {
+        "type": "camera_crew",
+        "propLabel": "كاميرا ومايك لاسلكي وفلوج شغال",
+        "headline": "اليوتيوبر الشهير بيصوّر فلوج في قهوتك!",
+        "description": "دخل وهو بيقول للكاميرا: «أهلاً بيكم في حلقة جديدة! النهاردة هنجرب أشهر قهوة بلدي طالعة ترند في القاهرة!»"
+      },
+      "favoriteDrink": "sahlab",
+      "favoriteDrinkLabel": "سحلب بالمكسرات للتقييم العادل",
+      "tipAmount": 310,
+      "specialReward": {
+        "type": "boost",
+        "label": "بوست فيديو مليون مشاهدة",
+        "description": "+40% زباين وبقشيش لمدة 80 ثانية",
+        "value": 80,
+        "autographTitle": "توقيع اليوتيوبر المشهور",
+        "autographStory": "كتب: «ما تنسوش اللايك والسبسكرايب... والشاي عند المعلم!»"
+      },
+      "dialogues": {
+        "greeting": "السلام عليكم يا شباب! إحنا دلوقتي مع المعلم شخصياً!",
+        "specialOrderLine": "هاتلي أحلى حاجة عندك في المنيو... التقييم على الهوا!",
+        "weirdQuestion": "لو عملت تحدي «أشرب ١٠ كوبايات شاي في ساعة»، تشجعني ولا تخاف عليا؟",
+        "weirdChoices": [
+          {
+            "label": "كوبايتين بمزاج أحسن من عشرة بسرعة، صحتك أهم يا نجم!",
+            "reply": "الله عليك! نصيحة ذهب والمتابعين هيتبسطوا من كلامك!",
+            "bonusTip": 95,
+            "repDelta": 0.14
+          },
+          {
+            "label": "لو عملتها هدّيك الكوباية الـ ١١ هدية من القهوة!",
+            "reply": "ههههه ده عنوان الفيديو الجديد: «المعلم تحداني!»",
+            "bonusTip": 85,
+            "repDelta": 0.11
+          }
+        ],
+        "selfieLine": "يلا صورة الثامبنيل بتاعة الفيديو... ابتسم يا معلم!",
+        "farewellLine": "الفيديو نازل بكرة الساعة ٨... حضّر كراسي زيادة!"
+      }
+    },
+    {
+      "id": "other_food_blogger",
+      "title": "بلوجر الأكل والمشروبات",
+      "category": "others",
+      "categoryLabel": "مشاهير السوشيال والحي",
+      "rarity": "common",
+      "spriteKey": "celeb_tv_chef",
+      "shirtColor": "#15803d",
+      "accentColor": "#fde047",
+      "appearanceConditions": {
+        "minReputation": 3.1
+      },
+      "conditionHint": "بيظهر بداية من سمعة 3.1★ عشان يقيّم المنيو",
+      "entranceScene": {
+        "type": "camera_crew",
+        "propLabel": "موبايل برينج لايت صغيرة للتصوير",
+        "headline": "بلوجر الأكل وصل يعمل ريفيو للقهوة!",
+        "description": "أول ما قعد طلع الرينج لايت الصغيرة وقعد يشم ريحة البن والنعناع ويقول: «يا سيدي على الروايح!»"
+      },
+      "favoriteDrink": "cold_drinks",
+      "favoriteDrinkLabel": "ليمون بالنعناع أو كركديه فريش",
+      "tipAmount": 215,
+      "specialReward": {
+        "type": "boost",
+        "label": "بوست ريفيو ١٠/١٠",
+        "description": "تقييمه جاب زباين جديدة: +30% زباين لمدة 60 ثانية",
+        "value": 60,
+        "autographTitle": "توقيع بلوجر الأكل",
+        "autographStory": "كتب: «التقييم النهائي: ١٠ من ١٠ ونجمة كمان!»"
+      },
+      "dialogues": {
+        "greeting": "يا جماعة الخير! النهاردة في تجربة جديدة في قلب الشارع المصري!",
+        "specialOrderLine": "انزلّي بأحلى مشروب عندك عشان نشوف السكر والتركيز!",
+        "weirdQuestion": "إيه السر السري اللي بيخلي المشروب عندك طعمه مختلف عن أي حتة تانية؟",
+        "weirdChoices": [
+          {
+            "label": "النفس الحلو والمية المظبوطة ورضا الزبون قبل الفلوس!",
+            "reply": "يا سلام! دي الجملة اللي هقفل بيها الريفيو... ١٠ على ١٠!",
+            "bonusTip": 75,
+            "repDelta": 0.13
+          },
+          {
+            "label": "ده سر الصنعة يا أستاذ، مش هينفع نقوله عالهوا!",
+            "reply": "ههههه غموض لذيذ! ده هيخلي الناس تيجي تجرب بنفسها!",
+            "bonusTip": 65,
+            "repDelta": 0.1
+          }
+        ],
+        "selfieLine": "يلا سيلفي مع الشيف... قصدي المعلم!",
+        "farewellLine": "الريفيو نازل حالاً... استعد للطلبات يا معلم!"
+      }
+    },
+    {
+      "id": "other_local_politician",
+      "title": "السياسي المحلي (عضو المجلس)",
+      "category": "others",
+      "categoryLabel": "مشاهير السوشيال والحي",
+      "rarity": "rare",
+      "spriteKey": "celeb_local_politician",
+      "shirtColor": "#1f2937",
+      "accentColor": "#d49b38",
+      "appearanceConditions": {
+        "minReputation": 3.6
+      },
+      "conditionHint": "بيظهر في جولة بالحي لما توصل سمعة 3.6★",
+      "entranceScene": {
+        "type": "bodyguards",
+        "propLabel": "موكب صغير وسلامات لكل أهل الشارع",
+        "headline": "عضو المجلس المحلي في جولة بالقهوة!",
+        "description": "دخل وهو بيسلّم على الجيران واحد واحد بابتسامة رسمية، وقال: «لازم نسمع نبض الشارع على كوباية شاي!»"
+      },
+      "favoriteDrink": "coffee",
+      "favoriteDrinkLabel": "قهوة تركي مظبوطة رسمي",
+      "tipAmount": 325,
+      "specialReward": {
+        "type": "gem",
+        "label": "٩ عملات تميّز + شهادة تقدير",
+        "description": "دعم للشارع وهدية تميّز للقهوة المرخصة النظيفة",
+        "value": 9,
+        "autographTitle": "توقيع السياسي المحلي",
+        "autographStory": "وقّع على شهادة شكر: «نموذج للمشروع الصغير الناجح والنظيف في الحي.»"
+      },
+      "dialogues": {
+        "greeting": "تحياتي لأهل الحي الكرام! قهوتك أصبحت ملتقى محترم ومشرّف.",
+        "specialOrderLine": "فنجان قهوة مظبوط يا معلم، وخلّينا ندردش في أحوال الشارع.",
+        "weirdQuestion": "لو هنعمل أول مشروع تطوير في الشارع ده، نبدأ بإنارة أحلى ولا تشجير ورصيف؟",
+        "weirdChoices": [
+          {
+            "label": "الإنارة والرصيف سوا يا سعادة النائب عشان الكل يمشي بأمان!",
+            "reply": "رؤية متكاملة! سجلتها في النوتة وهتابعها بنفسي.",
+            "bonusTip": 95,
+            "repDelta": 0.14
+          },
+          {
+            "label": "التشجير يطرّي الجو في الصيف ويخلي القعدة تحفة!",
+            "reply": "مقترح جميل وصديق للبيئة، برافو يا معلم!",
+            "bonusTip": 80,
+            "repDelta": 0.11
+          }
+        ],
+        "selfieLine": "صورة تذكارية مع شباب الحي الناجح!",
+        "farewellLine": "موفق دايماً يا معلم، ومكتبي مفتوح لأي مقترح يفيد الشارع."
+      }
+    },
+    {
+      "id": "other_tycoon_mogul",
+      "title": "رجل الأعمال المشهور",
+      "category": "others",
+      "categoryLabel": "مشاهير السوشيال والحي",
+      "rarity": "legendary",
+      "spriteKey": "celeb_tycoon_mogul",
+      "shirtColor": "#0f172a",
+      "accentColor": "#facc15",
+      "appearanceConditions": {
+        "minReputation": 4.2
+      },
+      "conditionHint": "بيظهر لما القهوة تكبر وسمعتك توصل 4.2★",
+      "entranceScene": {
+        "type": "car",
+        "propLabel": "سيارة فارهة وسواق خاص وبوديجارد",
+        "headline": "رجل الأعمال الكبير وقف عند قهوتك!",
+        "description": "نزل ببدلة شيك وساعة فخمة، بص للقهوة والزباين بإعجاب وقال: «أنا بحب المشاريع اللي بتبدأ من الصفر وتكبر!»"
+      },
+      "favoriteDrink": "shisha_vip",
+      "favoriteDrinkLabel": "قهوة مخصوص أو شيشة VIP لو مفتوحة",
+      "tipAmount": 540,
+      "specialReward": {
+        "type": "gem",
+        "label": "١٦ عملة تميّز + كارت استثمار",
+        "description": "أضخم بقشيش وجواهر تميّز من رجل الأعمال!",
+        "value": 16,
+        "autographTitle": "توقيع رجل الأعمال المشهور",
+        "autographStory": "كتب على ظهر الكارت الشخصي: «أفضل استثمار هو سمعتك وسط الناس.»"
+      },
+      "dialogues": {
+        "greeting": "أهلاً برائد الأعمال الحقيقي! سمعت عن إدارتك للقهوة وقلت آجي أشوف بنفسي.",
+        "specialOrderLine": "قدّملي أفخم حاجة عندك... الجودة هي اللي بتحكم في السوق.",
+        "weirdQuestion": "لو عرضت عليك أشتري العلامة التجارية بتاعة «قهوة المعلم» بمبلغ كبير... تبيع؟",
+        "weirdChoices": [
+          {
+            "label": "الاسم ده إرث الحاج عبد الحميد ومش للبيع... بس أهلاً بيك كزبون دايم!",
+            "reply": "ههه ده الرد اللي كنت مستنيه! إنت عندك عقلية صاحب إمبراطورية!",
+            "bonusTip": 160,
+            "repDelta": 0.16
+          },
+          {
+            "label": "نفتح فروع جديدة مع بعض بس الإدارة تفضل في إيدي!",
+            "reply": "مفاوض شاطر! تعجبني الثقة دي يا معلم!",
+            "bonusTip": 130,
+            "repDelta": 0.13
+          }
+        ],
+        "selfieLine": "يلا صورة لرائدين أعمال... الجيل الجديد كسبان!",
+        "farewellLine": "استمر بنفس الشغف يا معلم، اسمك هيعدي القاهرة كلها."
+      }
+    }
+  ]
+}

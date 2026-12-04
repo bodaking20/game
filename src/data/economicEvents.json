@@ -1,0 +1,1408 @@
+{
+  "defaultEventIntervalSeconds": 95,
+  "firstEventDelaySeconds": 42,
+  "relationTiers": [
+    {
+      "id": "tense",
+      "min": 0,
+      "max": 34,
+      "label": "توتر في الشارع",
+      "trafficMultiplier": 0.88,
+      "tipMultiplier": 0.9,
+      "moodBonus": -6
+    },
+    {
+      "id": "neutral",
+      "min": 35,
+      "max": 64,
+      "label": "جار جدع",
+      "trafficMultiplier": 1.0,
+      "tipMultiplier": 1.0,
+      "moodBonus": 0
+    },
+    {
+      "id": "beloved",
+      "min": 65,
+      "max": 84,
+      "label": "عمود الحتة",
+      "trafficMultiplier": 1.12,
+      "tipMultiplier": 1.15,
+      "moodBonus": 6
+    },
+    {
+      "id": "legend",
+      "min": 85,
+      "max": 100,
+      "label": "كبير الحي ومحبوب الكل",
+      "trafficMultiplier": 1.24,
+      "tipMultiplier": 1.3,
+      "moodBonus": 12
+    }
+  ],
+  "events": [
+    {
+      "id": "sugar_price_spike",
+      "title": "غلاء السكر المفاجئ",
+      "category": "economic",
+      "categoryLabel": "أزمة اقتصادية",
+      "severity": "crisis",
+      "speakerId": "grocer",
+      "description": "عم سعيد البقال جاي يبلغك إن سعر شيكارة السكر زاد النص فجأة والكل في السوق قلقان. هتتصرف إزاي يا معلم؟",
+      "conditions": { "minDay": 1 },
+      "cooldownSeconds": 360,
+      "choices": [
+        {
+          "id": "raise_prices",
+          "label": "ارفع الأسعار مؤقتاً",
+          "hint": "+٢٠٪ دخل لمدة ٩٠ث · سمعة وعلاقة الحي تقل شوية",
+          "moneyDelta": 40,
+          "reputationDelta": -0.1,
+          "relationDelta": -6,
+          "activeEffect": {
+            "label": "تسعير أزمة السكر (+٢٠٪ دخل)",
+            "durationSeconds": 90,
+            "incomeMultiplier": 1.2,
+            "trafficMultiplier": 0.9,
+            "tipMultiplier": 0.92
+          },
+          "outcomeText": "الزباين اتذمرت شوية من الزيادة بس الخزنة اتماسكت كويس."
+        },
+        {
+          "id": "absorb_loss",
+          "label": "اتحمل الخسارة وخلّي السعر زي ما هو",
+          "hint": "-٨٥ ج فوري · سمعة وعلاقة حي أعلى",
+          "moneyDelta": -85,
+          "reputationDelta": 0.14,
+          "relationDelta": 8,
+          "activeEffect": {
+            "label": "جدعنة المعلم (+١٥٪ بقشيش)",
+            "durationSeconds": 90,
+            "incomeMultiplier": 1.0,
+            "trafficMultiplier": 1.12,
+            "tipMultiplier": 1.15
+          },
+          "outcomeText": "أهل الحتة قالوا «المعلم أصيل ومبيستغلش الأزمات!» والزباين زادت."
+        },
+        {
+          "id": "alt_supplier",
+          "label": "انزل العتبة دوّر على مورد بديل",
+          "hint": "-٣٥ ج مشوار · يفتح عرض مورد أمين قريب!",
+          "moneyDelta": -35,
+          "reputationDelta": 0.06,
+          "relationDelta": 4,
+          "activeEffect": {
+            "label": "سكر جملة من العتبة (+١٢٪ دخل)",
+            "durationSeconds": 75,
+            "incomeMultiplier": 1.12,
+            "trafficMultiplier": 1.04,
+            "tipMultiplier": 1.0
+          },
+          "outcomeText": "لقيت تاجر ابن حلال في العتبة واتفقت معاه بسعر هادي!",
+          "followUpEventId": "supplier_loyalty_deal"
+        }
+      ]
+    },
+    {
+      "id": "gas_cylinder_crisis",
+      "title": "أزمة أنبوبة الغاز",
+      "category": "economic",
+      "categoryLabel": "أزمة اقتصادية",
+      "severity": "crisis",
+      "speakerId": "sabi",
+      "description": "الأنبوبة بتاعت النصبة خلصت فجأة ومستودع الغاز عليه طابور طويل أوي!",
+      "conditions": { "minDay": 1 },
+      "cooldownSeconds": 380,
+      "choices": [
+        {
+          "id": "black_market_gas",
+          "label": "هات أنبوبة فورية بسعر عالي",
+          "hint": "-١١٠ ج · الشغل ما يقفش ولا ثانية",
+          "moneyDelta": -110,
+          "reputationDelta": 0.08,
+          "relationDelta": 0,
+          "activeEffect": {
+            "label": "نصبة شغالة نار (+١٠٪ سرعة زباين)",
+            "durationSeconds": 70,
+            "incomeMultiplier": 1.05,
+            "trafficMultiplier": 1.1,
+            "tipMultiplier": 1.0
+          },
+          "outcomeText": "دفعت زيادة شوية بس السماور فضل يغلي والزباين مخدتش بالها."
+        },
+        {
+          "id": "borrow_fruiterer",
+          "label": "استلف أنبوبة احتياطي من عم رجب الفكهاني",
+          "hint": "مجاناً · علاقة الحي تزيد وتقدّر الجيرة",
+          "moneyDelta": -20,
+          "reputationDelta": 0.05,
+          "relationDelta": 7,
+          "outcomeText": "عم رجب ما اتأخرش لحظة وشرب معاك كوباية شاي على حساب المحل."
+        },
+        {
+          "id": "electric_kettle",
+          "label": "مشيها كاتل كهربا لحد بالليل",
+          "hint": "توفير فلوس · حركة أبطأ شوية مؤقتاً",
+          "moneyDelta": 0,
+          "reputationDelta": -0.06,
+          "relationDelta": -2,
+          "activeEffect": {
+            "label": "تحضير بطيء بالكاتل (-١٢٪ زباين)",
+            "durationSeconds": 60,
+            "incomeMultiplier": 0.94,
+            "trafficMultiplier": 0.88,
+            "tipMultiplier": 0.95
+          },
+          "outcomeText": "وفّرت حق الأنبوبة بس القهوة على الكهربا مش زي السبرتاية يا معلم."
+        }
+      ]
+    },
+    {
+      "id": "suppliers_strike",
+      "title": "إضراب موردين الشاي والبن",
+      "category": "economic",
+      "categoryLabel": "أزمة اقتصادية",
+      "severity": "crisis",
+      "speakerId": "hajj",
+      "description": "عربيات التوزيع واقفة النهاردة بسبب إضراب الموردين، والمخزون في النصبة قرب يخلص!",
+      "conditions": { "minDay": 2 },
+      "cooldownSeconds": 400,
+      "choices": [
+        {
+          "id": "stock_premium",
+          "label": "اشترِ شحنة طوارئ فاخرة",
+          "hint": "-١٣٠ ج · +١٨٪ بقشيش وسمعة ممتازة",
+          "moneyDelta": -130,
+          "reputationDelta": 0.15,
+          "relationDelta": 4,
+          "activeEffect": {
+            "label": "بن وشاي فاخر (+١٨٪ بقشيش)",
+            "durationSeconds": 95,
+            "incomeMultiplier": 1.1,
+            "trafficMultiplier": 1.1,
+            "tipMultiplier": 1.18
+          },
+          "outcomeText": "ريحة البن الفاخر قلبت الشارع والزباين دفعت بقشيش بزيادة!"
+        },
+        {
+          "id": "small_roaster",
+          "label": "ادعم محمصة صغيرة في الحارة",
+          "hint": "-٥٥ ج · علاقة حي قوية جداً (+١٠)",
+          "moneyDelta": -55,
+          "reputationDelta": 0.08,
+          "relationDelta": 10,
+          "outcomeText": "أهل الحارة فرحوا إنك وقفت جنب المحمصة الصغيرة وشكروك قدام الكل."
+        },
+        {
+          "id": "ration_menu",
+          "label": "قلّل الكميات شوية وعدّي اليوم",
+          "hint": "بدون تكلفة · دخل أقل مؤقتاً",
+          "moneyDelta": 0,
+          "reputationDelta": -0.08,
+          "relationDelta": -4,
+          "activeEffect": {
+            "label": "ترشيد المخزون (-١٢٪ دخل)",
+            "durationSeconds": 65,
+            "incomeMultiplier": 0.88,
+            "trafficMultiplier": 0.92,
+            "tipMultiplier": 0.9
+          },
+          "outcomeText": "عدّينا اليوم على خير من غير خسارة كاش بس الزباين لاحظت."
+        }
+      ]
+    },
+    {
+      "id": "cairo_heatwave",
+      "title": "موجة حر شديدة في القاهرة",
+      "category": "economic",
+      "categoryLabel": "أزمة طقس",
+      "severity": "crisis",
+      "speakerId": "neighbor",
+      "description": "الحرارة عدّت ٤٣ درجة والشارع بيغلي! الزباين بتنهج وعايزة حل يطرّي القعدة.",
+      "conditions": { "minDay": 1 },
+      "cooldownSeconds": 340,
+      "choices": [
+        {
+          "id": "mist_fan_water",
+          "label": "ركّب مروحة رذاذ ووزّع مية ساقعة ببلاش",
+          "hint": "-٩٠ ج · زحمة رهيبة (+٢٢٪) وعلاقة حي +٩",
+          "moneyDelta": -90,
+          "reputationDelta": 0.16,
+          "relationDelta": 9,
+          "activeEffect": {
+            "label": "قعدة طراوة وسط الحر (+٢٢٪ زباين)",
+            "durationSeconds": 90,
+            "incomeMultiplier": 1.08,
+            "trafficMultiplier": 1.22,
+            "tipMultiplier": 1.15
+          },
+          "outcomeText": "الشارع كله ساب الحر وجيه يقعد عندك تحت الرذاذ!"
+        },
+        {
+          "id": "raise_cold_price",
+          "label": "ارفع سعر العصاير الساقعة شوية",
+          "hint": "+١١٥ ج فوري · علاقة الحي تنقص -٧",
+          "moneyDelta": 115,
+          "reputationDelta": -0.1,
+          "relationDelta": -7,
+          "outcomeText": "الناس اشترت عشان الحر بس قالت «استغلال شوية يا معلم»."
+        },
+        {
+          "id": "shaded_awning",
+          "label": "افرد التندة ورش الشارع مية",
+          "hint": "-٢٥ ج · توازن حلو وطراوة خفيفة",
+          "moneyDelta": -25,
+          "reputationDelta": 0.05,
+          "relationDelta": 4,
+          "outcomeText": "ريحة المية على الأسفلت والتندة خلّت القعدة معقولة جداً."
+        }
+      ]
+    },
+    {
+      "id": "inspector_campaign",
+      "title": "حملة مفتشين مفاجئة في الحي",
+      "category": "inspection",
+      "categoryLabel": "حملة رقابة",
+      "severity": "crisis",
+      "speakerId": "inspector",
+      "description": "الأستاذ عبد الفتاح بيهمسلك إن فيه لجنة تفتيش كبيرة نازلة الشارع النهاردة عشان النظافة والتراخيص!",
+      "conditions": { "minDay": 2 },
+      "cooldownSeconds": 390,
+      "choices": [
+        {
+          "id": "deep_clean_now",
+          "label": "حملة نظافة فورية ومراجعة الأوراق",
+          "hint": "-٧٥ ج · شهادة تقدير و+٠.١٨ سمعة",
+          "moneyDelta": -75,
+          "reputationDelta": 0.18,
+          "relationDelta": 6,
+          "activeEffect": {
+            "label": "شهادة نظافة الحي (+١٥٪ زباين)",
+            "durationSeconds": 85,
+            "incomeMultiplier": 1.08,
+            "trafficMultiplier": 1.15,
+            "tipMultiplier": 1.1
+          },
+          "outcomeText": "اللجنة انبهرت بنظافة القهوة وكتبتلك إشادة رسمية!"
+        },
+        {
+          "id": "hospitality_chat",
+          "label": "اعزم اللجنة على شاي بالنعناع وشرح هادي",
+          "hint": "-٣٠ ج · عدّت على خير بهدوء",
+          "moneyDelta": -30,
+          "reputationDelta": 0.04,
+          "relationDelta": 3,
+          "outcomeText": "قعدة محترمة وكلام بالعقل، واللجنة مشيت مبسوطة من ذوقك."
+        },
+        {
+          "id": "ignore_campaign",
+          "label": "طنّش وكمل شغلك عادي",
+          "hint": "احتمال غرامة فورية (-١٢٠ ج) وسمعة أقل",
+          "moneyDelta": -120,
+          "reputationDelta": -0.14,
+          "relationDelta": -5,
+          "outcomeText": "كتبولك مخالفة نظافة خفيفة... الدرس اتعلّم للمرة الجاية!"
+        }
+      ]
+    },
+    {
+      "id": "baltagi_extortion",
+      "title": "فتوة بيطلب إتاوة!",
+      "category": "social",
+      "categoryLabel": "قرار اجتماعي",
+      "severity": "dilemma",
+      "speakerId": "hassan",
+      "description": "واحد عامل فيها فتوة الحتة وقف قدام القهوة وبيقولك «هات حق الحماية يا معلم عشان الشارع يفضل هادي!»",
+      "conditions": { "minDay": 2 },
+      "cooldownSeconds": 460,
+      "choices": [
+        {
+          "id": "stand_with_neighbors",
+          "label": "ارفض بشدة واطلب وقفة أهل الحي",
+          "hint": "لو علاقتك بالحي كويسة أهل الشارع هيسندوك وتفتح حفلة شكر!",
+          "moneyDelta": 0,
+          "reputationDelta": 0.16,
+          "relationDelta": 12,
+          "outcomeText": "عم سعيد وعم رجب والأسطى محسن وقفوا جنبك والفتوة جري ومبقاش يعتّب الشارع!",
+          "followUpEventId": "neighborhood_gratitude_party"
+        },
+        {
+          "id": "pay_him_off",
+          "label": "اديله ١٠٠ ج عشان تمشي الدنيا من غير مشاكل",
+          "hint": "-١٠٠ ج · سمعة وعلاقة حي تقل",
+          "moneyDelta": -100,
+          "reputationDelta": -0.12,
+          "relationDelta": -10,
+          "outcomeText": "مشى وهو بيضحك بس أهل الشارع زعلوا إنك سكتّ له."
+        },
+        {
+          "id": "report_officially",
+          "label": "بلّغ الحي والشرطة رسمي فوراً",
+          "hint": "-٢٠ ج ورق · أمان دائم و+٠.١٠ سمعة",
+          "moneyDelta": -20,
+          "reputationDelta": 0.1,
+          "relationDelta": 6,
+          "outcomeText": "اتصرفت بالقانون والشارع كله ارتاح من إزعاجه."
+        }
+      ]
+    },
+    {
+      "id": "neighbor_space_request",
+      "title": "جار عايز تتنازل له عن مساحة",
+      "category": "social",
+      "categoryLabel": "قرار اجتماعي",
+      "severity": "dilemma",
+      "speakerId": "fruiterer",
+      "description": "عم رجب الفكهاني جاي محرج وبيقولك عربية الفاكهة زادت شوية ومحتاج نص متر من قدام القهوة يومين.",
+      "conditions": { "minDay": 1 },
+      "cooldownSeconds": 360,
+      "choices": [
+        {
+          "id": "give_space_freely",
+          "label": "اتنازل له بروح الجيرة ببلاش",
+          "hint": "علاقة حي +١٢ و+٠.١٢ سمعة · دخل أقل بسيط مؤقتاً",
+          "moneyDelta": 0,
+          "reputationDelta": 0.12,
+          "relationDelta": 12,
+          "activeEffect": {
+            "label": "بركة الجيرة (+١٨٪ بقشيش)",
+            "durationSeconds": 80,
+            "incomeMultiplier": 0.96,
+            "trafficMultiplier": 1.1,
+            "tipMultiplier": 1.18
+          },
+          "outcomeText": "عم رجب دعا لك من قلبه وبعتلك قفص برتقان ونعناع فريش هدية!"
+        },
+        {
+          "id": "split_space_fair",
+          "label": "اقسم المساحة بالنص بينكم",
+          "hint": "+٣٥ ج مقابل تنظيف · علاقة حي +٥",
+          "moneyDelta": 35,
+          "reputationDelta": 0.05,
+          "relationDelta": 5,
+          "outcomeText": "حل وسط ذكي والاتنين اشتغلوا من غير زعل."
+        },
+        {
+          "id": "refuse_space",
+          "label": "ارفض وتمسك بمساحة الطربيزات",
+          "hint": "+٦٠ ج دخل طربيزات · علاقة الحي -٩",
+          "moneyDelta": 60,
+          "reputationDelta": -0.08,
+          "relationDelta": -9,
+          "outcomeText": "حافظت على كراسيك بس عم رجب مشي متضايق شوية."
+        }
+      ]
+    },
+    {
+      "id": "coffee_bean_shortage",
+      "title": "أزمة البن التركي المحوّج",
+      "category": "economic",
+      "categoryLabel": "أزمة اقتصادية",
+      "severity": "crisis",
+      "speakerId": "moallem",
+      "description": "سعر البن المحوّج نطّ فجأة في الجملة وعشاق القهوة التركي مستنيين الفنجان المظبوط!",
+      "conditions": { "minDay": 2 },
+      "cooldownSeconds": 370,
+      "choices": [
+        {
+          "id": "buy_top_beans",
+          "label": "هات أنضف بن محوّج مهما كان السعر",
+          "hint": "-٩٥ ج · +٢٠٪ بقشيش وسمعة فوق",
+          "moneyDelta": -95,
+          "reputationDelta": 0.14,
+          "relationDelta": 4,
+          "activeEffect": {
+            "label": "بن محوّج أصلي (+٢٠٪ بقشيش)",
+            "durationSeconds": 85,
+            "incomeMultiplier": 1.08,
+            "trafficMultiplier": 1.08,
+            "tipMultiplier": 1.2
+          },
+          "outcomeText": "وش القهوة طلع تقيل والزباين حلفت مفيش زي فنجانك!"
+        },
+        {
+          "id": "blend_budget_beans",
+          "label": "اخلط بن اقتصادي لتقليل التكلفة",
+          "hint": "+٧٠ ج توفير · السمعة تنقص شوية",
+          "moneyDelta": 70,
+          "reputationDelta": -0.12,
+          "relationDelta": -4,
+          "outcomeText": "الزباين المخضرمة قالت «طعم البن متغير النهاردة يا معلم!»"
+        },
+        {
+          "id": "promote_tea",
+          "label": "روّج للشاي بالنعناع اليومين دول",
+          "hint": "بدون خسارة · توازن لطيف",
+          "moneyDelta": 20,
+          "reputationDelta": 0.03,
+          "relationDelta": 2,
+          "outcomeText": "ظبطت الشاي الكشري والناس عدّتها بمزاج."
+        }
+      ]
+    },
+    {
+      "id": "charcoal_crisis",
+      "title": "أزمة فحم الشيشة",
+      "category": "economic",
+      "categoryLabel": "أزمة اقتصادية",
+      "severity": "crisis",
+      "speakerId": "moallem",
+      "description": "الفحم الطبيعي شحّ في السوق ومعلم الشيشة بيقولك مش لاقي غير فحم غالي أو فحم دخانه وحش.",
+      "conditions": { "minDay": 2, "requiresShisha": true },
+      "cooldownSeconds": 380,
+      "choices": [
+        {
+          "id": "natural_charcoal",
+          "label": "اشترِ فحم ليمون طبيعي فاخر",
+          "hint": "-١١٠ ج · زباين الشيشة مبسوطة (+١٨٪ دخل)",
+          "moneyDelta": -110,
+          "reputationDelta": 0.12,
+          "relationDelta": 3,
+          "activeEffect": {
+            "label": "فحم ليمون فاخر (+١٨٪ دخل)",
+            "durationSeconds": 90,
+            "incomeMultiplier": 1.18,
+            "trafficMultiplier": 1.08,
+            "tipMultiplier": 1.15
+          },
+          "outcomeText": "النفس طلع ناعم والناس طلبت حجرين زيادة!"
+        },
+        {
+          "id": "pause_shisha_note",
+          "label": "اعتذر عن الشيشة ساعة لحد ما ييجي فحم نضيف",
+          "hint": "بدون خسارة · سمعة أمانة (+٠.٠٦)",
+          "moneyDelta": 0,
+          "reputationDelta": 0.06,
+          "relationDelta": 4,
+          "outcomeText": "الزباين احترمت إنك مرضيتش تطلّع فحم وحش."
+        }
+      ]
+    },
+    {
+      "id": "water_cut_street",
+      "title": "انقطاع مية مفاجئ في الشارع",
+      "category": "economic",
+      "categoryLabel": "أزمة مرافق",
+      "severity": "crisis",
+      "speakerId": "sabi",
+      "description": "ماسورة الشارع بتتصلّح والمية قطعت فجأة، ومحتاجين مية نضيفة للغسيل والسماور!",
+      "conditions": { "minDay": 1 },
+      "cooldownSeconds": 360,
+      "choices": [
+        {
+          "id": "buy_water_cans",
+          "label": "هات جراكن مية نضيفة من العربية",
+          "hint": "-٦٥ ج · الشغل ماشي ١٠٠٪ ونظافة تمام",
+          "moneyDelta": -65,
+          "reputationDelta": 0.09,
+          "relationDelta": 3,
+          "outcomeText": "الكوبايات بتلمع والشاي سخن ولا كأن المية قطعت!"
+        },
+        {
+          "id": "share_with_grocer",
+          "label": "اتشارك مع عم سعيد البقال في خزان الطوارئ",
+          "hint": "-٢٥ ج · علاقة الحي +٧",
+          "moneyDelta": -25,
+          "reputationDelta": 0.05,
+          "relationDelta": 7,
+          "outcomeText": "الإيد الواحدة بتشيل... الشارع كله ساعد بعضه!"
+        },
+        {
+          "id": "bottled_only",
+          "label": "مشيها مشروبات ساقعة بس لحد ما ترجع",
+          "hint": "توفير · حركة أبطأ شوية",
+          "moneyDelta": 0,
+          "reputationDelta": -0.05,
+          "relationDelta": -1,
+          "activeEffect": {
+            "label": "مية مقطوعة (-١٠٪ زباين)",
+            "durationSeconds": 55,
+            "incomeMultiplier": 0.92,
+            "trafficMultiplier": 0.9,
+            "tipMultiplier": 0.95
+          },
+          "outcomeText": "وفّرت فلوس بس الزباين كانت مشتاقة للشاي."
+        }
+      ]
+    },
+    {
+      "id": "electricity_surge_bill",
+      "title": "فاتورة كهربا مضاعفة!",
+      "category": "economic",
+      "categoryLabel": "أزمة اقتصادية",
+      "severity": "crisis",
+      "speakerId": "inspector",
+      "description": "محصّل الكهربا جاب فاتورة الشهر ده ضعف العادي عشان الفوانيس والنور الكتير بالليل.",
+      "conditions": { "minDay": 3 },
+      "cooldownSeconds": 420,
+      "choices": [
+        {
+          "id": "pay_and_led",
+          "label": "ادفعها وركّب لمبات ليد موفرة",
+          "hint": "-١٤٠ ج · توفير دائم (+١٢٪ دخل لمدة ١٠٠ث)",
+          "moneyDelta": -140,
+          "reputationDelta": 0.08,
+          "relationDelta": 3,
+          "activeEffect": {
+            "label": "لمبات موفرة (+١٢٪ صافي دخل)",
+            "durationSeconds": 100,
+            "incomeMultiplier": 1.12,
+            "trafficMultiplier": 1.05,
+            "tipMultiplier": 1.0
+          },
+          "outcomeText": "نور القهوة بقى أحلى والفاتورة الجاية هتبقى خفيفة!"
+        },
+        {
+          "id": "installment_plan",
+          "label": "ادفع النص دلوقتي وقسّط الباقي",
+          "hint": "-٦٠ ج بس · بدون تأثير سلبي",
+          "moneyDelta": -60,
+          "reputationDelta": 0.02,
+          "relationDelta": 0,
+          "outcomeText": "المحصّل تفهّم وقسّط الفاتورة بكل هدوء."
+        },
+        {
+          "id": "dim_lights",
+          "label": "اطفي نص الفوانيس عشان التوفير",
+          "hint": "مجاناً · زباين أقل شوية مؤقتاً",
+          "moneyDelta": 0,
+          "reputationDelta": -0.07,
+          "relationDelta": -2,
+          "activeEffect": {
+            "label": "إضاءة خافتة (-١٠٪ زباين)",
+            "durationSeconds": 65,
+            "incomeMultiplier": 0.95,
+            "trafficMultiplier": 0.9,
+            "tipMultiplier": 0.95
+          },
+          "outcomeText": "القهوة بقت هادية بزيادة والزباين سألت «النور قاطع ولا إيه؟»"
+        }
+      ]
+    },
+    {
+      "id": "street_wedding_request",
+      "title": "فرح شعبي في الشارع وطالبين كراسيك!",
+      "category": "social",
+      "categoryLabel": "قرار اجتماعي",
+      "severity": "dilemma",
+      "speakerId": "neighbor",
+      "description": "أهل عريس في آخر الحارة جايين يفرحوا وطالبين يستلفوا شوية كراسي بامبو للفرح النهاردة بالليل.",
+      "conditions": { "minDay": 1 },
+      "cooldownSeconds": 390,
+      "choices": [
+        {
+          "id": "lend_free",
+          "label": "سلّفهم الكراسي ببلاش — ألف مبروك!",
+          "hint": "علاقة الحي +١٤ و+٠.١٤ سمعة · معازيم الفرح جايين يشربوا عندك!",
+          "moneyDelta": 0,
+          "reputationDelta": 0.14,
+          "relationDelta": 14,
+          "activeEffect": {
+            "label": "زفة وفرح في الشارع (+٢٤٪ زباين)",
+            "durationSeconds": 85,
+            "incomeMultiplier": 1.05,
+            "trafficMultiplier": 1.24,
+            "tipMultiplier": 1.2
+          },
+          "outcomeText": "الزغاريد مالية الشارع والمعازيم كلها نزلت تشرب شاي وكركديه عندك!"
+        },
+        {
+          "id": "rent_small_fee",
+          "label": "أجّرلهم الكراسي بسعر رمزي بسيط",
+          "hint": "+٩٥ ج فوري · علاقة الحي +٣",
+          "moneyDelta": 95,
+          "reputationDelta": 0.04,
+          "relationDelta": 3,
+          "outcomeText": "أخدت مبلغ رمزي وباركتلهم والكل راضي."
+        },
+        {
+          "id": "politely_decline",
+          "label": "اعتذر بلطف عشان زحمة القهوة",
+          "hint": "بدون خسارة · علاقة الحي تقل -٥",
+          "moneyDelta": 0,
+          "reputationDelta": -0.03,
+          "relationDelta": -5,
+          "outcomeText": "اتفهموا كلامك بس قالوا «كنا عشمانين فيك يا معلم»."
+        }
+      ]
+    },
+    {
+      "id": "exam_student_study",
+      "title": "طالب ثانوية محتاج مكان يذاكر فيه",
+      "category": "social",
+      "categoryLabel": "قرار اجتماعي",
+      "severity": "dilemma",
+      "speakerId": "hajj",
+      "description": "طالب ثانوية عامة النور قاطع في بيته وجاي يذاكر في ركن هادي ومحرَج عشان معهوش غير ٥ جنيه.",
+      "conditions": { "minDay": 1 },
+      "cooldownSeconds": 440,
+      "choices": [
+        {
+          "id": "host_student_free",
+          "label": "اقعد يا ابني وشايك وقهوتك على حساب المعلم!",
+          "hint": "-١٥ ج · سمعة +٠.١٥ وعلاقة حي +١٠ وحدث نجاح متفرع!",
+          "moneyDelta": -15,
+          "reputationDelta": 0.15,
+          "relationDelta": 10,
+          "outcomeText": "الطالب دمّع من الفرحة ودعا لك من قلبه وقعد يذاكر بهدوء!",
+          "followUpEventId": "student_passed_celebration"
+        },
+        {
+          "id": "discount_student",
+          "label": "اديله الركن الهادي بنص السعر",
+          "hint": "+١٥ ج · علاقة حي +٤",
+          "moneyDelta": 15,
+          "reputationDelta": 0.05,
+          "relationDelta": 4,
+          "outcomeText": "شكرَك أوي وقعد يراجع دروسه ومبسوط."
+        },
+        {
+          "id": "regular_customer_only",
+          "label": "قوله لازم تطلب طلب عادي عشان الكرسي",
+          "hint": "+٢٥ ج · علاقة الحي -٨",
+          "moneyDelta": 25,
+          "reputationDelta": -0.09,
+          "relationDelta": -8,
+          "outcomeText": "مشي مكسور الخاطر والزباين اللي جنب الطربيزة بصّت بعتاب."
+        }
+      ]
+    },
+    {
+      "id": "grocer_fruiterer_dispute",
+      "title": "خناقة بين عم سعيد البقال وعم رجب الفكهاني",
+      "category": "social",
+      "categoryLabel": "قرار اجتماعي",
+      "severity": "dilemma",
+      "speakerId": "sheikh",
+      "description": "صوتهم علي قدام القهوة بسبب ركنة عربية البضاعة، والشيخ بيقولك «إنت كبير الحتة يا معلم، ادخل بينهم!»",
+      "conditions": { "minDay": 2 },
+      "cooldownSeconds": 400,
+      "choices": [
+        {
+          "id": "reconcile_both",
+          "label": "اقعدهم الاتنين على كوبايتين شاي وصالِحهم",
+          "hint": "-٢٥ ج ضيافة · علاقة حي +١٢ وسمعة +٠.١٢",
+          "moneyDelta": -25,
+          "reputationDelta": 0.12,
+          "relationDelta": 12,
+          "outcomeText": "سلموا على بعض وضحكوا، وبقيت رسمياً كبير القعدة في الحتة!"
+        },
+        {
+          "id": "side_grocer",
+          "label": "اقف في صف عم سعيد البقال",
+          "hint": "+٥٠ ج خصم بضاعة · علاقة الحي -٤",
+          "moneyDelta": 50,
+          "reputationDelta": -0.02,
+          "relationDelta": -4,
+          "outcomeText": "عم سعيد بعتلك سكر هدية بس عم رجب خد على خاطره."
+        },
+        {
+          "id": "side_fruiterer",
+          "label": "اقف في صف عم رجب الفكهاني",
+          "hint": "+٥٠ ج عصاير · علاقة الحي -٤",
+          "moneyDelta": 50,
+          "reputationDelta": -0.02,
+          "relationDelta": -4,
+          "outcomeText": "عم رجب جابلك ليمون ونعناع ببلاش بس عم سعيد زعل شوية."
+        }
+      ]
+    },
+    {
+      "id": "rival_price_war",
+      "title": "قهوة المنافس نزلّت الأسعار للنص!",
+      "category": "market",
+      "categoryLabel": "منافسة السوق",
+      "severity": "crisis",
+      "speakerId": "hassan",
+      "description": "المعلم حسن علّق يافطة «خصم ٥٠٪ لكل المشاريب» في القهوة اللي قصادك عشان يسحب زباينك!",
+      "conditions": { "minDay": 3 },
+      "cooldownSeconds": 420,
+      "choices": [
+        {
+          "id": "quality_response",
+          "label": "رد بجودة وطعم أحلى وحسن ضيافة",
+          "hint": "-٦٠ ج خامات ممتازة · +٠.١٦ سمعة وبقشيش أعلى",
+          "moneyDelta": -60,
+          "reputationDelta": 0.16,
+          "relationDelta": 6,
+          "activeEffect": {
+            "label": "الأصل يكسب (+٢٠٪ بقشيش)",
+            "durationSeconds": 90,
+            "incomeMultiplier": 1.12,
+            "trafficMultiplier": 1.1,
+            "tipMultiplier": 1.2
+          },
+          "outcomeText": "الزباين جربوا هناك ورجعولك يقولوا «الشاي عندك طعمه أصلي بجد!»"
+        },
+        {
+          "id": "match_promo",
+          "label": "اعمل عرض «شاي + نعناع فريش» مخفّض",
+          "hint": "+٢٥٪ زباين مؤقتاً · هامش ربح أقل شوية",
+          "moneyDelta": 0,
+          "reputationDelta": 0.06,
+          "relationDelta": 4,
+          "activeEffect": {
+            "label": "عرض المعلم (+٢٥٪ زباين)",
+            "durationSeconds": 75,
+            "incomeMultiplier": 0.92,
+            "trafficMultiplier": 1.25,
+            "tipMultiplier": 1.05
+          },
+          "outcomeText": "الطربيزات اتملت على آخرها والزباين مخدتش وقت تفكر!"
+        },
+        {
+          "id": "ignore_rival",
+          "label": "طنّش وركز في زباينك الدائمين",
+          "hint": "توفير كاش · زباين أقل بسيط مؤقتاً",
+          "moneyDelta": 0,
+          "reputationDelta": 0,
+          "relationDelta": 0,
+          "activeEffect": {
+            "label": "هدوء مؤقت (-٨٪ زباين)",
+            "durationSeconds": 55,
+            "incomeMultiplier": 1.0,
+            "trafficMultiplier": 0.92,
+            "tipMultiplier": 1.0
+          },
+          "outcomeText": "زباينك الأوفياء فضلوا قاعدين معاك زي ما هما."
+        }
+      ]
+    },
+    {
+      "id": "local_charity_iftar",
+      "title": "حملة خير لمائدة أهل الحي",
+      "category": "social",
+      "categoryLabel": "خير وجيرة",
+      "severity": "opportunity",
+      "speakerId": "sheikh",
+      "description": "أهل الحي بيجمعوا تبرعات لمائدة خير للمحتاجين في المنطقة وبيستأذنوك تشارك معاهم.",
+      "conditions": { "minDay": 2 },
+      "cooldownSeconds": 420,
+      "choices": [
+        {
+          "id": "generous_donation",
+          "label": "ساهم بـ ١٢٠ ج وكركديه للمائدة كلها",
+          "hint": "-١٢٠ ج · علاقة حي +١٥ وسمعة +٠.٢٠ وبركة رزق!",
+          "moneyDelta": -120,
+          "reputationDelta": 0.2,
+          "relationDelta": 15,
+          "activeEffect": {
+            "label": "بركة الخير (+١٨٪ دخل وبقشيش)",
+            "durationSeconds": 95,
+            "incomeMultiplier": 1.18,
+            "trafficMultiplier": 1.15,
+            "tipMultiplier": 1.18
+          },
+          "outcomeText": "الحي كله دعا لك والرزق فتح من أوسع أبوابه!"
+        },
+        {
+          "id": "modest_donation",
+          "label": "ساهم بـ ٤٥ ج على قد الحال",
+          "hint": "-٤٥ ج · علاقة حي +٦ وسمعة +٠.٠٧",
+          "moneyDelta": -45,
+          "reputationDelta": 0.07,
+          "relationDelta": 6,
+          "outcomeText": "القليل بالنية الطيبة يفرق كتير، والشيخ شكرك بابتسامة."
+        },
+        {
+          "id": "skip_donation",
+          "label": "اعتذر المرة دي عشان المصاريف",
+          "hint": "بدون تكلفة · علاقة الحي -٤",
+          "moneyDelta": 0,
+          "reputationDelta": -0.02,
+          "relationDelta": -4,
+          "outcomeText": "الشيخ قالك «ربنا يوسّع رزقك يا معلم، المرة الجاية»."
+        }
+      ]
+    },
+    {
+      "id": "blogger_free_review",
+      "title": "بلوجر صغير طالب يشرب ببلاش مقابل فيديو",
+      "category": "market",
+      "categoryLabel": "دعاية وترند",
+      "severity": "dilemma",
+      "speakerId": "kiosk",
+      "description": "شاب ماسك رينج لايت بيقولك «أنا عندي ٥٠ ألف متابع! هاتلي شاي وسحلب ببلاش وأعملك ريل يقلب الدنيا!»",
+      "conditions": { "minDay": 1 },
+      "cooldownSeconds": 350,
+      "choices": [
+        {
+          "id": "host_blogger",
+          "label": "ضيّفه بأحلى واجب وخليه يصوّر",
+          "hint": "-٣٥ ج · +٢٢٪ زباين من السوشيال لمدة ٨٠ث",
+          "moneyDelta": -35,
+          "reputationDelta": 0.1,
+          "relationDelta": 2,
+          "activeEffect": {
+            "label": "ريل ترند للقهوة (+٢٢٪ زباين)",
+            "durationSeconds": 80,
+            "incomeMultiplier": 1.06,
+            "trafficMultiplier": 1.22,
+            "tipMultiplier": 1.08
+          },
+          "outcomeText": "الفيديو جاب آلاف المشاهدات والشباب جم يجربوا القهوة!"
+        },
+        {
+          "id": "half_discount",
+          "label": "اديله خصم ٥٠٪ عشان الكل يكسب",
+          "hint": "+١٥ ج · دعاية خفيفة محترمة",
+          "moneyDelta": 15,
+          "reputationDelta": 0.05,
+          "relationDelta": 2,
+          "outcomeText": "احترم كلامك وعمل ستوري لطيفة عن القهوة."
+        },
+        {
+          "id": "decline_freebie",
+          "label": "ارفض بأدب: «الواجب بالحب مش بالمتابعين»",
+          "hint": "الزباين الأصليين سقفولك (+٠.٠٨ سمعة وعلاقة حي +٦)",
+          "moneyDelta": 0,
+          "reputationDelta": 0.08,
+          "relationDelta": 6,
+          "outcomeText": "أهل القهوة ضحكوا وقالوا «رد معلمين بجد!»"
+        }
+      ]
+    },
+    {
+      "id": "rent_increase_notice",
+      "title": "صاحب البيت عايز يرفع الإيجار",
+      "category": "economic",
+      "categoryLabel": "أزمة اقتصادية",
+      "severity": "crisis",
+      "speakerId": "hajj",
+      "description": "صاحب العمارة بعتلك خبر إنه عايز يزود الإيجار عشان المحل بقى شغال ومسمّع في الشارع.",
+      "conditions": { "minDay": 4 },
+      "cooldownSeconds": 450,
+      "choices": [
+        {
+          "id": "hajj_mediate",
+          "label": "خلي الحاج عبد الحميد يتوسط بالعشرة القديمة",
+          "hint": "-٤٠ ج ضيافة · تثبيت الإيجار وعلاقة حي +٦",
+          "moneyDelta": -40,
+          "reputationDelta": 0.06,
+          "relationDelta": 6,
+          "outcomeText": "الحاج عبد الحميد كلمه كلمتين بالأصول وصاحب البيت وافق يثبّت الإيجار سنة!"
+        },
+        {
+          "id": "pay_advance",
+          "label": "ادفع دفعة تسوية ١٥٠ ج مقابل عقد مستقر",
+          "hint": "-١٥٠ ج · راحة بال و+١٠٪ دخل لمدة ١٠٠ث",
+          "moneyDelta": -150,
+          "reputationDelta": 0.08,
+          "relationDelta": 3,
+          "activeEffect": {
+            "label": "عقد مستقر (+١٠٪ دخل)",
+            "durationSeconds": 100,
+            "incomeMultiplier": 1.1,
+            "trafficMultiplier": 1.04,
+            "tipMultiplier": 1.05
+          },
+          "outcomeText": "مضيت عقد جديد مريح وركزت في التوسّع."
+        }
+      ]
+    },
+    {
+      "id": "mint_harvest_boom",
+      "title": "موسم نعناع بلدي فريش برخص التراب!",
+      "category": "market",
+      "categoryLabel": "فرصة سوق",
+      "severity": "opportunity",
+      "speakerId": "fruiterer",
+      "description": "عم رجب جاب نقلة نعناع بلدي ريحته جايبة آخر الشارع وبيقولك السعر النهاردة لقطة!",
+      "conditions": { "minDay": 1 },
+      "cooldownSeconds": 340,
+      "choices": [
+        {
+          "id": "buy_big_mint",
+          "label": "اشترِ كمية كبيرة واعمل يوم الشاي بالنعناع",
+          "hint": "-٤٥ ج · +٢٠٪ دخل وبقشيش لمدة ٨٥ث!",
+          "moneyDelta": -45,
+          "reputationDelta": 0.1,
+          "relationDelta": 5,
+          "activeEffect": {
+            "label": "مهرجان النعناع الفريش (+٢٠٪ دخل)",
+            "durationSeconds": 85,
+            "incomeMultiplier": 1.2,
+            "trafficMultiplier": 1.12,
+            "tipMultiplier": 1.15
+          },
+          "outcomeText": "كل اللي معدي شم ريحة النعناع ودخل طلب كوباية!"
+        },
+        {
+          "id": "buy_normal_mint",
+          "label": "هات على قد النهاردة بس",
+          "hint": "-١٥ ج · +٠.٠٤ سمعة",
+          "moneyDelta": -15,
+          "reputationDelta": 0.04,
+          "relationDelta": 2,
+          "outcomeText": "نعناع طازة بسعر حلو من غير ما تضغط على الخزنة."
+        }
+      ]
+    },
+    {
+      "id": "old_radio_nostalgia",
+      "title": "راديو الحاج القديم بتاع الطرب الأصيل",
+      "category": "social",
+      "categoryLabel": "تراث القهوة",
+      "severity": "opportunity",
+      "speakerId": "hajj",
+      "description": "لقيت في المخزن راديو خشب قديم بتاع الحاج عبد الحميد، والأسطى محسن بيقولك يقدر يصلّحه أو تاجر أنتيكات يشتريه!",
+      "conditions": { "minDay": 2 },
+      "cooldownSeconds": 460,
+      "choices": [
+        {
+          "id": "repair_radio",
+          "label": "صلّحه وشغّل عليه طرب الزمن الجميل",
+          "hint": "-٥٠ ج · +٠.١٥ سمعة ومزاج طرب (+٢٢٪ بقشيش)",
+          "moneyDelta": -50,
+          "reputationDelta": 0.15,
+          "relationDelta": 8,
+          "activeEffect": {
+            "label": "طرب الزمن الجميل (+٢٢٪ بقشيش)",
+            "durationSeconds": 95,
+            "incomeMultiplier": 1.06,
+            "trafficMultiplier": 1.1,
+            "tipMultiplier": 1.22
+          },
+          "outcomeText": "صوت العود والغنا القديم ملأ القهوة والناس مش عايزة تقوم!"
+        },
+        {
+          "id": "sell_antique",
+          "label": "بيعه لتاجر الأنتيكات واستفيد بالكاش",
+          "hint": "+٢٢٠ ج فوري · الحاج هيزعل شوية (-٤ علاقة)",
+          "moneyDelta": 220,
+          "reputationDelta": -0.04,
+          "relationDelta": -4,
+          "outcomeText": "قبضت مبلغ حلو يسند القهوة بس الحاج حس بحنين للراديو."
+        }
+      ]
+    },
+    {
+      "id": "microbus_stand_move",
+      "title": "موقف الميكروباص قرّب من قدام القهوة!",
+      "category": "market",
+      "categoryLabel": "فرصة سوق",
+      "severity": "dilemma",
+      "speakerId": "neighbor",
+      "description": "السواقين بدأوا يقفوا على ناصية الشارع! ده معناه زباين كتير بس كمان شوية دوشة.",
+      "conditions": { "minDay": 2 },
+      "cooldownSeconds": 390,
+      "choices": [
+        {
+          "id": "drivers_tea_combo",
+          "label": "اعمل شاي سريع «تيك أواي» للسواقين",
+          "hint": "+٦٥ ج فوري و+٢٢٪ زباين لمدة ٨٠ث",
+          "moneyDelta": 65,
+          "reputationDelta": 0.06,
+          "relationDelta": 7,
+          "activeEffect": {
+            "label": "زحمة موقف الميكروباص (+٢٢٪ زباين)",
+            "durationSeconds": 80,
+            "incomeMultiplier": 1.08,
+            "trafficMultiplier": 1.22,
+            "tipMultiplier": 1.0
+          },
+          "outcomeText": "السواقين والركاب بقوا زباين دايمين، والشارع اتنغنغ!"
+        },
+        {
+          "id": "ask_quiet",
+          "label": "اتفق معاهم بهدوء يبطلوا كلاكسات قدام القهوة",
+          "hint": "هدوء و+٠.١٠ سمعة و+٦ علاقة حي",
+          "moneyDelta": 0,
+          "reputationDelta": 0.1,
+          "relationDelta": 6,
+          "outcomeText": "الأسطى محسن كلمهم بذوق وبقوا يركنوا بهدوء واحترام."
+        }
+      ]
+    },
+    {
+      "id": "street_paving_dust",
+      "title": "أشغال رصف وتراب في الشارع",
+      "category": "economic",
+      "categoryLabel": "أزمة مرافق",
+      "severity": "crisis",
+      "speakerId": "inspector",
+      "description": "الحي بيرصف الأسفلت برّه والجو فيه تراب شوية لمدة كام ساعة.",
+      "conditions": { "minDay": 3 },
+      "cooldownSeconds": 400,
+      "choices": [
+        {
+          "id": "install_curtain",
+          "label": "علّق ستارة قماش شيك ورش مية باستمرار",
+          "hint": "-٥٥ ج · تحمي الزباين و+٠.١٠ سمعة",
+          "moneyDelta": -55,
+          "reputationDelta": 0.1,
+          "relationDelta": 5,
+          "outcomeText": "القهوة فضلت زي الفل والزباين مدحوا نظافتك!"
+        },
+        {
+          "id": "wait_it_out",
+          "label": "استنى الأشغال تخلص من غير مصاريف",
+          "hint": "مجاناً · زباين أقل مؤقتاً (-١٢٪)",
+          "moneyDelta": 0,
+          "reputationDelta": -0.05,
+          "relationDelta": 0,
+          "activeEffect": {
+            "label": "تراب الرصف (-١٢٪ زباين)",
+            "durationSeconds": 60,
+            "incomeMultiplier": 0.96,
+            "trafficMultiplier": 0.88,
+            "tipMultiplier": 0.94
+          },
+          "outcomeText": "عدّت على خير والشارع الجديد هيبقى تحفة بعد الرصف."
+        }
+      ]
+    },
+    {
+      "id": "sugar_hoarder_offer",
+      "title": "عرض سكر رخيص مش مضمون المصدر",
+      "category": "economic",
+      "categoryLabel": "أزمة أخلاقية",
+      "severity": "dilemma",
+      "speakerId": "grocer",
+      "description": "تاجر غريب عارض عليك شكاير سكر بنص السعر بس عم سعيد بيقولك «شكله مخزّن بقاله سنين يا معلم!»",
+      "conditions": { "minDay": 2 },
+      "cooldownSeconds": 390,
+      "choices": [
+        {
+          "id": "refuse_bad_sugar",
+          "label": "ارفض فوراً: «صحة الزباين خط أحمر!»",
+          "hint": "+٠.١٤ سمعة و+٨ علاقة حي",
+          "moneyDelta": 0,
+          "reputationDelta": 0.14,
+          "relationDelta": 8,
+          "outcomeText": "عم سعيد قالك «ربنا يباركلك في رزقك يا معلم، الأمانة قبل أي قرش!»"
+        },
+        {
+          "id": "buy_cheap_sugar",
+          "label": "اشترِ شوية توفّر بيهم ١٢٠ ج",
+          "hint": "+١٢٠ ج فوري · خطر على السمعة (-٠.١٦) وعلاقة الحي (-٨)",
+          "moneyDelta": 120,
+          "reputationDelta": -0.16,
+          "relationDelta": -8,
+          "outcomeText": "الزباين اشتكت إن طعم الشاي غريب... التوفير طلع بخسارة سمعة!"
+        }
+      ]
+    },
+    {
+      "id": "neighbor_lost_wallet",
+      "title": "زبون نسي محفظته على الطربيزة!",
+      "category": "social",
+      "categoryLabel": "أمانة وشهامة",
+      "severity": "dilemma",
+      "speakerId": "sabi",
+      "description": "الصبي لقى محفظة تقيلة تحت كرسي بعد ما زبون مشي، وفيها فلوس وكارت عليه رقم تليفون.",
+      "conditions": { "minDay": 1 },
+      "cooldownSeconds": 460,
+      "choices": [
+        {
+          "id": "call_and_return",
+          "label": "كلم صاحبه فوراً واحفظها في درج المعلم",
+          "hint": "+٠.١٦ سمعة و+١٠ علاقة حي · هييجي يشكرك بحدث متفرع!",
+          "moneyDelta": 0,
+          "reputationDelta": 0.16,
+          "relationDelta": 10,
+          "outcomeText": "صاحب المحفظة طار من الفرحة لما كلمته وقالك «جايلك تاني يا أجدع معلم!»",
+          "followUpEventId": "grateful_wallet_owner"
+        },
+        {
+          "id": "keep_at_desk",
+          "label": "سيبها في الدرج لحد ما يرجع يسأل عليها",
+          "hint": "+٠.٠٥ سمعة و+٣ علاقة حي",
+          "moneyDelta": 0,
+          "reputationDelta": 0.05,
+          "relationDelta": 3,
+          "outcomeText": "رجع بعدها بساعة واستلمها كاملة وشكرَك بذوق."
+        }
+      ]
+    },
+    {
+      "id": "tv_match_generator",
+      "title": "النور قطع قبل الماتش بربع ساعة!",
+      "category": "economic",
+      "categoryLabel": "أزمة مرافق",
+      "severity": "crisis",
+      "speakerId": "kiosk",
+      "description": "القهوة مليانة زباين مستنيين الماتش على التلفزيون وفجأة كهربا العمود فصلت!",
+      "conditions": { "minDay": 1, "requiresTv": true },
+      "cooldownSeconds": 400,
+      "choices": [
+        {
+          "id": "rent_generator",
+          "label": "أجّر مولد كهربا سريع من الورشة اللي جنبنا",
+          "hint": "-٨٥ ج · هتاف رهيب (+٢٨٪ دخل وبقشيش!)",
+          "moneyDelta": -85,
+          "reputationDelta": 0.18,
+          "relationDelta": 8,
+          "activeEffect": {
+            "label": "المعلم أنقذ الماتش (+٢٨٪ دخل)",
+            "durationSeconds": 90,
+            "incomeMultiplier": 1.28,
+            "trafficMultiplier": 1.2,
+            "tipMultiplier": 1.25
+          },
+          "outcomeText": "التلفزيون اشتغل قبل ضربة البداية والقهوة كلها هتفت باسمك!"
+        },
+        {
+          "id": "candle_tawla",
+          "label": "ولّع فوانيس وطلع الطاولة والدومينو",
+          "hint": "مجاناً · قعدة دافية (+٠.٠٦ سمعة)",
+          "moneyDelta": 0,
+          "reputationDelta": 0.06,
+          "relationDelta": 4,
+          "outcomeText": "قلبتها سهرة طاولة على ضوء الفوانيس والناس اتبسطت!"
+        }
+      ]
+    },
+    {
+      "id": "kiosk_joint_promo",
+      "title": "عرض مشترك مع صاحب الكشك",
+      "category": "market",
+      "categoryLabel": "شراكة الحي",
+      "severity": "opportunity",
+      "speakerId": "kiosk",
+      "description": "صاحب الكشك بيقترح إن أي حد يشتري جورنال أو كارت شحن من عنده ياخد خصم بسيط على الشاي عندك!",
+      "conditions": { "minDay": 1 },
+      "cooldownSeconds": 360,
+      "choices": [
+        {
+          "id": "accept_joint_promo",
+          "label": "يلا بينا! إيد على إيد تساعد",
+          "hint": "+١٨٪ زباين لمدة ٨٥ث وعلاقة حي +٨",
+          "moneyDelta": 30,
+          "reputationDelta": 0.08,
+          "relationDelta": 8,
+          "activeEffect": {
+            "label": "شراكة الكشك والقهوة (+١٨٪ زباين)",
+            "durationSeconds": 85,
+            "incomeMultiplier": 1.05,
+            "trafficMultiplier": 1.18,
+            "tipMultiplier": 1.08
+          },
+          "outcomeText": "زباين الكشك بقوا يطلعوا على طربيزاتك علطول!"
+        },
+        {
+          "id": "keep_separate",
+          "label": "خلّي كل واحد في حاله أحسن",
+          "hint": "بدون تغيير",
+          "moneyDelta": 0,
+          "reputationDelta": 0,
+          "relationDelta": -2,
+          "outcomeText": "ضحك وقالك «براحتك يا معلم، الجايات أكتر»."
+        }
+      ]
+    },
+    {
+      "id": "foreign_tourists_lost",
+      "title": "سياح تايهين قدام القهوة!",
+      "category": "social",
+      "categoryLabel": "ضيافة مصرية",
+      "severity": "opportunity",
+      "speakerId": "moallem",
+      "description": "جروب سياح ماسكين خريطة وبيدوّروا على طريق المتحف وباين عليهم العطش واللخبطة.",
+      "conditions": { "minDay": 1 },
+      "cooldownSeconds": 380,
+      "choices": [
+        {
+          "id": "welcome_tourists",
+          "label": "ضيّفهم كركديه مثلّج واشرحلهم الطريق بابتسامة",
+          "hint": "-٢٠ ج · بقشيش سخي (+١٦٠ ج) و+٠.١٥ سمعة!",
+          "moneyDelta": 140,
+          "reputationDelta": 0.15,
+          "relationDelta": 6,
+          "outcomeText": "انبهروا بالكرم المصري واتصوروا قدام القهوة وسابوا بقشيش محترم!"
+        },
+        {
+          "id": "call_taxi_fast",
+          "label": "وقّفلهم تاكسي أمين يوصلهم بسرعة",
+          "hint": "+٠.٠٧ سمعة و+٥ علاقة حي",
+          "moneyDelta": 0,
+          "reputationDelta": 0.07,
+          "relationDelta": 5,
+          "outcomeText": "السواق شكرك والسياح مشيوا مبسوطين ومطمنين."
+        }
+      ]
+    },
+    {
+      "id": "tax_audit_friendly",
+      "title": "مراجعة دفاتر روتينية للقهوة",
+      "category": "inspection",
+      "categoryLabel": "رقابة وأوراق",
+      "severity": "dilemma",
+      "speakerId": "inspector",
+      "description": "معاد مراجعة الدفاتر السنوية وصل، والورق محتاج تظبيط سريع عشان كل حاجة تبقى في السليم.",
+      "conditions": { "minDay": 4 },
+      "cooldownSeconds": 460,
+      "choices": [
+        {
+          "id": "hire_accountant",
+          "label": "هات محاسب شاطر يظبط الدفاتر صح",
+          "hint": "-٩٥ ج · ورق ١٠٠٪ سليم و+٠.١٠ سمعة",
+          "moneyDelta": -95,
+          "reputationDelta": 0.1,
+          "relationDelta": 4,
+          "outcomeText": "الدفاتر طلعت زي الكتاب ما بيقول ومن غير ولا ملاحظة!"
+        },
+        {
+          "id": "do_it_yourself",
+          "label": "راجع الدفتر بنفسك على مهلك",
+          "hint": "-٣٥ ج رسوم بسيطة · تمام وعدّت",
+          "moneyDelta": -35,
+          "reputationDelta": 0.03,
+          "relationDelta": 1,
+          "outcomeText": "سهرت عليها شوية بس وفّرت فلوس المحاسب وعدّت مظبوط."
+        }
+      ]
+    },
+    {
+      "id": "supplier_loyalty_deal",
+      "title": "عرض المورد الأمين من العتبة!",
+      "category": "market",
+      "categoryLabel": "نتيجة قرارك",
+      "severity": "opportunity",
+      "speakerId": "grocer",
+      "description": "التاجر اللي اتفقت معاه في أزمة السكر مبسوط من التزامك وعارض عليك سعر جملة خاص لقهوة المعلم!",
+      "conditions": { "minDay": 999 },
+      "cooldownSeconds": 600,
+      "choices": [
+        {
+          "id": "sign_long_deal",
+          "label": "وقّع معاه توريد مستمر بخصم الجملة",
+          "hint": "-٤٠ ج عربون · +٢٥٪ دخل لمدة ١٢٠ث!",
+          "moneyDelta": -40,
+          "reputationDelta": 0.1,
+          "relationDelta": 6,
+          "activeEffect": {
+            "label": "اتفاق جملة العتبة (+٢٥٪ دخل)",
+            "durationSeconds": 120,
+            "incomeMultiplier": 1.25,
+            "trafficMultiplier": 1.06,
+            "tipMultiplier": 1.1
+          },
+          "outcomeText": "بقيت بتجيب أنضف خامات بأحسن سعر في القاهرة!"
+        },
+        {
+          "id": "take_cash_rebate",
+          "label": "خد بضاعة هدية فورية بقيمة ١٨٠ ج",
+          "hint": "+١٨٠ ج فوري في الخزنة",
+          "moneyDelta": 180,
+          "reputationDelta": 0.05,
+          "relationDelta": 3,
+          "outcomeText": "عربيته نزّلت البضاعة الهدية والكل كسبان!"
+        }
+      ]
+    },
+    {
+      "id": "neighborhood_gratitude_party",
+      "title": "وقفة أهل الحي معاك ضد الفتوة!",
+      "category": "social",
+      "categoryLabel": "نتيجة قرارك",
+      "severity": "opportunity",
+      "speakerId": "sheikh",
+      "description": "الشارع كله بيتكلم عن جدعنتك لما رفضت الإتاوة، والناس متجمعة قدام القهوة بتسلّم عليك وتباركلك!",
+      "conditions": { "minDay": 999 },
+      "cooldownSeconds": 600,
+      "choices": [
+        {
+          "id": "treat_whole_street",
+          "label": "اعزم أهل الشارع على شاي بالنعناع!",
+          "hint": "-٥٠ ج · علاقة حي +١٥ و+٢٨٪ زباين وبقشيش!",
+          "moneyDelta": -50,
+          "reputationDelta": 0.22,
+          "relationDelta": 15,
+          "activeEffect": {
+            "label": "فرحة الحتة بالمعلم (+٢٨٪ زباين وبقشيش)",
+            "durationSeconds": 110,
+            "incomeMultiplier": 1.15,
+            "trafficMultiplier": 1.28,
+            "tipMultiplier": 1.28
+          },
+          "outcomeText": "الليلة قلبت عيد في الشارع، واسم «قهوة المعلم» بقى على كل لسان!"
+        },
+        {
+          "id": "thank_warmly",
+          "label": "اشكرهم بكلمة حلوة وكمّل الشغل بحماس",
+          "hint": "+١٤٠ ج مبيعات فورية و+٨ علاقة حي",
+          "moneyDelta": 140,
+          "reputationDelta": 0.12,
+          "relationDelta": 8,
+          "outcomeText": "الشغل ولّع والزباين سابت بقشيش فوق العادة!"
+        }
+      ]
+    },
+    {
+      "id": "student_passed_celebration",
+      "title": "الطالب نجح بمجموع عالي وجاي يحتفل عندك!",
+      "category": "social",
+      "categoryLabel": "نتيجة قرارك",
+      "severity": "opportunity",
+      "speakerId": "hajj",
+      "description": "طالب الثانوية اللي ضيّفته يوم قطع النور جاب ٩٧٪ وجاي مع أهله وصحابه يحتفلوا في قهوتك!",
+      "conditions": { "minDay": 999 },
+      "cooldownSeconds": 600,
+      "choices": [
+        {
+          "id": "honor_table",
+          "label": "افتحلهم ترابيزة الشرف بالحلويات والشاي!",
+          "hint": "+٢١٠ ج بقشيش من أهله و+٠.٢٠ سمعة وعلاقة حي +١٢!",
+          "moneyDelta": 210,
+          "reputationDelta": 0.2,
+          "relationDelta": 12,
+          "activeEffect": {
+            "label": "احتفال النجاح (+٢٠٪ بقشيش)",
+            "durationSeconds": 90,
+            "incomeMultiplier": 1.1,
+            "trafficMultiplier": 1.15,
+            "tipMultiplier": 1.2
+          },
+          "outcomeText": "والده أصرّ يسيب بقشيش كبير للطاقم كله وقال «اللي يزرع خير يحصد خير»!"
+        },
+        {
+          "id": "regular_celebration",
+          "label": "باركله بحرارة واحسبله حساب عادي",
+          "hint": "+١٢٠ ج و+٠.١٠ سمعة",
+          "moneyDelta": 120,
+          "reputationDelta": 0.1,
+          "relationDelta": 5,
+          "outcomeText": "قعدوا ساعتين في ضحك وفرحة وشكروا القهوة!"
+        }
+      ]
+    },
+    {
+      "id": "grateful_wallet_owner",
+      "title": "صاحب المحفظة راجع يشكرك ومعاه صحابه!",
+      "category": "social",
+      "categoryLabel": "نتيجة قرارك",
+      "severity": "opportunity",
+      "speakerId": "moallem",
+      "description": "الزبون اللي رجّعتله محفظته جاب مديره وصحابه من الشركة عشان يعزمهم في «أأمن وأجدع قهوة في مصر»!",
+      "conditions": { "minDay": 999 },
+      "cooldownSeconds": 600,
+      "choices": [
+        {
+          "id": "refuse_tip_honor",
+          "label": "ارفض المكافأة: «دي أمانة يا بيه، نورتونا!»",
+          "hint": "+٠.٢٢ سمعة و+١٢ علاقة حي وبوست زباين!",
+          "moneyDelta": 80,
+          "reputationDelta": 0.22,
+          "relationDelta": 12,
+          "activeEffect": {
+            "label": "سمعة الأمانة (+٢٢٪ بقشيش)",
+            "durationSeconds": 100,
+            "incomeMultiplier": 1.12,
+            "trafficMultiplier": 1.16,
+            "tipMultiplier": 1.22
+          },
+          "outcomeText": "الشركة كلها بقت زباينك الدائمين كل يوم بعد الضهر!"
+        },
+        {
+          "id": "accept_staff_gift",
+          "label": "اقبل هديته الرمزية للطاقم والصبي",
+          "hint": "+٢٦٠ ج فوري و+٠.١٢ سمعة",
+          "moneyDelta": 260,
+          "reputationDelta": 0.12,
+          "relationDelta": 6,
+          "outcomeText": "الصبي والباريستا طاروا من الفرحة ودعوا له ولك!"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "cycleDaysPerSeason": 2,
+  "seasons": [
+    {
+      "id": "ordinary",
+      "name": "أيام عادية رايقة",
+      "shortLabel": "أيام عادية",
+      "badge": "☕",
+      "description": "شغل القهوة اليومي المستقر — زباين الحتة المعتادين ودردشة على الرايق.",
+      "trafficMultiplier": 1.0,
+      "tipMultiplier": 1.0,
+      "moodBonus": 0,
+      "preferredItems": ["tea", "coffee"],
+      "visualTheme": "none"
+    },
+    {
+      "id": "ramadan",
+      "name": "ليالي رمضان الكريم",
+      "shortLabel": "رمضان",
+      "badge": "🏮",
+      "description": "فوانيس وزينة وزحمة رهيبة بعد الفطار! السحلب والكركديه والشيشة عليهم سحب نار.",
+      "trafficMultiplier": 1.38,
+      "tipMultiplier": 1.28,
+      "moodBonus": 14,
+      "preferredItems": ["sahlab", "cold_drinks", "shisha_fruit", "shisha_vip"],
+      "visualTheme": "lanterns"
+    },
+    {
+      "id": "ahly_match",
+      "name": "ليلة ماتش الأهلي",
+      "shortLabel": "ماتش الأهلي",
+      "badge": "⚽",
+      "description": "القهوة مقلوبة والهتاف واصل لآخر الشارع! زحمة ضخمة وسحب مضاعف على الشاي والشيشة.",
+      "trafficMultiplier": 1.48,
+      "tipMultiplier": 1.2,
+      "moodBonus": 10,
+      "preferredItems": ["tea", "shisha_regular", "shisha_fruit"],
+      "visualTheme": "red_banners"
+    },
+    {
+      "id": "thanawya",
+      "name": "موسم امتحانات الثانوية",
+      "shortLabel": "الثانوية",
+      "badge": "📚",
+      "description": "الطلبة وأهاليهم سهرانين يراجعوا — القهوة التركي والشاي شغالين ليل نهار والتركيز عالي.",
+      "trafficMultiplier": 1.18,
+      "tipMultiplier": 1.1,
+      "moodBonus": 4,
+      "preferredItems": ["coffee", "tea"],
+      "visualTheme": "study_lamps"
+    },
+    {
+      "id": "sham_el_nessim",
+      "name": "أجواء شم النسيم",
+      "shortLabel": "شم النسيم",
+      "badge": "🌿",
+      "description": "نسيم الربيع والناس خارجة تتفسح — الليمون بالنعناع والكركديه عاملين شغل عالي.",
+      "trafficMultiplier": 1.26,
+      "tipMultiplier": 1.22,
+      "moodBonus": 12,
+      "preferredItems": ["cold_drinks", "tea"],
+      "visualTheme": "flowers"
+    },
+    {
+      "id": "moulid",
+      "name": "أفراح وليالي المولد",
+      "shortLabel": "المولد",
+      "badge": "✨",
+      "description": "زينة وأنوار وحلاوة المولد في الشارع كله! الزباين مزاجها عالي والبقشيش بيزيد ٢٥٪.",
+      "trafficMultiplier": 1.32,
+      "tipMultiplier": 1.25,
+      "moodBonus": 15,
+      "preferredItems": ["sahlab", "tea", "shisha_vip"],
+      "visualTheme": "moulid_lights"
+    }
+  ]
+}

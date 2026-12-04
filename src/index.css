@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Aref Ruqaa', serif;
+    --font-body: 'Cairo', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--font-body);
+    background-color: #1b120c;
+    color: #f5ebd8;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle warm scrollbar for management drawers */
+.ahwa-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ahwa-scroll::-webkit-scrollbar-track {
+  background: rgba(27, 18, 12, 0.45);
+}
+
+.ahwa-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 155, 56, 0.35);
+  border-radius: 3px;
+}
+
+.ahwa-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 155, 56, 0.55);
+}
+
+@keyframes kenBurnsZoomIn {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(0, -1.5%, 0);
+  }
+}
+
+@keyframes kenBurnsZoomOut {
+  0% {
+    transform: scale(1.14) translate3d(0, -1%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kenBurnsPanLeft {
+  0% {
+    transform: scale(1.12) translate3d(3%, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-3%, 0, 0);
+  }
+}
+
+@keyframes kenBurnsPanRight {
+  0% {
+    transform: scale(1.12) translate3d(-3%, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(3%, 0, 0);
+  }
+}
+
+.ken-burns-zoom-in {
+  animation: kenBurnsZoomIn 7.5s ease-out forwards;
+}
+
+.ken-burns-zoom-out {
+  animation: kenBurnsZoomOut 7.5s ease-out forwards;
+}
+
+.ken-burns-pan-left {
+  animation: kenBurnsPanLeft 7.5s ease-in-out forwards;
+}
+
+.ken-burns-pan-right {
+  animation: kenBurnsPanRight 7.5s ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

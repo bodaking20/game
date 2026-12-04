@@ -1,0 +1,210 @@
+{
+  "maxActiveOrders": 3,
+  "maxStreakBonusSteps": 5,
+  "streakBonusStepPct": 10,
+  "declineCooldownSeconds": 20,
+  "clients": [
+    {
+      "id": "client_workshop",
+      "name": "ورشة الأسطى محسن للميكانيكا",
+      "contactName": "الأسطى محسن",
+      "badge": "🔧",
+      "locationHint": "ناصية الشارع التاني",
+      "preferredItems": ["tea", "coffee"],
+      "greeting": "العربيات واقفة طابور والعيال محتاجين شاي تقيل يصحّيهم!"
+    },
+    {
+      "id": "client_barber",
+      "name": "صالون الحاج سيد للحلاقة",
+      "contactName": "عم سيد الحلاق",
+      "badge": "💈",
+      "locationHint": "قصاد القهوة على طول",
+      "preferredItems": ["tea", "cold_drinks", "coffee"],
+      "greeting": "زباين الحلاقة كتير النهاردة وعايزين ضيافة تشرّف!"
+    },
+    {
+      "id": "client_lawyer",
+      "name": "مكتب الأستاذ شريف المحامي",
+      "contactName": "أستاذ شريف",
+      "badge": "⚖️",
+      "locationHint": "الدور التاني فوق البقالة",
+      "preferredItems": ["coffee", "tea"],
+      "greeting": "عندنا جلسة صلح مهمة ومحتاجين قهوة مظبوط بوش!"
+    },
+    {
+      "id": "client_grocer",
+      "name": "بقالة عم سعيد والأولاد",
+      "contactName": "عم سعيد",
+      "badge": "🛒",
+      "locationHint": "يمين القهوة ببابين",
+      "preferredItems": ["tea", "cold_drinks"],
+      "greeting": "بنفرّغ بضاعة التلاجة ومحتاجين حاجة ساقعة أو شاي بالنعناع!"
+    },
+    {
+      "id": "client_bakery",
+      "name": "فرن عم رجب البلدي",
+      "contactName": "عم رجب",
+      "badge": "🥖",
+      "locationHint": "أول الحارة",
+      "preferredItems": ["tea", "sahlab"],
+      "greeting": "العجين طالع سخن والفرّانين طالبين صينية من إيد المعلم!"
+    },
+    {
+      "id": "client_koshary",
+      "name": "محل كشري الزعيم",
+      "contactName": "كابتن طارق",
+      "badge": "🍲",
+      "locationHint": "الشارع العمومي",
+      "preferredItems": ["cold_drinks", "tea"],
+      "greeting": "زحمة الغدا شغالة وعايزين صواني شاي وكركديه للطاقم!"
+    },
+    {
+      "id": "client_pharmacy",
+      "name": "صيدلية النيل الساهرة",
+      "contactName": "دكتور مينا",
+      "badge": "🩺",
+      "locationHint": "الميدان الصغير",
+      "preferredItems": ["coffee", "sahlab"],
+      "greeting": "الوردية طويلة النهاردة وقهوتك هي اللي بتظبط المزاج!"
+    },
+    {
+      "id": "client_study_center",
+      "name": "سنتر النجاح للمراجعة",
+      "contactName": "مستر كريم",
+      "badge": "📚",
+      "locationHint": "عمارة النور",
+      "preferredItems": ["coffee", "cold_drinks", "sahlab"],
+      "greeting": "المدرسين في استراحة بين الحصص وعايزين طلبات سريعة!"
+    },
+    {
+      "id": "client_studio",
+      "name": "استوديو ليالي للفرح",
+      "contactName": "المصوّر هيثم",
+      "badge": "📸",
+      "locationHint": "جنب السوبر ماركت",
+      "preferredItems": ["cold_drinks", "shisha_regular", "coffee"],
+      "greeting": "المعازيم جم يتصوروا وعايزين ضيافة فخمة من قهوتك!"
+    },
+    {
+      "id": "client_tailor",
+      "name": "أتيليه العم حنفي للخياطة",
+      "contactName": "عم حنفي الترزي",
+      "badge": "🧵",
+      "locationHint": "حارة الفوانيس",
+      "preferredItems": ["tea", "sahlab", "coffee"],
+      "greeting": "بنقفل بدل العيد والسهرة طويلة، ابعتلنا صينية دافية!"
+    },
+    {
+      "id": "client_cargo",
+      "name": "مكتب شحن العتبة السريع",
+      "contactName": "الحاج مصطفى",
+      "badge": "📦",
+      "locationHint": "آخر الشارع",
+      "preferredItems": ["tea", "coffee", "shisha_fruit"],
+      "greeting": "التجار قاعدين بيتفقوا على صفقة ومحتاجين واجب تقيل!"
+    },
+    {
+      "id": "client_diwan",
+      "name": "مضيفة كبار الحارة",
+      "contactName": "الحاج محمود",
+      "badge": "🏛️",
+      "locationHint": "ساحة الحارة",
+      "preferredItems": ["coffee", "shisha_vip", "sahlab", "tea"],
+      "greeting": "ضيوف غاليين مشرّفين المضيفة وعايزين أحلى ضيافة في الحي!"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "contract_morning_offices",
+      "title": "عقد صباح مكاتب الحي",
+      "clientName": "اتحاد مكاتب ومصالح الشارع",
+      "badge": "☕",
+      "description": "توريد مشروبات سخنة يومية لكل المكاتب والمحلات المجاورة طوال الأسبوع.",
+      "metric": "hotDrinks",
+      "target": 24,
+      "rewardMoney": 1800,
+      "rewardTokens": 6,
+      "rewardXp": 120,
+      "rewardSeasonPoints": 90,
+      "rewardRelation": 6,
+      "rewardCrateId": null
+    },
+    {
+      "id": "contract_night_gathering",
+      "title": "عقد سهرات وليالي الشارع",
+      "clientName": "رابطة تجار وأهل الحي",
+      "badge": "🌙",
+      "description": "خدمة وتوريد ٤٠ طلب متنوع من قهوة المعلم على مدار الأسبوع.",
+      "metric": "totalOrders",
+      "target": 40,
+      "rewardMoney": 2600,
+      "rewardTokens": 8,
+      "rewardXp": 160,
+      "rewardSeasonPoints": 120,
+      "rewardRelation": 8,
+      "rewardCrateId": "baladi_box"
+    },
+    {
+      "id": "contract_neighborhood_feast",
+      "title": "عقد أفراح ومناسبات الحارة",
+      "clientName": "مضيفة كبار المنطقة",
+      "badge": "🎉",
+      "description": "تغطية طلبات ومبيعات كبيرة لمناسبات الحي بقيمة ١,٦٠٠ ج إيراد في الأسبوع.",
+      "metric": "revenue",
+      "target": 1600,
+      "rewardMoney": 3400,
+      "rewardTokens": 10,
+      "rewardXp": 200,
+      "rewardSeasonPoints": 150,
+      "rewardRelation": 10,
+      "rewardCrateId": "souq_crate"
+    }
+  ],
+  "loyaltyRanks": [
+    {
+      "rank": 1,
+      "title": "مبتدئ الصواني",
+      "minScore": 0,
+      "badge": "🥉",
+      "payoutBonusPct": 0,
+      "tipBonusPct": 0,
+      "prepSpeedBonusPct": 0
+    },
+    {
+      "rank": 2,
+      "title": "صبي الشارع الشاطر",
+      "minScore": 5,
+      "badge": "🥈",
+      "payoutBonusPct": 5,
+      "tipBonusPct": 3,
+      "prepSpeedBonusPct": 0
+    },
+    {
+      "rank": 3,
+      "title": "معلم التوصيل",
+      "minScore": 15,
+      "badge": "🥇",
+      "payoutBonusPct": 10,
+      "tipBonusPct": 6,
+      "prepSpeedBonusPct": 4
+    },
+    {
+      "rank": 4,
+      "title": "عميد طلبات الحي",
+      "minScore": 30,
+      "badge": "🏆",
+      "payoutBonusPct": 15,
+      "tipBonusPct": 9,
+      "prepSpeedBonusPct": 7
+    },
+    {
+      "rank": 5,
+      "title": "أسطورة صواني المحروسة",
+      "minScore": 50,
+      "badge": "👑",
+      "payoutBonusPct": 22,
+      "tipBonusPct": 12,
+      "prepSpeedBonusPct": 10
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "types": {
+    "student": {
+      "id": "student",
+      "label": "طالب",
+      "spriteArchetype": "student",
+      "names": ["مؤمن", "كريم", "ميدو", "يوسف", "علي"],
+      "preferredItems": ["tea", "cold_drinks", "sahlab"],
+      "preferredVariants": ["مظبوط", "زيادة", "ليمون بالنعناع"],
+      "patienceMultiplier": 1.15,
+      "tipMultiplier": 0.75,
+      "weight": 22,
+      "mistakeChanceBoost": 0,
+      "complaints": [
+        "يا عم ده {wrong} وأنا طالب {wanted}!",
+        "إيه ده يا كابتن! أنا قايل {wanted} مش {wrong}!"
+      ]
+    },
+    "employee": {
+      "id": "employee",
+      "label": "موظف",
+      "spriteArchetype": "effendi",
+      "names": ["أستاذ شريف", "بشمهندس ياسر", "أستاذ جمال", "أستاذ خالد"],
+      "preferredItems": ["coffee", "tea"],
+      "preferredVariants": ["مظبوط", "عالريحة", "مانو"],
+      "patienceMultiplier": 0.9,
+      "tipMultiplier": 1.1,
+      "weight": 22,
+      "mistakeChanceBoost": 0.02,
+      "complaints": [
+        "عندي شغل يا معلم! طلبته {wanted} مش {wrong}!",
+        "يا أستاذ ده {wrong}، لو سمحت ظبطه {wanted} بسرعة!"
+      ]
+    },
+    "elder": {
+      "id": "elder",
+      "label": "راجل كبير",
+      "spriteArchetype": "hajj",
+      "names": ["الحاج متولي", "عم نبيل", "الحاج صابر", "عم فؤاد"],
+      "preferredItems": ["tea", "coffee", "shisha_regular"],
+      "preferredVariants": ["كشري", "مظبوط", "خفيف", "سادة"],
+      "patienceMultiplier": 1.25,
+      "tipMultiplier": 1.0,
+      "weight": 18,
+      "mistakeChanceBoost": 0,
+      "complaints": [
+        "يا ابني السكر ده {wrong} وأنا بشربه {wanted}!",
+        "ربنا يهديك يا صبي، أنا قولتلك {wanted} مش {wrong}."
+      ]
+    },
+    "girl": {
+      "id": "girl",
+      "label": "بنت",
+      "spriteArchetype": "shab",
+      "names": ["سلمى", "ندى", "مريم", "نور", "ياسمين"],
+      "preferredItems": ["cold_drinks", "sahlab", "tea", "coffee"],
+      "preferredVariants": ["بالنعناع", "ليمون بالنعناع", "كركديه ساقع", "بالمكسرات", "مظبوط"],
+      "patienceMultiplier": 1.0,
+      "tipMultiplier": 1.25,
+      "weight": 16,
+      "mistakeChanceBoost": 0,
+      "complaints": [
+        "لو سمحت ده طلع {wrong} مش {wanted}!",
+        "معلش يا معلم، ممكن نبدّله بـ {wanted}؟"
+      ]
+    },
+    "microbus_driver": {
+      "id": "microbus_driver",
+      "label": "سايق ميكروباص",
+      "spriteArchetype": "ustaz",
+      "names": ["الأسطى علاء", "الأسطى رضا", "الأسطى سمير", "الأسطى طارق"],
+      "preferredItems": ["tea", "coffee", "shisha_regular"],
+      "preferredVariants": ["كشري", "خمسينة", "سادة", "تفاح"],
+      "patienceMultiplier": 0.78,
+      "tipMultiplier": 1.15,
+      "weight": 13,
+      "mistakeChanceBoost": 0.03,
+      "complaints": [
+        "العربية واقفة بره يا معلم! ده {wrong} مش {wanted}!",
+        "إنجزني يا صبي! عايزه {wanted} عشان عندي دور!"
+      ]
+    },
+    "vip": {
+      "id": "vip",
+      "label": "VIP",
+      "spriteArchetype": "effendi",
+      "names": ["دكتور طارق", "كابتن هيثم", "البيه الكبير", "الأستاذ عاصم"],
+      "preferredItems": ["coffee", "shisha_vip", "shisha_fruit", "sahlab"],
+      "preferredVariants": ["محوج", "مظبوط", "خلطة المعلم", "بالمكسرات"],
+      "patienceMultiplier": 0.82,
+      "tipMultiplier": 2.1,
+      "weight": 6,
+      "mistakeChanceBoost": 0.02,
+      "complaints": [
+        "غير مقبول! طلبت {wanted} وجايلي {wrong}!",
+        "يا معلم، أنا زبون VIP وطلبي {wanted} مش {wrong}!"
+      ]
+    },
+    "abdelrahman": {
+      "id": "abdelrahman",
+      "label": "عبدالرحمن (زبون مظبوط!)",
+      "spriteArchetype": "student",
+      "names": ["عبدالرحمن"],
+      "preferredItems": ["tea", "coffee"],
+      "preferredVariants": ["مظبوط"],
+      "patienceMultiplier": 0.62,
+      "tipMultiplier": 1.65,
+      "weight": 8,
+      "mistakeChanceBoost": 0.14,
+      "complaints": [
+        "عبدالرحمن: أنا قولتلك مظبوط مش {wrong}! هزعل!",
+        "عبدالرحمن: يا معلم ده {wrong}! أنا مبشربش غير مظبوط!"
+      ]
+    }
+  }
+}

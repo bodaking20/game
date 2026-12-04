@@ -1,0 +1,362 @@
+{
+  "durationDays": 30,
+  "pointsPerTier": 100,
+  "maxTier": 15,
+  "premiumCostTokens": 25,
+  "doublePointsBoostSeconds": 900,
+  "missionBonusPoints": {
+    "dailyMissionClaim": 25,
+    "weeklyMissionClaim": 75,
+    "storyChapterComplete": 100
+  },
+  "dailyQuests": [
+    {
+      "id": "sp_d_orders",
+      "title": "صبّ ٨ طلبات للزباين",
+      "description": "قدّم ٨ مشروبات أو شيشة للزباين النهاردة",
+      "metric": "ordersToday",
+      "target": 8,
+      "points": 45
+    },
+    {
+      "id": "sp_d_hot",
+      "title": "٤ شاي وقهوة مظبوط",
+      "description": "حضّر ٤ طلبات سخنة على النصبة اليوم",
+      "metric": "hotDrinksToday",
+      "target": 4,
+      "points": 40
+    },
+    {
+      "id": "sp_d_income",
+      "title": "إيراد اليوم ٢٢٠ ج",
+      "description": "اجمع ٢٢٠ جنيه من شغل القهوة النهاردة",
+      "metric": "moneyToday",
+      "target": 220,
+      "points": 50
+    }
+  ],
+  "weeklyQuests": [
+    {
+      "id": "sp_w_orders",
+      "title": "٤٥ طلب في الأسبوع",
+      "description": "خدمة مستمرة طول الأسبوع لحد ٤٥ طلب",
+      "metric": "ordersWeek",
+      "target": 45,
+      "points": 140
+    },
+    {
+      "id": "sp_w_income",
+      "title": "حصيلة الأسبوع ١,٥٠٠ ج",
+      "description": "وصّل إيراد القهوة الأسبوعي إلى ١,٥٠٠ جنيه",
+      "metric": "moneyWeek",
+      "target": 1500,
+      "points": 160
+    },
+    {
+      "id": "sp_w_mistakes",
+      "title": "إنقاذ ٣ طلبات غلط",
+      "description": "ابعت الصبي يلحق ٣ زباين قبل ما يزعلوا خلال الأسبوع",
+      "metric": "mistakesWeek",
+      "target": 3,
+      "points": 150
+    }
+  ],
+  "seasons": [
+    {
+      "id": "ramadan_nights",
+      "number": 1,
+      "name": "موسم ليالي رمضان",
+      "shortName": "ليالي رمضان",
+      "subtitle": "فوانيس نحاس وخيامية وسحور وسهرات لحد الفجر",
+      "badge": "🌙",
+      "accentHex": "#facc15",
+      "bannerBgClass": "from-[#1c2b21] via-[#2b2012] to-[#1d140d]",
+      "exclusiveDecor": {
+        "id": "decor_ramadan_khayamiya",
+        "name": "زينة خيامية وفوانيس النحاس",
+        "description": "قماش خيامية ملوّن وفانوس نحاس كبير يفرش جو رمضان الأصيل في القهوة طول السنة.",
+        "badge": "🏮",
+        "bonusLabel": "+٦٪ بقشيش · +٥ مود القهوة",
+        "bonuses": {
+          "tipPct": 6,
+          "moodBonus": 5
+        }
+      },
+      "exclusiveGuest": {
+        "id": "season_guest_hakawati",
+        "title": "حكواتي الحارة الأسطوري",
+        "category": "others",
+        "categoryLabel": "ضيف موسم حصري",
+        "rarity": "legendary",
+        "spriteKey": "season_guest_hakawati",
+        "shirtColor": "#15803d",
+        "accentColor": "#facc15",
+        "appearanceConditions": {
+          "minReputation": 1.0
+        },
+        "conditionHint": "ضيف حصري لموسم ليالي رمضان (المستوى ١٥ المميز)",
+        "entranceScene": {
+          "type": "crowd",
+          "propLabel": "ربابة وفانوس نحاس قديم",
+          "headline": "حكواتي الحارة الأسطوري دخل بالربابة!",
+          "description": "أهل الحتة كلهم اتجمعوا حوالين الترابيزات عشان يسمعوا حكاويه عن زمان."
+        },
+        "favoriteDrink": "tea",
+        "favoriteDrinkLabel": "شاي بالنعناع في كوباية خمسينة",
+        "tipAmount": 680,
+        "specialReward": {
+          "type": "gem",
+          "label": "جوهرة الحكواتي",
+          "description": "بيسيب لك +٦ تميّز وبقشيش ضخم وسمعة تطير في السما",
+          "value": 6,
+          "autographTitle": "دفتر حكاوي ليالي رمضان",
+          "autographStory": "«أحلى قعدة وسهرة في القاهرة عند المعلم ده!» — حكواتي الحارة"
+        },
+        "dialogues": {
+          "greeting": "رمضان كريم يا معلم! جيت أروي حكاية القهوة اللي صيتها وصل لآخر المحروسة!",
+          "specialOrderLine": "هاتلي شاي بالنعناع مظبوط كده يروّق الصوت قبل ما أبدأ الحكاية!",
+          "weirdQuestion": "تفتكر إيه السر الحقيقي اللي بيخلي الزبون يرجع للقهوة كل ليلة؟",
+          "weirdChoices": [
+            {
+              "label": "الضحكة الحلوة ولمّة الصحاب",
+              "reply": "عليك نور يا معلم! القهوة ونس قبل ما تكون كوباية!",
+              "bonusTip": 190,
+              "repDelta": 0.14
+            },
+            {
+              "label": "الشاي التقيل والنعناع الطازة",
+              "reply": "يا سلام على المزاج! ده كلام معلمين كبار فعلاً!",
+              "bonusTip": 160,
+              "repDelta": 0.12
+            }
+          ],
+          "selfieLine": "يلا صورة بالربابة والفانوس مع أحلى زباين في الحتة!",
+          "farewellLine": "ليلة ولا ألف ليلة يا معلم، هنرجع تاني نكمل الحكاية!"
+        }
+      }
+    },
+    {
+      "id": "football_fever",
+      "number": 2,
+      "name": "موسم الكورة والقمة",
+      "shortName": "موسم الكورة",
+      "subtitle": "أجواء الماتشات الكبيرة والتشجيع النظيف وزحمة القهوة",
+      "badge": "⚽",
+      "accentHex": "#60a5fa",
+      "bannerBgClass": "from-[#162436] via-[#2b1d14] to-[#1a120d]",
+      "exclusiveDecor": {
+        "id": "decor_stadium_banner",
+        "name": "رايات القمة وإضاءة الاستاد",
+        "description": "أعلام ملوّنة (بدون شعارات) وكشافات ماتش تخلي كل ليلة في القهوة زي ليلة النهائي.",
+        "badge": "🏟️",
+        "bonusLabel": "+٨٪ إقبال زباين · +٥٪ صافي دخل",
+        "bonuses": {
+          "trafficPct": 8,
+          "incomePct": 5
+        }
+      },
+      "exclusiveGuest": {
+        "id": "season_guest_commentator",
+        "title": "المعلّق الأسطوري",
+        "category": "football",
+        "categoryLabel": "ضيف موسم حصري",
+        "rarity": "legendary",
+        "spriteKey": "season_guest_commentator",
+        "shirtColor": "#2563eb",
+        "accentColor": "#fde047",
+        "appearanceConditions": {
+          "minReputation": 1.0
+        },
+        "conditionHint": "ضيف حصري لموسم الكورة والقمة (المستوى ١٥ المميز)",
+        "entranceScene": {
+          "type": "camera_crew",
+          "propLabel": "مايك التعليق الأيقوني",
+          "headline": "المعلّق الأسطوري وصل القهوة بصوته الرنّان!",
+          "description": "الزباين كلها صقّفت وطلبت منه يقول جملته الشهيرة «ياااا ربااااه»!"
+        },
+        "favoriteDrink": "coffee",
+        "favoriteDrinkLabel": "قهوة تركي سادة تقيلة",
+        "tipAmount": 720,
+        "specialReward": {
+          "type": "boost",
+          "label": "هتاف الاستاد",
+          "description": "بوست زباين وبقشيش ناري لمدة دقيقتين في القهوة",
+          "value": 120,
+          "autographTitle": "ورقة تشكيل الماتش موقّعة",
+          "autographStory": "«يا ربااااه على فنجان القهوة المظبوط ده — هدف في التسعين!»"
+        },
+        "dialogues": {
+          "greeting": "مساء الجمال يا معلم! القهوة النهاردة عاملة زي استاد مليان على آخره!",
+          "specialOrderLine": "فنجان قهوة تركي في المقص كده قبل صافرة البداية!",
+          "weirdQuestion": "لو هتعلّق على صبّة كوباية شاي حلوة تقول إيه؟",
+          "weirdChoices": [
+            {
+              "label": "ياااه! شاي في الزاوية التسعين!",
+              "reply": "هاهاها! انت جاهز تقعد مكاني في كابينة التعليق يا معلم!",
+              "bonusTip": 210,
+              "repDelta": 0.14
+            },
+            {
+              "label": "تيكي تاكا بين النصبة والصبي!",
+              "reply": "تحليل تكتيكي عالي جداً — فريق القهوة بيلعب بروح عالية!",
+              "bonusTip": 180,
+              "repDelta": 0.12
+            }
+          ],
+          "selfieLine": "صورة تذكارية مع جمهور القهوة المحترم — تشجيع بروح رياضية!",
+          "farewellLine": "أحلى سهرة كورة، وماتش القهوة دايماً كسبان!"
+        }
+      }
+    },
+    {
+      "id": "cozy_winter",
+      "number": 3,
+      "name": "موسم ليالي الشتا والسحلب",
+      "shortName": "موسم الشتا",
+      "subtitle": "دفا السحلب والمكسرات وريحة القرفة في ليالي المطر",
+      "badge": "❄️",
+      "accentHex": "#38bdf8",
+      "bannerBgClass": "from-[#172838] via-[#2b1f18] to-[#1a120d]",
+      "exclusiveDecor": {
+        "id": "decor_winter_brazier",
+        "name": "منقد الجمر وركن السحلب الدافي",
+        "description": "منقد نحاس دافي وبرطمانات قرفة ومكسرات تخلي القهوة أدفى مكان في الشارع.",
+        "badge": "🔥",
+        "bonusLabel": "+٨٪ سرعة تحضير · +٦٪ بقشيش",
+        "bonuses": {
+          "prepSpeedPct": 8,
+          "tipPct": 6
+        }
+      },
+      "exclusiveGuest": {
+        "id": "season_guest_winter_poet",
+        "title": "شاعر القهوة والليل",
+        "category": "singers",
+        "categoryLabel": "ضيف موسم حصري",
+        "rarity": "legendary",
+        "spriteKey": "season_guest_winter_poet",
+        "shirtColor": "#0ea5e9",
+        "accentColor": "#fde68a",
+        "appearanceConditions": {
+          "minReputation": 1.0
+        },
+        "conditionHint": "ضيف حصري لموسم ليالي الشتا (المستوى ١٥ المميز)",
+        "entranceScene": {
+          "type": "car",
+          "propLabel": "دفتر أشعار ووشاح صوف دافي",
+          "headline": "شاعر القهوة والليل شرّف في ليلة شتا دافية!",
+          "description": "الكل سكت باحترام لما بدأ يقول أبيات خفيفة عن ريحة القهوة وقت المطر."
+        },
+        "favoriteDrink": "sahlab",
+        "favoriteDrinkLabel": "سحلب بالمكسرات والقرفة",
+        "tipAmount": 700,
+        "specialReward": {
+          "type": "gem",
+          "label": "وسام ليلة الدفا",
+          "description": "بيسيب لك +٦ تميّز وتوقيع شاعري يرفع قيمة القهوة",
+          "value": 6,
+          "autographTitle": "قصيدة «كوباية شاي في المطر»",
+          "autographStory": "«في عز البرد، دفا القهوة دي بيجمع القلوب.» — شاعر الليل"
+        },
+        "dialogues": {
+          "greeting": "الدنيا بتمطر بره، بس قهوتك يا معلم فيها دفا يفتح النفس للكتابة!",
+          "specialOrderLine": "مج سحلب سخن بالمكسرات والقرفة يخلي الكلام يطلع شعر!",
+          "weirdQuestion": "إيه أكتر صوت بتحبه في القهوة ليالي الشتا؟",
+          "weirdChoices": [
+            {
+              "label": "صوت غليان البراد وخبطة الكوبايات",
+              "reply": "ده سيمفونية مصرية أصيلة يا معلم!",
+              "bonusTip": 200,
+              "repDelta": 0.14
+            },
+            {
+              "label": "ضحك الزباين على ترابيزة الطاولة",
+              "reply": "الله عليك! الدفا الحقيقي في لمة الناس الطيبة!",
+              "bonusTip": 175,
+              "repDelta": 0.12
+            }
+          ],
+          "selfieLine": "صورة حلوة وسط بخار السحلب وأضواء الفوانيس الدافية!",
+          "farewellLine": "تسلم إيدك يا معلم، هكتب قصيدة مخصوص في قهوتك!"
+        }
+      }
+    }
+  ],
+  "tiers": [
+    {
+      "tier": 1,
+      "free": { "type": "money", "amount": 180, "label": "١٨٠ ج" },
+      "premium": { "type": "tokens", "amount": 3, "label": "٣ تميّز" }
+    },
+    {
+      "tier": 2,
+      "free": { "type": "talent_xp", "amount": 80, "label": "+٨٠ خبرة معلم" },
+      "premium": { "type": "money", "amount": 450, "label": "٤٥٠ ج" }
+    },
+    {
+      "tier": 3,
+      "free": { "type": "shards", "amount": 25, "label": "٢٥ شظية تحف" },
+      "premium": { "type": "antique_crate", "crateId": "baladi_box", "amount": 1, "label": "صندوق بلدي" }
+    },
+    {
+      "tier": 4,
+      "free": { "type": "money", "amount": 320, "label": "٣٢٠ ج" },
+      "premium": { "type": "tokens", "amount": 4, "label": "٤ تميّز" }
+    },
+    {
+      "tier": 5,
+      "free": { "type": "tokens", "amount": 2, "label": "٢ تميّز" },
+      "premium": { "type": "talent_xp", "amount": 180, "label": "+١٨٠ خبرة معلم" }
+    },
+    {
+      "tier": 6,
+      "free": { "type": "money", "amount": 450, "label": "٤٥٠ ج" },
+      "premium": { "type": "shards", "amount": 60, "label": "٦٠ شظية تحف" }
+    },
+    {
+      "tier": 7,
+      "free": { "type": "talent_xp", "amount": 140, "label": "+١٤٠ خبرة معلم" },
+      "premium": { "type": "antique_crate", "crateId": "souq_crate", "amount": 1, "label": "صندوق العتبة" }
+    },
+    {
+      "tier": 8,
+      "free": { "type": "shards", "amount": 45, "label": "٤٥ شظية تحف" },
+      "premium": { "type": "money", "amount": 900, "label": "٩٠٠ ج" }
+    },
+    {
+      "tier": 9,
+      "free": { "type": "money", "amount": 650, "label": "٦٥٠ ج" },
+      "premium": { "type": "tokens", "amount": 5, "label": "٥ تميّز" }
+    },
+    {
+      "tier": 10,
+      "free": { "type": "antique_crate", "crateId": "baladi_box", "amount": 1, "label": "صندوق بلدي" },
+      "premium": { "type": "antique_crate", "crateId": "souq_crate", "amount": 1, "label": "صندوق العتبة" }
+    },
+    {
+      "tier": 11,
+      "free": { "type": "talent_xp", "amount": 220, "label": "+٢٢٠ خبرة معلم" },
+      "premium": { "type": "money", "amount": 1400, "label": "١,٤٠٠ ج" }
+    },
+    {
+      "tier": 12,
+      "free": { "type": "tokens", "amount": 3, "label": "٣ تميّز" },
+      "premium": { "type": "shards", "amount": 95, "label": "٩٥ شظية تحف" }
+    },
+    {
+      "tier": 13,
+      "free": { "type": "money", "amount": 950, "label": "٩٥٠ ج" },
+      "premium": { "type": "tokens", "amount": 6, "label": "٦ تميّز" }
+    },
+    {
+      "tier": 14,
+      "free": { "type": "shards", "amount": 80, "label": "٨٠ شظية تحف" },
+      "premium": { "type": "antique_crate", "crateId": "khan_royal", "amount": 1, "label": "صندوق خان الخليلي" }
+    },
+    {
+      "tier": 15,
+      "free": { "type": "exclusive_decor", "amount": 1, "label": "ديكور الموسم الحصري" },
+      "premium": { "type": "exclusive_guest", "amount": 1, "label": "الضيف الحصري + ١٠ تميّز" }
+    }
+  ]
+}

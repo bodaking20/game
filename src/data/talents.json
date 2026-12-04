@@ -1,0 +1,404 @@
+{
+  "maxLevel": 30,
+  "starterPoints": 1,
+  "respecBaseMoneyCost": 300,
+  "respecMoneyStep": 200,
+  "respecMaxMoneyCost": 1500,
+  "respecTokenCost": 5,
+  "xpRewards": {
+    "orderServed": 12,
+    "specialOrderServed": 18,
+    "mistakeFixed": 15,
+    "dailyMission": 45,
+    "majorMission": 120,
+    "storyChapter": 180,
+    "celebrityVisit": 90,
+    "economicDecision": 35
+  },
+  "branches": [
+    {
+      "id": "service",
+      "name": "فرع الخدمة والكيف",
+      "shortLabel": "الخدمة",
+      "subtitle": "سرعة التحضير، صبر الزباين، وتقليل الأخطاء",
+      "accentHex": "#34d399",
+      "badgeBgClass": "bg-[#0f3829] text-[#6ee7b7] border-[#34d399]/55"
+    },
+    {
+      "id": "commerce",
+      "name": "فرع التجارة والربح",
+      "shortLabel": "التجارة",
+      "subtitle": "أرباح أعلى، بقشيش أكرم، وتوفير مصاريف",
+      "accentHex": "#facc15",
+      "badgeBgClass": "bg-[#3f2a0d] text-[#fde047] border-[#facc15]/60"
+    },
+    {
+      "id": "relations",
+      "name": "فرع العلاقات والهيبة",
+      "shortLabel": "العلاقات",
+      "subtitle": "علاقة الحي، زباين أكتر، ومشاهير أسرع",
+      "accentHex": "#c084fc",
+      "badgeBgClass": "bg-[#301645] text-[#e9d5ff] border-[#c084fc]/60"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "srv_fast_hands",
+      "branchId": "service",
+      "tier": 1,
+      "column": "center",
+      "name": "إيد خفيفة على النصبة",
+      "shortName": "إيد خفيفة",
+      "description": "الباريستا والشيّاش بيشتغلوا بنَفَس أسرع من غير ما يبوظوا طعم الكوباية.",
+      "maxRank": 3,
+      "parentIds": [],
+      "minParentRank": 0,
+      "minBranchPoints": 0,
+      "isKeystone": false,
+      "iconName": "flame",
+      "perRank": {
+        "prepSpeedPct": 6
+      },
+      "effectSummary": "+٦٪ سرعة تحضير لكل مستوى"
+    },
+    {
+      "id": "srv_warm_welcome",
+      "branchId": "service",
+      "tier": 2,
+      "column": "right",
+      "name": "كلام حلو يطوّل البال",
+      "shortName": "طولة بال",
+      "description": "الزباين (حتى عبدالرحمن!) بيستنوا وقت أطول لو حصل غلطة في الطلب.",
+      "maxRank": 3,
+      "parentIds": ["srv_fast_hands"],
+      "minParentRank": 1,
+      "minBranchPoints": 1,
+      "isKeystone": false,
+      "iconName": "clock",
+      "perRank": {
+        "patiencePct": 12
+      },
+      "effectSummary": "+١٢٪ صبر للزباين لكل مستوى"
+    },
+    {
+      "id": "srv_sharp_eye",
+      "branchId": "service",
+      "tier": 2,
+      "column": "left",
+      "name": "عين المعلم الصقر",
+      "shortName": "عين صقر",
+      "description": "متابعة المعلم للنصبة بتقلل لخبطة السكر والطلبات الغلط بشكل ملحوظ.",
+      "maxRank": 3,
+      "parentIds": ["srv_fast_hands"],
+      "minParentRank": 1,
+      "minBranchPoints": 1,
+      "isKeystone": false,
+      "iconName": "eye",
+      "perRank": {
+        "mistakeReductionPct": 12
+      },
+      "effectSummary": "-١٢٪ نسبة أخطاء الطلبات لكل مستوى"
+    },
+    {
+      "id": "srv_sabi_sprint",
+      "branchId": "service",
+      "tier": 3,
+      "column": "right",
+      "name": "جري الصبي على الصينية",
+      "shortName": "جري الصبي",
+      "description": "الصبي بيطير بين الترابيزات بالصينية من غير ما ينقط شاي ويزوّد مود القهوة.",
+      "maxRank": 3,
+      "parentIds": ["srv_warm_welcome"],
+      "minParentRank": 2,
+      "minBranchPoints": 4,
+      "isKeystone": false,
+      "iconName": "zap",
+      "perRank": {
+        "sabiSpeedPct": 10,
+        "moodBonus": 3
+      },
+      "effectSummary": "+١٠٪ سرعة الصبي و+٣ مود لكل مستوى"
+    },
+    {
+      "id": "srv_staff_stamina",
+      "branchId": "service",
+      "tier": 3,
+      "column": "left",
+      "name": "نَفَس طويل للطاقم",
+      "shortName": "نَفَس طويل",
+      "description": "تنظيم الوردية بيحافظ على طاقة العمال ويسرّع التحضير في الزحمة.",
+      "maxRank": 3,
+      "parentIds": ["srv_sharp_eye"],
+      "minParentRank": 2,
+      "minBranchPoints": 4,
+      "isKeystone": false,
+      "iconName": "shield",
+      "perRank": {
+        "prepSpeedPct": 6,
+        "patiencePct": 8
+      },
+      "effectSummary": "+٦٪ سرعة تحضير و+٨٪ صبر زباين لكل مستوى"
+    },
+    {
+      "id": "srv_keystone_legend",
+      "branchId": "service",
+      "tier": 4,
+      "column": "center",
+      "name": "تاج المعلم الأسطورة",
+      "shortName": "تاج الخدمة",
+      "description": "قمة أصول الضيافة والخدمة: سرعة خيالية وصبر عالي وأخطاء شبه معدومة (يمكن اختيار تاج واحد فقط في الشجرة).",
+      "maxRank": 1,
+      "parentIds": ["srv_sabi_sprint", "srv_staff_stamina"],
+      "minParentRank": 2,
+      "minBranchPoints": 8,
+      "isKeystone": true,
+      "iconName": "crown",
+      "perRank": {
+        "prepSpeedPct": 20,
+        "patiencePct": 25,
+        "mistakeReductionPct": 20
+      },
+      "effectSummary": "+٢٠٪ سرعة تحضير · +٢٥٪ صبر · -٢٠٪ أخطاء"
+    },
+
+    {
+      "id": "com_smart_margin",
+      "branchId": "commerce",
+      "tier": 1,
+      "column": "center",
+      "name": "حسبة المعلم الصح",
+      "shortName": "حسبة صح",
+      "description": "تظبيط المقادير والتوريد بيزوّد صافي الربح من كل مشروب وشيشة.",
+      "maxRank": 3,
+      "parentIds": [],
+      "minParentRank": 0,
+      "minBranchPoints": 0,
+      "isKeystone": false,
+      "iconName": "coins",
+      "perRank": {
+        "incomePct": 5
+      },
+      "effectSummary": "+٥٪ صافي دخل على كل طلب لكل مستوى"
+    },
+    {
+      "id": "com_generous_tips",
+      "branchId": "commerce",
+      "tier": 2,
+      "column": "right",
+      "name": "ذوق يجيب البقشيش",
+      "shortName": "كرم البقشيش",
+      "description": "الضحكة الحلوة والخدمة الشيك بتخلي الزباين تسيب بقشيش أكرم.",
+      "maxRank": 3,
+      "parentIds": ["com_smart_margin"],
+      "minParentRank": 1,
+      "minBranchPoints": 1,
+      "isKeystone": false,
+      "iconName": "sparkles",
+      "perRank": {
+        "tipPct": 10
+      },
+      "effectSummary": "+١٠٪ بقشيش من الزباين لكل مستوى"
+    },
+    {
+      "id": "com_wholesale_bargain",
+      "branchId": "commerce",
+      "tier": 2,
+      "column": "left",
+      "name": "تاجر جملة شاطر",
+      "shortName": "فصال الجملة",
+      "description": "بتفاصِل مع النجار والتاجر وتاخد خصم دايم على الترابيزات وتطوير النصبة.",
+      "maxRank": 3,
+      "parentIds": ["com_smart_margin"],
+      "minParentRank": 1,
+      "minBranchPoints": 1,
+      "isKeystone": false,
+      "iconName": "tag",
+      "perRank": {
+        "upgradeDiscountPct": 7
+      },
+      "effectSummary": "-٧٪ خصم على الترابيزات وتطوير النصبة لكل مستوى"
+    },
+    {
+      "id": "com_wage_master",
+      "branchId": "commerce",
+      "tier": 3,
+      "column": "right",
+      "name": "إدارة مصاريف ذكية",
+      "shortName": "توفير يومية",
+      "description": "ترتيب ذكي للورديات بيقلل يومية الموظفين اليومية من غير ما يزعلوا ويزوّد الدخل.",
+      "maxRank": 3,
+      "parentIds": ["com_generous_tips"],
+      "minParentRank": 2,
+      "minBranchPoints": 4,
+      "isKeystone": false,
+      "iconName": "wallet",
+      "perRank": {
+        "wageDiscountPct": 8,
+        "incomePct": 4
+      },
+      "effectSummary": "-٨٪ توفير في اليومية و+٤٪ دخل لكل مستوى"
+    },
+    {
+      "id": "com_golden_tray",
+      "branchId": "commerce",
+      "tier": 3,
+      "column": "left",
+      "name": "صينية الفضة الذهبية",
+      "shortName": "صينية دهب",
+      "description": "تقديم فخم يرفع قيمة القعدة ويضاعف الدخل والبقشيش مع بعض.",
+      "maxRank": 3,
+      "parentIds": ["com_wholesale_bargain"],
+      "minParentRank": 2,
+      "minBranchPoints": 4,
+      "isKeystone": false,
+      "iconName": "trending",
+      "perRank": {
+        "incomePct": 8,
+        "tipPct": 8
+      },
+      "effectSummary": "+٨٪ دخل و+٨٪ بقشيش لكل مستوى"
+    },
+    {
+      "id": "com_keystone_tycoon",
+      "branchId": "commerce",
+      "tier": 4,
+      "column": "center",
+      "name": "تاج إمبراطور القهاوي",
+      "shortName": "تاج التجارة",
+      "description": "قمة البيزنس في القاهرة: أرباح جبارة وبقشيش ضخم وخصم إضافي على التوسعات (يمكن اختيار تاج واحد فقط في الشجرة).",
+      "maxRank": 1,
+      "parentIds": ["com_wage_master", "com_golden_tray"],
+      "minParentRank": 2,
+      "minBranchPoints": 8,
+      "isKeystone": true,
+      "iconName": "crown",
+      "perRank": {
+        "incomePct": 22,
+        "tipPct": 20,
+        "upgradeDiscountPct": 10
+      },
+      "effectSummary": "+٢٢٪ دخل · +٢٠٪ بقشيش · -١٠٪ خصم تطوير"
+    },
+
+    {
+      "id": "rel_street_charm",
+      "branchId": "relations",
+      "tier": 1,
+      "column": "center",
+      "name": "القهوة اللي بتلمّ الحتة",
+      "shortName": "لمة الحتة",
+      "description": "الجو الدافي وكرم الضيافة بيشدّوا الزباين من أول الشارع.",
+      "maxRank": 3,
+      "parentIds": [],
+      "minParentRank": 0,
+      "minBranchPoints": 0,
+      "isKeystone": false,
+      "iconName": "users",
+      "perRank": {
+        "trafficPct": 6,
+        "moodBonus": 2
+      },
+      "effectSummary": "+٦٪ إقبال زباين و+٢ مود لكل مستوى"
+    },
+    {
+      "id": "rel_neighbor_bond",
+      "branchId": "relations",
+      "tier": 2,
+      "column": "right",
+      "name": "جدعنة أهل الحي",
+      "shortName": "جدعنة الحي",
+      "description": "وقفتك مع الجيران بتزوّد علاقة الحي أكتر في كل موقف إيجابي وترفع المود.",
+      "maxRank": 3,
+      "parentIds": ["rel_street_charm"],
+      "minParentRank": 1,
+      "minBranchPoints": 1,
+      "isKeystone": false,
+      "iconName": "handshake",
+      "perRank": {
+        "relationGainBonus": 2,
+        "moodBonus": 4
+      },
+      "effectSummary": "+٢ علاقة حي إضافية عند القرارات الإيجابية و+٤ مود"
+    },
+    {
+      "id": "rel_vip_magnet",
+      "branchId": "relations",
+      "tier": 2,
+      "column": "left",
+      "name": "سمعة واصلة للنجوم",
+      "shortName": "مغناطيس نجوم",
+      "description": "الضيوف المشاهير بيسمعوا عن قهوتك ويزوروك في وقت أقصر.",
+      "maxRank": 3,
+      "parentIds": ["rel_street_charm"],
+      "minParentRank": 1,
+      "minBranchPoints": 1,
+      "isKeystone": false,
+      "iconName": "star",
+      "perRank": {
+        "celebrityCooldownReductionPct": 10
+      },
+      "effectSummary": "-١٠٪ وقت انتظار ظهور المشاهير لكل مستوى"
+    },
+    {
+      "id": "rel_celebrity_host",
+      "branchId": "relations",
+      "tier": 3,
+      "column": "right",
+      "name": "ضيافة على أصولها",
+      "shortName": "ضيافة نجوم",
+      "description": "ترحيبك المخصوص بالنجوم بيخليهم يسيبوا بقشيش أضخم في كل زيارة.",
+      "maxRank": 3,
+      "parentIds": ["rel_neighbor_bond"],
+      "minParentRank": 2,
+      "minBranchPoints": 4,
+      "isKeystone": false,
+      "iconName": "award",
+      "perRank": {
+        "celebrityTipPct": 14
+      },
+      "effectSummary": "+١٤٪ بقشيش إضافي من الضيوف المشاهير لكل مستوى"
+    },
+    {
+      "id": "rel_cairo_fame",
+      "branchId": "relations",
+      "tier": 3,
+      "column": "left",
+      "name": "صيت واصل لوسط البلد",
+      "shortName": "صيت القاهرة",
+      "description": "خبرتك كمعلم بتزيد أسرع والقهوة بتتملي زباين طول اليوم.",
+      "maxRank": 3,
+      "parentIds": ["rel_vip_magnet"],
+      "minParentRank": 2,
+      "minBranchPoints": 4,
+      "isKeystone": false,
+      "iconName": "compass",
+      "perRank": {
+        "xpGainPct": 12,
+        "trafficPct": 6
+      },
+      "effectSummary": "+١٢٪ سرعة كسب خبرة المعلم و+٦٪ إقبال زباين لكل مستوى"
+    },
+    {
+      "id": "rel_keystone_mayor",
+      "branchId": "relations",
+      "tier": 4,
+      "column": "center",
+      "name": "تاج عمدة وسط البلد",
+      "shortName": "تاج العلاقات",
+      "description": "قمة الهيبة والسمعة: زحمة غير عادية، مشاهير أسرع وبقشيشهم نار، ومود ثابت فوق (يمكن اختيار تاج واحد فقط في الشجرة).",
+      "maxRank": 1,
+      "parentIds": ["rel_celebrity_host", "rel_cairo_fame"],
+      "minParentRank": 2,
+      "minBranchPoints": 8,
+      "isKeystone": true,
+      "iconName": "crown",
+      "perRank": {
+        "trafficPct": 25,
+        "celebrityTipPct": 35,
+        "celebrityCooldownReductionPct": 20,
+        "moodBonus": 10
+      },
+      "effectSummary": "+٢٥٪ إقبال · +٣٥٪ بقشيش مشاهير · -٢٠٪ انتظار مشاهير · +١٠ مود"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "teaBreakCost": 25,
+  "teaBreakEnergyGain": 40,
+  "teaBreakMoodGain": 20,
+  "bonusBoostCost": 65,
+  "bonusBoostMoodGain": 35,
+  "bonusBoostEnergyGain": 20,
+  "wageBonusTiers": [
+    {
+      "level": 0,
+      "label": "يومية أساسية",
+      "wageMultiplier": 1.0,
+      "speedBonus": 0.0,
+      "qualityBonus": 0.0
+    },
+    {
+      "level": 1,
+      "label": "علاوة جدعنة (+٢٥٪ يومية)",
+      "wageMultiplier": 1.25,
+      "speedBonus": 0.16,
+      "qualityBonus": 0.12
+    },
+    {
+      "level": 2,
+      "label": "يومية سوبر (+٥٠٪ يومية)",
+      "wageMultiplier": 1.5,
+      "speedBonus": 0.32,
+      "qualityBonus": 0.24
+    }
+  ],
+  "defaultRoleTraits": {
+    "barista": "artisan",
+    "sabi": "fast",
+    "floor_keeper": "loyal",
+    "shisha_master": "energetic"
+  },
+  "traits": {
+    "fast": {
+      "id": "fast",
+      "label": "سريع",
+      "badge": "⚡",
+      "speedMultiplier": 1.15,
+      "mistakeDelta": 0.02,
+      "energyDrainMultiplier": 1.15,
+      "strikeResistance": 0.0,
+      "description": "خفيف في الحركة ويخلص الطلبات بسرعة، بس بيتعب أسرع شوية."
+    },
+    "loyal": {
+      "id": "loyal",
+      "label": "مخلص",
+      "badge": "🤝",
+      "speedMultiplier": 1.04,
+      "mistakeDelta": -0.02,
+      "energyDrainMultiplier": 0.9,
+      "strikeResistance": 0.5,
+      "description": "ابن حتة وجدع — يستحمل تأخير اليومية أكتر وما يسيبكش بسهولة."
+    },
+    "lazy": {
+      "id": "lazy",
+      "label": "كسول شوية",
+      "badge": "😴",
+      "speedMultiplier": 0.88,
+      "mistakeDelta": 0.03,
+      "energyDrainMultiplier": 0.8,
+      "strikeResistance": -0.15,
+      "description": "بيحب الراحة، لكن كوباية شاي أو علاوة بتخليه يصحصح ويشتغل صح."
+    },
+    "artisan": {
+      "id": "artisan",
+      "label": "فنان وصنايعي",
+      "badge": "🎨",
+      "speedMultiplier": 1.06,
+      "mistakeDelta": -0.06,
+      "energyDrainMultiplier": 1.0,
+      "strikeResistance": 0.15,
+      "description": "إيده تتلف في حرير — غلطاته قليلة جدًا والزباين بتعشق شغله."
+    },
+    "energetic": {
+      "id": "energetic",
+      "label": "نشيط وحمش",
+      "badge": "🔥",
+      "speedMultiplier": 1.1,
+      "mistakeDelta": -0.01,
+      "energyDrainMultiplier": 0.72,
+      "strikeResistance": 0.2,
+      "description": "نَفَسه طويل وطاقته ما بتخلصش بسهولة حتى في ساعات الزحمة."
+    }
+  }
+}

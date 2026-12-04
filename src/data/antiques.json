@@ -1,0 +1,684 @@
+{
+  "perItemIncomeBonus": 0.005,
+  "perItemTipBonus": 0.005,
+  "shardCraftCost": 40,
+  "duplicateRewards": {
+    "common": { "shards": 10, "tokens": 1 },
+    "rare": { "shards": 18, "tokens": 2 },
+    "epic": { "shards": 28, "tokens": 4 },
+    "legendary": { "shards": 45, "tokens": 7 }
+  },
+  "crates": [
+    {
+      "id": "baladi_box",
+      "name": "صندوق سوق الجمعة",
+      "subtitle": "لقطة أسبوعية من بتوع الروبابيكيا — ممكن يطلعلك منه كنز!",
+      "moneyCost": 180,
+      "tokenCost": 0,
+      "iconSpriteKey": "kiosk",
+      "weights": { "common": 62, "rare": 28, "epic": 8, "legendary": 2 }
+    },
+    {
+      "id": "souq_crate",
+      "name": "صندوق العتبة المختوم",
+      "subtitle": "تحف أصلية مضمونة بفرصة عالية للقطع النادرة والملحمية.",
+      "moneyCost": 450,
+      "tokenCost": 6,
+      "iconSpriteKey": "moallem_desk",
+      "weights": { "common": 25, "rare": 45, "epic": 23, "legendary": 7 }
+    },
+    {
+      "id": "khan_royal",
+      "name": "صندوق خان الخليلي الملكي",
+      "subtitle": "أفخم تحف القاهرة — مضمون نادر على الأقل وفرصة ضخمة للأسطوري!",
+      "moneyCost": 950,
+      "tokenCost": 14,
+      "iconSpriteKey": "lantern_hanging",
+      "weights": { "common": 0, "rare": 34, "epic": 44, "legendary": 22 }
+    }
+  ],
+  "collections": [
+    {
+      "id": "cups",
+      "name": "فناجين وكوبايات تراثية",
+      "shortLabel": "فناجين",
+      "subtitle": "من كوباية الشاي الخمسينة لفنجان الباشا النحاس",
+      "iconSpriteKey": "icon_coffee",
+      "bonusLabel": "+١٥٪ دخل دائم من كل الطلبات",
+      "setBonus": {
+        "incomeMultiplier": 1.15,
+        "trafficMultiplier": 1,
+        "tipMultiplier": 1,
+        "prepSpeedMultiplier": 1,
+        "moodBonus": 0
+      }
+    },
+    {
+      "id": "lanterns",
+      "name": "فوانيس وإضاءة المحروسة",
+      "shortLabel": "فوانيس",
+      "subtitle": "نور القهوة اللي بيجمع الحبايب طول الليل",
+      "iconSpriteKey": "lantern_hanging",
+      "bonusLabel": "+١٢ مود دائم للقهوة في كل الأوقات",
+      "setBonus": {
+        "incomeMultiplier": 1,
+        "trafficMultiplier": 1,
+        "tipMultiplier": 1,
+        "prepSpeedMultiplier": 1,
+        "moodBonus": 12
+      }
+    },
+    {
+      "id": "photos",
+      "name": "صور وذكريات الزمن الجميل",
+      "shortLabel": "صور قديمة",
+      "subtitle": "برواز أبيض وأسود يحكي حكاية شوارع القاهرة",
+      "iconSpriteKey": "building_khedival",
+      "bonusLabel": "+١٥٪ سرعة إقبال الزباين دائماً",
+      "setBonus": {
+        "incomeMultiplier": 1,
+        "trafficMultiplier": 1.15,
+        "tipMultiplier": 1,
+        "prepSpeedMultiplier": 1,
+        "moodBonus": 0
+      }
+    },
+    {
+      "id": "autographs",
+      "name": "توقيعات وتذكارات المشاهير",
+      "shortLabel": "توقيعات",
+      "subtitle": "كوسترات موقّعة وتذكارات نجوم شرّفوا قهوة المعلم",
+      "iconSpriteKey": "prop_camera_flash",
+      "bonusLabel": "+٢٠٪ بقشيش دائم من كل الزباين",
+      "setBonus": {
+        "incomeMultiplier": 1,
+        "trafficMultiplier": 1,
+        "tipMultiplier": 1.2,
+        "prepSpeedMultiplier": 1,
+        "moodBonus": 0
+      }
+    },
+    {
+      "id": "nasba",
+      "name": "أدوات النصبة والشيشة",
+      "shortLabel": "أدوات نصبة",
+      "subtitle": "عدة الصنعة الأصلية اللي تظبط الوش والدماغ",
+      "iconSpriteKey": "nasba_counter",
+      "bonusLabel": "+١٥٪ سرعة تحضير المشروبات والشيشة",
+      "setBonus": {
+        "incomeMultiplier": 1,
+        "trafficMultiplier": 1,
+        "tipMultiplier": 1,
+        "prepSpeedMultiplier": 1.15,
+        "moodBonus": 0
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "cup_khamsina",
+      "name": "كوباية الشاي الخمسينة",
+      "collectionId": "cups",
+      "rarity": "common",
+      "source": "crate",
+      "sourceHint": "تطلع من صناديق التحف أو الهدية اليومية",
+      "story": "أشهر كوباية في مصر! شايها ليه طعم تاني بالذات لما تترص على صينية نحاس.",
+      "iconSpriteKey": "icon_tea"
+    },
+    {
+      "id": "cup_finjan_baladi",
+      "name": "فنجان قهوة أبو خط دهبي",
+      "collectionId": "cups",
+      "rarity": "common",
+      "source": "crate",
+      "sourceHint": "تطلع من صناديق التحف أو الهدية اليومية",
+      "story": "فنجان الحاج عبد الحميد المفضل، قالك القهوة المظبوطة متشربش إلا فيه.",
+      "iconSpriteKey": "icon_coffee"
+    },
+    {
+      "id": "cup_karkade_glass",
+      "name": "كاس كركديه أسواني مضلّع",
+      "collectionId": "cups",
+      "rarity": "common",
+      "source": "gift",
+      "sourceHint": "هدية من جيران الحي أو صناديق التحف",
+      "story": "قزاز تقيل بيحفظ سقعية الكركديه حتى في عز حر شهر أغسطس.",
+      "iconSpriteKey": "icon_karkade"
+    },
+    {
+      "id": "cup_lemon_jug",
+      "name": "دورق ليمون بالنعناع عتيق",
+      "collectionId": "cups",
+      "rarity": "common",
+      "source": "crate",
+      "sourceHint": "تطلع من صناديق التحف",
+      "story": "عم الفكهاني أهداه للقهوة يوم ما جاب أول قفص ليمون بنزهير.",
+      "iconSpriteKey": "icon_lemon"
+    },
+    {
+      "id": "cup_sahlab_mug",
+      "name": "مج سحلب فخار مطلي",
+      "collectionId": "cups",
+      "rarity": "rare",
+      "source": "mission",
+      "sourceHint": "مكافأة مهمات أو صناديق التحف",
+      "story": "بيفضل دافي ساعة كاملة في ليالي طوبة الممطرة، وعليه رشة قرفة زيادة.",
+      "iconSpriteKey": "icon_sahlab"
+    },
+    {
+      "id": "cup_zarf_brass",
+      "name": "ظرف فنجان نحاس منقوش",
+      "collectionId": "cups",
+      "rarity": "rare",
+      "source": "crate",
+      "sourceHint": "تطلع من صندوق العتبة وخان الخليلي",
+      "story": "شغل يدوي من حارة النحاسين عشان الزبون يمسك الفنجان السخن من غير ما يتلسع.",
+      "iconSpriteKey": "icon_coffee"
+    },
+    {
+      "id": "cup_tray_silver",
+      "name": "صينية صبي مطلية فضة",
+      "collectionId": "cups",
+      "rarity": "rare",
+      "source": "mission",
+      "sourceHint": "مكافأة مهمات القهوة أو الصناديق",
+      "story": "بتلف وسط الترابيزات بسرعة الصاروخ وعمر ما كوباية وقعت منها.",
+      "iconSpriteKey": "char_sabi"
+    },
+    {
+      "id": "cup_mint_pot",
+      "name": "إبريق نعناع أخضر قديم",
+      "collectionId": "cups",
+      "rarity": "epic",
+      "source": "gift",
+      "sourceHint": "هدية من أحداث الحي الإيجابية أو الصناديق",
+      "story": "بيطلع منه بخار ريحته تجيب الزبون من أول الشارع قبل ما يعدي الكشك.",
+      "iconSpriteKey": "potted_mint"
+    },
+    {
+      "id": "cup_pasha_porcelain",
+      "name": "فنجان بورسلين الخديوي",
+      "collectionId": "cups",
+      "rarity": "epic",
+      "source": "crate",
+      "sourceHint": "تطلع من صندوق العتبة أو خان الخليلي",
+      "story": "قطعة نادرة من مزاد قديم في وسط البلد، مرسوم عليها نيل القاهرة بدهب عتيق.",
+      "iconSpriteKey": "icon_coffee"
+    },
+    {
+      "id": "cup_abdelrahman_special",
+      "name": "فنجان عبدالرحمن المظبوط",
+      "collectionId": "cups",
+      "rarity": "epic",
+      "source": "mission",
+      "sourceHint": "مكافأة مهمات أو صناديق التحف",
+      "story": "مكتوب تحت قاعدته «مظبوط مش زيادة ولا سادة» عشان مفيش باريستا يغلط تاني!",
+      "iconSpriteKey": "icon_coffee"
+    },
+    {
+      "id": "cup_golden_samovar",
+      "name": "طقم فنجان السلطان الذهبي",
+      "collectionId": "cups",
+      "rarity": "legendary",
+      "source": "crate",
+      "sourceHint": "قطعة أسطورية من صندوق خان الخليلي الملكي",
+      "story": "أغلى طقم في ألبوم المعلم — الزباين بتتصور جنبه قبل ما تطلب الشاي.",
+      "iconSpriteKey": "icon_tea"
+    },
+
+    {
+      "id": "lantern_tin_classic",
+      "name": "فانوس صفيح بزجاج ملون",
+      "collectionId": "lanterns",
+      "rarity": "common",
+      "source": "crate",
+      "sourceHint": "تطلع من صناديق التحف أو الهدية اليومية",
+      "story": "أول فانوس اتعلق على باب القهوة في رمضان سنة ٧٨ ولسه بينوّر بحنية.",
+      "iconSpriteKey": "lantern_hanging"
+    },
+    {
+      "id": "lantern_gas_wick",
+      "name": "لمبة جاز بفتيل نحاس",
+      "collectionId": "lanterns",
+      "rarity": "common",
+      "source": "gift",
+      "sourceHint": "هدية من جيران الحي أو الصناديق",
+      "story": "بتنقذ السهرة كلها أول ما النور يقطع في الحتة وتدي جو دافي أصيل.",
+      "iconSpriteKey": "street_lamp"
+    },
+    {
+      "id": "lantern_balcony_bulb",
+      "name": "فانوس بلكونة أم محمد",
+      "collectionId": "lanterns",
+      "rarity": "common",
+      "source": "gift",
+      "sourceHint": "هدية من أهل الحي أو الصناديق",
+      "story": "الجارة أم محمد بعتته هدية يوم افتتاح التوسعة وقالت «نوركم واصل لحد عندنا».",
+      "iconSpriteKey": "char_neighbor_woman_balcony"
+    },
+    {
+      "id": "lantern_street_globe",
+      "name": "جلوب عمود شارع قديم",
+      "collectionId": "lanterns",
+      "rarity": "common",
+      "source": "crate",
+      "sourceHint": "تطلع من صناديق التحف",
+      "story": "قزاز معشّق بلون كهرماني دافي بيخلي قعدة الرصيف بالليل حكاية.",
+      "iconSpriteKey": "lamp_post_pair"
+    },
+    {
+      "id": "lantern_abo_welad",
+      "name": "فانوس أبو ولاد النحاس",
+      "collectionId": "lanterns",
+      "rarity": "rare",
+      "source": "crate",
+      "sourceHint": "تطلع من صندوق العتبة أو خان الخليلي",
+      "story": "فانوس كبير حواليه ٤ فوانيس صغيرين — تحفة بتخطف عين أي حد معدي.",
+      "iconSpriteKey": "lantern_hanging"
+    },
+    {
+      "id": "lantern_klob_cairo",
+      "name": "كلوب وسط البلد الأصلي",
+      "collectionId": "lanterns",
+      "rarity": "rare",
+      "source": "mission",
+      "sourceHint": "مكافأة مهمات القهوة أو الصناديق",
+      "story": "صوت شعلته الخفيف مع رنة الكوبايات يعمل سيمفونية قاهرية مفيش زيها.",
+      "iconSpriteKey": "street_lamp"
+    },
+    {
+      "id": "lantern_ramadan_string",
+      "name": "حبل زينة ليالي المحروسة",
+      "collectionId": "lanterns",
+      "rarity": "rare",
+      "source": "gift",
+      "sourceHint": "هدية من أحداث الحي أو الصناديق",
+      "story": "فوانيس صغيرة ملونة بتتمد فوق الترابيزات وتخلي الجو كأنه سحور كل يوم.",
+      "iconSpriteKey": "lantern_hanging"
+    },
+    {
+      "id": "lantern_desk_green",
+      "name": "أباجورة مكتب المعلم الخضرا",
+      "collectionId": "lanterns",
+      "rarity": "epic",
+      "source": "crate",
+      "sourceHint": "تطلع من صندوق العتبة أو خان الخليلي",
+      "story": "قزازها الأخضر بيريّح عين المعلم وهو بيراجع دفتر اليومية والبقشيش.",
+      "iconSpriteKey": "moallem_desk"
+    },
+    {
+      "id": "lantern_moez_copper",
+      "name": "مشكاة شارع المعز المطروقة",
+      "collectionId": "lanterns",
+      "rarity": "epic",
+      "source": "mission",
+      "sourceHint": "مكافأة مهمات أو صندوق خان الخليلي",
+      "story": "مخرّمة بزخارف إسلامية دقيقة بترسم نجوم دهبية على بلاط القهوة.",
+      "iconSpriteKey": "lantern_hanging"
+    },
+    {
+      "id": "lantern_opera_pair",
+      "name": "فانوس ميدان الأوبرا المزدوج",
+      "collectionId": "lanterns",
+      "rarity": "epic",
+      "source": "crate",
+      "sourceHint": "تطلع من صندوق خان الخليلي الملكي",
+      "story": "نسخة مصغرة من فوانيس الأوبرا القديمة اللي كانت تنوّر سهرات الطرب.",
+      "iconSpriteKey": "lamp_post_pair"
+    },
+    {
+      "id": "lantern_royal_dome",
+      "name": "قنديل قبة القلعة الأسطوري",
+      "collectionId": "lanterns",
+      "rarity": "legendary",
+      "source": "crate",
+      "sourceHint": "قطعة أسطورية من صندوق خان الخليلي الملكي",
+      "story": "نوره الدهبي الدافي يخلي أي زبون زعلان ينسى همه بمجرد ما يقعد.",
+      "iconSpriteKey": "lantern_hanging"
+    },
+
+    {
+      "id": "photo_imbaba_1982",
+      "name": "صورة القهوة أيام التمانينات",
+      "collectionId": "photos",
+      "rarity": "common",
+      "source": "gift",
+      "sourceHint": "تفتح من هدايا القصة والحي أو الصناديق",
+      "story": "الحاج عبد الحميد واقف شاب قدام النصبة وحواليه ٣ ترابيزات خشب.",
+      "iconSpriteKey": "char_haj_abdelhamid"
+    },
+    {
+      "id": "photo_tram_ticket",
+      "name": "تذكرة ترام وسط البلد بقرش",
+      "collectionId": "photos",
+      "rarity": "common",
+      "source": "crate",
+      "sourceHint": "تطلع من صناديق التحف أو الهدية اليومية",
+      "story": "ملزّقة جوا برواز خشب قديم، ولسه عليها ختم الكمسري واضح.",
+      "iconSpriteKey": "building_artdeco"
+    },
+    {
+      "id": "photo_fiat128_parade",
+      "name": "صورة أول ١٢٨ ركنت في الحتة",
+      "collectionId": "photos",
+      "rarity": "common",
+      "source": "crate",
+      "sourceHint": "تطلع من صناديق التحف",
+      "story": "الشارع كله اتلم يتصور جنبها يوم ما المعلم حسن اشتراها زيرو.",
+      "iconSpriteKey": "car_fiat128"
+    },
+    {
+      "id": "photo_kiosk_papers",
+      "name": "عدد جرنال قديم من الكشك",
+      "collectionId": "photos",
+      "rarity": "common",
+      "source": "gift",
+      "sourceHint": "هدية من صاحب الكشك أو الصناديق",
+      "story": "المانشيت بيحكي عن ماتش تاريخي والقهوة كانت مقفلة بالزباين للرصيف.",
+      "iconSpriteKey": "kiosk"
+    },
+    {
+      "id": "photo_nile_corniche",
+      "name": "بطاقة بريدية لكورنيش النيل",
+      "collectionId": "photos",
+      "rarity": "rare",
+      "source": "crate",
+      "sourceHint": "تطلع من صندوق العتبة أو خان الخليلي",
+      "story": "فلوكة شراع أبيض وقت الغروب وكوباية شاي على الكوبري.",
+      "iconSpriteKey": "building_khedival"
+    },
+    {
+      "id": "photo_pigeons_roof",
+      "name": "صورة غية حمام السطح",
+      "collectionId": "photos",
+      "rarity": "rare",
+      "source": "gift",
+      "sourceHint": "هدية من تفاعل الحي والطيور أو الصناديق",
+      "story": "سرب الحمام طاير فوق القهوة ساعة العصاري والمنظر يخطف القلب.",
+      "iconSpriteKey": "rooftop_pigeons"
+    },
+    {
+      "id": "photo_fruit_cart",
+      "name": "صورة عربية الفكهاني القديمة",
+      "collectionId": "photos",
+      "rarity": "rare",
+      "source": "mission",
+      "sourceHint": "مكافأة مهمات الحي أو الصناديق",
+      "story": "أول يوم عم الفكهاني فرّش فيه جنب القهوة ووزّع برتقال بلدي على الكل.",
+      "iconSpriteKey": "fruit_cart"
+    },
+    {
+      "id": "photo_downtown_cinema",
+      "name": "تذكرة سينما وسط البلد الكلاسيك",
+      "collectionId": "photos",
+      "rarity": "epic",
+      "source": "crate",
+      "sourceHint": "تطلع من صندوق العتبة أو خان الخليلي",
+      "story": "حفلة ٩ مساءً وبعدها شاي بلبن وطاولة في قهوة المعلم للصبح.",
+      "iconSpriteKey": "building_artdeco"
+    },
+    {
+      "id": "photo_mosaic_blueprint",
+      "name": "رسمة بلاط القهوة الأصلي",
+      "collectionId": "photos",
+      "rarity": "epic",
+      "source": "mission",
+      "sourceHint": "مكافأة مهمات التطوير أو الصناديق",
+      "story": "ورقة صفرا رسم عليها الأسطى البلاط الموزاييك اللي بقى علامة مسجلة للقهوة.",
+      "iconSpriteKey": "floor_mosaic_tile"
+    },
+    {
+      "id": "photo_sheikh_blessing",
+      "name": "لوحة خط عربي «يا مسهّل»",
+      "collectionId": "photos",
+      "rarity": "epic",
+      "source": "gift",
+      "sourceHint": "هدية من الشيخ وأحداث الحي أو الصناديق",
+      "story": "خط ثلث مدهّب متعلّق فوق مكتب المعلم بيجيب البركة والروقان.",
+      "iconSpriteKey": "char_sheikh_hay"
+    },
+    {
+      "id": "photo_cairo_golden_album",
+      "name": "ألبوم المحروسة النادر (١٩٥٤)",
+      "collectionId": "photos",
+      "rarity": "legendary",
+      "source": "crate",
+      "sourceHint": "قطعة أسطورية من صندوق خان الخليلي الملكي",
+      "story": "مجموعة صور أصلية لأشهر قهاوي القاهرة — كنز أي عاشق لتاريخ البلد.",
+      "iconSpriteKey": "building_khedival"
+    },
+
+    {
+      "id": "auto_red_striker_ball",
+      "name": "كوستر موقّع من الهداف الأحمر",
+      "collectionId": "autographs",
+      "rarity": "legendary",
+      "source": "celebrity",
+      "linkedCelebrityId": "football_red_striker",
+      "sourceHint": "تفتح تلقائياً عند زيارة الهداف الأحمر أو من صندوق خان الخليلي",
+      "story": "كتبلك عليه «أحلى شاي بالنعناع بعد الماتش يا معلم» ورسم جنبه كورة صغيرة!",
+      "iconSpriteKey": "celeb_red_striker"
+    },
+    {
+      "id": "auto_white_captain_band",
+      "name": "توقيع القائد الأبيض على كارت القهوة",
+      "collectionId": "autographs",
+      "rarity": "legendary",
+      "source": "celebrity",
+      "linkedCelebrityId": "football_white_captain",
+      "sourceHint": "تفتح تلقائياً عند زيارة القائد الأبيض أو من صندوق خان الخليلي",
+      "story": "ساب إمضته الأنيقة وقالك «القهوة هنا بتلعب بلمسة واحدة».",
+      "iconSpriteKey": "celeb_white_striker"
+    },
+    {
+      "id": "auto_keeper_glove",
+      "name": "جوانتي مصغر من الحارس الأسطورة",
+      "collectionId": "autographs",
+      "rarity": "epic",
+      "source": "celebrity",
+      "linkedCelebrityId": "football_red_keeper",
+      "sourceHint": "تفتح عند زيارة الحارس الأسطورة أو من الصناديق",
+      "story": "موقّع بخط تقيل «ولا ضربة جزاء ولا كوباية هتقع من الصبي!».",
+      "iconSpriteKey": "celeb_blue_keeper"
+    },
+    {
+      "id": "auto_coach_board",
+      "name": "خطة تكتيكية من المدرب الأجنبي",
+      "collectionId": "autographs",
+      "rarity": "rare",
+      "source": "celebrity",
+      "linkedCelebrityId": "football_foreign_coach",
+      "sourceHint": "تفتح عند زيارة المدرب الأجنبي أو من الصناديق",
+      "story": "رسم خطة ٤-٣-٣ لتوزيع الترابيزات وقت الزحمة على منديل القهوة!",
+      "iconSpriteKey": "celeb_coach"
+    },
+    {
+      "id": "auto_action_clapper",
+      "name": "كلاكيت نجم الأكشن الموقّع",
+      "collectionId": "autographs",
+      "rarity": "epic",
+      "source": "celebrity",
+      "linkedCelebrityId": "actor_action_star",
+      "sourceHint": "تفتح عند زيارة نجم الأكشن أو من الصناديق",
+      "story": "مكتوب عليه «مشهد ١ — كوباية شاي حبر من غير دوبلير!».",
+      "iconSpriteKey": "celeb_film_star"
+    },
+    {
+      "id": "auto_drama_script",
+      "name": "صفحة سيناريو نجمة الدراما",
+      "collectionId": "autographs",
+      "rarity": "epic",
+      "source": "celebrity",
+      "linkedCelebrityId": "actor_drama_queen",
+      "sourceHint": "تفتح عند زيارة نجمة الدراما أو من الصناديق",
+      "story": "عليها ملاحظاتها بالقلم الدهبي وتوقيع «أجمل قعدة في القاهرة».",
+      "iconSpriteKey": "celeb_drama_actress"
+    },
+    {
+      "id": "auto_comedian_hat",
+      "name": "إفيه مكتوب بخط نجم الكوميديا",
+      "collectionId": "autographs",
+      "rarity": "rare",
+      "source": "celebrity",
+      "linkedCelebrityId": "actor_comedy_king",
+      "sourceHint": "تفتح عند زيارة نجم الكوميديا أو من الصناديق",
+      "story": "كل زبون بيقراه على الحيطة يضحك ويطلب دور شاي تاني!",
+      "iconSpriteKey": "celeb_comedian"
+    },
+    {
+      "id": "auto_tarab_handkerchief",
+      "name": "منديل حرير من مطربة الزمن الجميل",
+      "collectionId": "autographs",
+      "rarity": "legendary",
+      "source": "celebrity",
+      "linkedCelebrityId": "singer_golden_era",
+      "sourceHint": "تفتح عند زيارة مطربة الزمن الجميل أو من صندوق خان الخليلي",
+      "story": "مطرز بحروفها الدهبية، وريحته ياسمين بلدي أصيل.",
+      "iconSpriteKey": "celeb_tarab_singer"
+    },
+    {
+      "id": "auto_mahraganat_mic",
+      "name": "تذكار ميكروفون نجم المهرجانات",
+      "collectionId": "autographs",
+      "rarity": "rare",
+      "source": "celebrity",
+      "linkedCelebrityId": "singer_mahraganat_star",
+      "sourceHint": "تفتح عند زيارة مطرب المهرجانات أو من الصناديق",
+      "story": "عمل دعاية للقهوة في اللايف بتاعه وخلى الشارع كله يغني اسمها.",
+      "iconSpriteKey": "celeb_mahraganat"
+    },
+    {
+      "id": "auto_oud_pick",
+      "name": "ريشة عود أستاذ المقامات",
+      "collectionId": "autographs",
+      "rarity": "rare",
+      "source": "celebrity",
+      "linkedCelebrityId": "singer_shaabi_star",
+      "sourceHint": "تفتح عند زيارة المطرب الشعبي أو من الصناديق",
+      "story": "عزف بيها تقسيمة حجاز خلت القهوة كلها تسكت وتقول «الله!».",
+      "iconSpriteKey": "celeb_oud_master"
+    },
+    {
+      "id": "auto_chef_spoon",
+      "name": "معلقة خشب موقّعة من بلوجر الأكل",
+      "collectionId": "autographs",
+      "rarity": "common",
+      "source": "celebrity",
+      "linkedCelebrityId": "other_food_blogger",
+      "sourceHint": "تفتح عند زيارة بلوجر الأكل أو من الصناديق",
+      "story": "أداك تقييم ١٠ من ١٠ وقالك «سحلب المعلم يستاهل مشوار من آخر الدنيا».",
+      "iconSpriteKey": "celeb_tv_chef"
+    },
+
+    {
+      "id": "nasba_kanaka_copper",
+      "name": "كنكة نحاس إيد خشب عتيقة",
+      "collectionId": "nasba",
+      "rarity": "common",
+      "source": "crate",
+      "sourceHint": "تطلع من صناديق التحف أو الهدية اليومية",
+      "story": "بتطلع وش قهوة تقيل ومظبوط من أول غلوة على نار هادية.",
+      "iconSpriteKey": "icon_coffee"
+    },
+    {
+      "id": "nasba_spirto_stove",
+      "name": "سبرتاية أصلية بفتيل قطن",
+      "collectionId": "nasba",
+      "rarity": "common",
+      "source": "crate",
+      "sourceHint": "تطلع من صناديق التحف",
+      "story": "سر المزاج الرايق — القهوة عليها بتستوي بمزاج وتطلع ريحة تجنن.",
+      "iconSpriteKey": "nasba_counter"
+    },
+    {
+      "id": "nasba_charcoal_tongs",
+      "name": "ملقط فحم نحاس تقيل",
+      "collectionId": "nasba",
+      "rarity": "common",
+      "source": "crate",
+      "sourceHint": "تطلع من صناديق التحف",
+      "story": "رنته على طبق الشيشة بتعرّف الزبون إن الفحم الجديد وصل طازة.",
+      "iconSpriteKey": "icon_shisha"
+    },
+    {
+      "id": "nasba_sugar_tin",
+      "name": "علبة سكر وشاي منقوشة",
+      "collectionId": "nasba",
+      "rarity": "common",
+      "source": "gift",
+      "sourceHint": "هدية من البقال أو صناديق التحف",
+      "story": "مكتوب عليها بالدهبي «شاي العروسة وسكر القهوة» وحافظة الطعم مية مية.",
+      "iconSpriteKey": "icon_tea"
+    },
+    {
+      "id": "nasba_brass_grinder",
+      "name": "مطحنة بن يدوية نحاس",
+      "collectionId": "nasba",
+      "rarity": "rare",
+      "source": "mission",
+      "sourceHint": "مكافأة مهمات الباريستا أو الصناديق",
+      "story": "تطحن البن المحوّج طازة كل صبح وتملأ الحارة بريحة الحبهان والمستكة.",
+      "iconSpriteKey": "char_barista"
+    },
+    {
+      "id": "nasba_baladi_goza",
+      "name": "جوزة فخار بلدي مزخرفة",
+      "collectionId": "nasba",
+      "rarity": "rare",
+      "source": "crate",
+      "sourceHint": "تطلع من صندوق العتبة أو خان الخليلي",
+      "story": "صنعة إيدين أسطوات الفسطاط، مرسوم عليها نخيل وهلال.",
+      "iconSpriteKey": "shisha_corner"
+    },
+    {
+      "id": "nasba_amber_mouthpiece",
+      "name": "مبسم كهرمان أصلي",
+      "collectionId": "nasba",
+      "rarity": "rare",
+      "source": "crate",
+      "sourceHint": "تطلع من صندوق العتبة أو خان الخليلي",
+      "story": "الزباين الـVIP بيسألوا عليه بالاسم لما يطلبوا شيشة فواكه.",
+      "iconSpriteKey": "icon_shisha"
+    },
+    {
+      "id": "nasba_sand_warmer",
+      "name": "رمّالة قهوة نحاس ساخنة",
+      "collectionId": "nasba",
+      "rarity": "epic",
+      "source": "mission",
+      "sourceHint": "مكافأة مهمات التطوير أو صندوق خان الخليلي",
+      "story": "الرملة السخنة بتسوّي ٦ كنكات في نفس الوقت بوش واحد مضمون!",
+      "iconSpriteKey": "nasba_counter"
+    },
+    {
+      "id": "nasba_bohemian_shisha",
+      "name": "قارورة شيشة كريستال بوهيمي",
+      "collectionId": "nasba",
+      "rarity": "epic",
+      "source": "crate",
+      "sourceHint": "تطلع من صندوق خان الخليلي الملكي",
+      "story": "لونها زمردي بتلمع تحت الفوانيس وتدي ركن الشيشة فخامة تانية.",
+      "iconSpriteKey": "shisha_corner"
+    },
+    {
+      "id": "nasba_moallem_ledger",
+      "name": "دفتر النصبة والخلطات السرية",
+      "collectionId": "nasba",
+      "rarity": "epic",
+      "source": "gift",
+      "sourceHint": "هدية من الحاج عبد الحميد أو الصناديق",
+      "story": "فيه سر تحويجة البن الملكي وخلطة السحلب بالمكسرات المحمّصة.",
+      "iconSpriteKey": "moallem_desk"
+    },
+    {
+      "id": "nasba_imperial_samovar",
+      "name": "سماور النحاس الإمبراطوري",
+      "collectionId": "nasba",
+      "rarity": "legendary",
+      "source": "crate",
+      "sourceHint": "قطعة أسطورية من صندوق خان الخليلي الملكي",
+      "story": "أفخم سماور في تاريخ قهاوي مصر — ميته بتغلي في لحظة وبيلمع زي الدهب!",
+      "iconSpriteKey": "nasba_counter"
+    }
+  ]
+}

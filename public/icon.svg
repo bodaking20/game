@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#3a2414" />
+      <stop offset="65%" stop-color="#21150e" />
+      <stop offset="100%" stop-color="#140c08" />
+    </radialGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="50%" stop-color="#d49b38" />
+      <stop offset="100%" stop-color="#8c5c19" />
+    </linearGradient>
+    <linearGradient id="tea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#7c2d12" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#brass)" stroke-width="10" opacity="0.9" />
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#d49b38" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.55" />
+  <!-- Steam wisps -->
+  <path d="M222 154 C212 132 234 118 226 98" fill="none" stroke="#fde68a" stroke-width="9" stroke-linecap="round" opacity="0.85" />
+  <path d="M256 146 C246 120 268 106 258 84" fill="none" stroke="#fde68a" stroke-width="10" stroke-linecap="round" opacity="0.95" />
+  <path d="M290 154 C280 132 302 118 294 98" fill="none" stroke="#fde68a" stroke-width="9" stroke-linecap="round" opacity="0.85" />
+  <!-- Classic Egyptian Tea Glass (Kobbayet Shai) -->
+  <path d="M188 182 L324 182 L308 336 C306 352 292 362 276 362 L236 362 C220 362 206 352 204 336 Z" fill="#2b1b12" stroke="url(#brass)" stroke-width="10" stroke-linejoin="round" />
+  <!-- Rich amber tea fill -->
+  <path d="M198 224 L314 224 L302 332 C300 344 290 352 276 352 L236 352 C222 352 212 344 210 332 Z" fill="url(#tea)" />
+  <!-- Mint leaf accent -->
+  <path d="M266 226 C284 202 306 206 296 228 C286 244 268 242 266 226 Z" fill="#4ade80" stroke="#14532d" stroke-width="3" />
+  <!-- Brass tea handle -->
+  <path d="M318 216 C356 216 360 296 312 306" fill="none" stroke="url(#brass)" stroke-width="12" stroke-linecap="round" />
+  <!-- Brass saucer -->
+  <ellipse cx="256" cy="378" rx="116" ry="20" fill="url(#brass)" />
+  <ellipse cx="256" cy="374" rx="88" ry="11" fill="#3a2414" opacity="0.65" />
+  <!-- Glass highlight -->
+  <path d="M214 204 L222 334" stroke="#fef3c7" stroke-width="6" stroke-linecap="round" opacity="0.45" />
+</svg>

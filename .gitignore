@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build & PWA outputs
+dist/
+dev-dist/
+build/
+coverage/
+
+# Capacitor native projects & Android build artifacts
+android/
+ios/
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Environment & secrets (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local verification artifacts
+.playwright-cli/
