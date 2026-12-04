@@ -19,7 +19,14 @@ import { NotificationsModal } from './components/NotificationsModal';
 import { NpcDialogModal } from './components/NpcDialogModal';
 import { OfflineSummaryModal } from './components/OfflineSummaryModal';
 import { PauseModal } from './components/PauseModal';
+import { AnalyticsConsentModal } from './components/AnalyticsConsentModal';
+import { FeedbackModal } from './components/FeedbackModal';
 import { OfflineIndicator, PwaUpdateBanner } from './components/PwaManager';
+import {
+  gameTelemetry,
+  getAnalyticsConsent,
+} from './analytics/telemetryService';
+import type { AnalyticsConsentStatus, FeedbackCategory } from './analytics/metrics';
 import { ResearchModal } from './components/ResearchModal';
 import { SeasonPassModal } from './components/SeasonPassModal';
 import { SecretKitchenModal } from './components/SecretKitchenModal';
@@ -278,6 +285,12 @@ export default function App() {
   const [activeStoryboard, setActiveStoryboard] = useState<StoryboardSequence | null>(null);
   const [activeFeatureHint, setActiveFeatureHint] = useState<FeatureHintDef | null>(null);
 
+  // Phase A: Anonymous Analytics Consent & Player Feedback Modal
+  const [analyticsConsent, setAnalyticsConsent] = useState<AnalyticsConsentStatus>(() =>
+    getAnalyticsConsent()
+  );
+  const [feedbackModalOpen, setFeedbackModalOpen] = useState<boolean>(false);
+
   const toastTimerRef = useRef<number | null>(null);
   const hintTimerRef = useRef<number | null>(null);
   const lastHudFingerprintRef = useRef<string>('');
@@ -524,6 +537,32 @@ export default function App() {
       document.removeEventListener('visibilitychange', onVisChange);
     };
   }, []);
+
+  // Phase A: Start anonymous telemetry & error listener lifecycle (quiet no-op if declined/unconfigured)
+  useEffect(() => {
+    gameTelemetry.start(() => stateRef.current);
+    return () => {
+      gameTelemetry.stop();
+    };
+  }, []);
+
+  const handleChangeAnalyticsConsent = useCallback(
+    (status: 'accepted' | 'declined') => {
+      setAnalyticsConsent(status);
+      gameTelemetry.onConsentChanged(status);
+      if (status === 'declined') {
+        showToast('تم إيقاف الإحصائيات المجهولة — مش هيتبعت أي بيانات.');
+      }
+    },
+    [showToast]
+  );
+
+  const handleSubmitPlayerFeedback = useCallback(
+    async (message: string, category: FeedbackCategory) => {
+      return gameTelemetry.submitFeedback(message, category, stateRef.current);
+    },
+    []
+  );
 
   const maybeShowFeatureHint = useCallback(
     (featureId: string) => {
@@ -2926,6 +2965,12 @@ export default function App() {
           onImportSaveText={handleImportSaveText}
           onRestartTutorial={handleRestartTutorial}
           onResetGame={resetAndStart}
+          analyticsConsent={analyticsConsent}
+          onChangeAnalyticsConsent={handleChangeAnalyticsConsent}
+          onOpenFeedback={() => {
+            ahwaAudio.playClick();
+            setFeedbackModalOpen(true);
+          }}
         />
       )}
 
@@ -3170,6 +3215,22 @@ export default function App() {
             onResetGame={resetAndStart}
           />
         )}
+
+      {/* Phase A: First-time Anonymous Analytics Consent Modal */}
+      {analyticsConsent === null && !shouldAutostart() && (
+        <AnalyticsConsentModal
+          onAccept={() => handleChangeAnalyticsConsent('accepted')}
+          onDecline={() => handleChangeAnalyticsConsent('declined')}
+        />
+      )}
+
+      {/* Phase A: Player Suggestion / Bug Feedback Modal */}
+      {feedbackModalOpen && (
+        <FeedbackModal
+          onClose={() => setFeedbackModalOpen(false)}
+          onSubmit={handleSubmitPlayerFeedback}
+        />
+      )}
 
       {/* PWA Versioned Update Banner & Offline Mode Indicator */}
       <PwaUpdateBanner />

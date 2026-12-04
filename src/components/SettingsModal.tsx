@@ -5,8 +5,10 @@ import {
   Copy,
   Download,
   Gauge,
+  MessageSquarePlus,
   Monitor,
   Music,
+  ShieldCheck,
   Smartphone,
   Sparkles,
   Trash2,
@@ -15,6 +17,8 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
+import type { AnalyticsConsentStatus } from '../analytics/metrics';
+import { resolveAssetUrl } from '../game/assetUrl';
 import { MUSIC_TRACK_ORDER, MUSIC_TRACKS } from '../game/audio';
 import { DISPLAY_MODE_OPTIONS, type ResolvedDisplayLayout } from '../game/display';
 import { exportSaveToText } from '../game/persistence';
@@ -40,6 +44,9 @@ interface SettingsModalProps {
   onImportSaveText: (text: string) => { ok: boolean; message: string };
   onRestartTutorial: () => void;
   onResetGame: () => void;
+  analyticsConsent: AnalyticsConsentStatus;
+  onChangeAnalyticsConsent: (status: 'accepted' | 'declined') => void;
+  onOpenFeedback: () => void;
 }
 
 const QUALITY_OPTIONS: { id: GraphicsQuality; label: string; desc: string }[] = [
@@ -62,6 +69,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onImportSaveText,
   onRestartTutorial,
   onResetGame,
+  analyticsConsent,
+  onChangeAnalyticsConsent,
+  onOpenFeedback,
 }) => {
   const [exportedCode, setExportedCode] = useState<string>('');
   const [importInput, setImportInput] = useState<string>('');
@@ -439,6 +449,70 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 {saveFeedback.text}
               </div>
             )}
+          </div>
+
+          {/* Feedback & Anonymous Privacy Section */}
+          <div className="p-4 rounded-xl bg-[#2b1e16] border border-[#c89b3c]/30 space-y-3">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2.5">
+                <MessageSquarePlus className="w-5 h-5 text-[#f3cf7a] shrink-0" aria-hidden="true" />
+                <div>
+                  <h3 className="text-sm font-bold text-[#fff4de]">اقتراح أو شكوى</h3>
+                  <p className="text-xs text-[#cbb799]">
+                    ابعتلنا رأيك أو أي مشكلة قابلتك في اللعبة (حتى ٥٠٠ حرف)
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-testid="settings-feedback-btn"
+                onClick={onOpenFeedback}
+                className="min-h-[40px] px-3.5 py-2 rounded-lg bg-[#d49b38] hover:bg-[#e5ad48] text-[#1a110b] text-xs font-extrabold cursor-pointer whitespace-nowrap"
+              >
+                اكتب رسالتك
+              </button>
+            </div>
+
+            <div className="pt-2.5 border-t border-[#c89b3c]/15 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <ShieldCheck className="w-4 h-4 text-[#86efac] shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-[#fff4de]">
+                    إحصائيات مجهولة لتحسين اللعبة
+                  </div>
+                  <div className="text-[11px] text-[#cbb799]">
+                    بدون اسم أو إيميل أو IP ·{' '}
+                    <a
+                      href={resolveAssetUrl('/privacy.html')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#f3cf7a] underline underline-offset-2"
+                    >
+                      سياسة الخصوصية
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                data-testid="settings-analytics-toggle"
+                aria-checked={analyticsConsent === 'accepted'}
+                aria-label="تفعيل أو إيقاف الإحصائيات المجهولة"
+                onClick={() =>
+                  onChangeAnalyticsConsent(
+                    analyticsConsent === 'accepted' ? 'declined' : 'accepted'
+                  )
+                }
+                className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  analyticsConsent === 'accepted'
+                    ? 'bg-[#174837] hover:bg-[#1e5c47] border border-[#d49b38]/60 text-[#fde68a]'
+                    : 'bg-[#35261d] hover:bg-[#443126] text-[#cbb799]'
+                }`}
+              >
+                {analyticsConsent === 'accepted' ? 'مفعّلة' : 'مقفولة'}
+              </button>
+            </div>
           </div>
 
           {/* Tutorial Replay & Reset Game with Confirmation */}

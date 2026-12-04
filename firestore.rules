@@ -1,0 +1,326 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Global Primitives ----------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidDateKey(val) {
+      return val is string &&
+        val.size() == 10 &&
+        val.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isValidPlatform(val) {
+      return val is string && val in ['web', 'pwa', 'app'];
+    }
+
+    function isValidDeviceType(val) {
+      return val is string && val in ['mobile', 'tablet', 'desktop'];
+    }
+
+    function isValidFunnel(f) {
+      return f is map &&
+        f.keys().hasOnly([
+          'tutorialCompleted',
+          'firstUpgrade',
+          'firstBranch',
+          'chapter1',
+          'chapter2',
+          'chapter3',
+          'chapter4',
+          'chapter5'
+        ]) &&
+        (!('tutorialCompleted' in f) || isValidDateKey(f.tutorialCompleted)) &&
+        (!('firstUpgrade' in f) || isValidDateKey(f.firstUpgrade)) &&
+        (!('firstBranch' in f) || isValidDateKey(f.firstBranch)) &&
+        (!('chapter1' in f) || isValidDateKey(f.chapter1)) &&
+        (!('chapter2' in f) || isValidDateKey(f.chapter2)) &&
+        (!('chapter3' in f) || isValidDateKey(f.chapter3)) &&
+        (!('chapter4' in f) || isValidDateKey(f.chapter4)) &&
+        (!('chapter5' in f) || isValidDateKey(f.chapter5));
+    }
+
+    function isValidUserDoc(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'firstSeenAt',
+          'lastSeenAt',
+          'firstSeenDate',
+          'lastSeenDate',
+          'sessionsCount',
+          'totalPlaySeconds',
+          'activeDays',
+          'furthestChapter',
+          'playerLevel',
+          'appVersion',
+          'platform',
+          'deviceType',
+          'language',
+          'timezone',
+          'funnel'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'firstSeenAt',
+          'lastSeenAt',
+          'firstSeenDate',
+          'lastSeenDate',
+          'sessionsCount',
+          'totalPlaySeconds',
+          'activeDays',
+          'furthestChapter',
+          'playerLevel',
+          'appVersion',
+          'platform',
+          'deviceType',
+          'language',
+          'timezone',
+          'funnel'
+        ]) &&
+        data.uid is string &&
+        data.uid == request.auth.uid &&
+        data.uid == userId &&
+        data.firstSeenAt is timestamp &&
+        data.lastSeenAt is timestamp &&
+        isValidDateKey(data.firstSeenDate) &&
+        isValidDateKey(data.lastSeenDate) &&
+        data.sessionsCount is int &&
+        data.sessionsCount >= 1 &&
+        data.sessionsCount <= 1000000 &&
+        data.totalPlaySeconds is int &&
+        data.totalPlaySeconds >= 0 &&
+        data.totalPlaySeconds <= 1000000000 &&
+        data.activeDays is list &&
+        data.activeDays.size() <= 60 &&
+        (data.activeDays.size() == 0 || isValidDateKey(data.activeDays[0])) &&
+        data.furthestChapter is int &&
+        data.furthestChapter >= 1 &&
+        data.furthestChapter <= 5 &&
+        data.playerLevel is int &&
+        data.playerLevel >= 1 &&
+        data.playerLevel <= 500 &&
+        data.appVersion is string &&
+        data.appVersion.size() >= 1 &&
+        data.appVersion.size() <= 32 &&
+        isValidPlatform(data.platform) &&
+        isValidDeviceType(data.deviceType) &&
+        data.language is string &&
+        data.language.size() >= 1 &&
+        data.language.size() <= 32 &&
+        data.timezone is string &&
+        data.timezone.size() >= 1 &&
+        data.timezone.size() <= 64 &&
+        isValidFunnel(data.funnel);
+    }
+
+    function isValidErrorCreate(data) {
+      return data.keys().hasAll([
+          'uid',
+          'hash',
+          'message',
+          'source',
+          'stack',
+          'appVersion',
+          'platform',
+          'deviceType',
+          'resolved',
+          'createdDate',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'hash',
+          'message',
+          'source',
+          'stack',
+          'appVersion',
+          'platform',
+          'deviceType',
+          'resolved',
+          'createdDate',
+          'createdAt'
+        ]) &&
+        data.uid is string &&
+        data.uid == request.auth.uid &&
+        data.hash is string &&
+        data.hash.size() >= 1 &&
+        data.hash.size() <= 64 &&
+        data.message is string &&
+        data.message.size() >= 1 &&
+        data.message.size() <= 300 &&
+        data.source is string &&
+        data.source.size() <= 200 &&
+        data.stack is string &&
+        data.stack.size() <= 1000 &&
+        data.appVersion is string &&
+        data.appVersion.size() >= 1 &&
+        data.appVersion.size() <= 32 &&
+        isValidPlatform(data.platform) &&
+        isValidDeviceType(data.deviceType) &&
+        data.resolved == false &&
+        isValidDateKey(data.createdDate) &&
+        data.createdAt == request.time;
+    }
+
+    function isValidFeedbackCreate(data) {
+      return data.keys().hasAll([
+          'uid',
+          'message',
+          'category',
+          'appVersion',
+          'platform',
+          'deviceType',
+          'furthestChapter',
+          'playerLevel',
+          'resolved',
+          'createdDate',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'message',
+          'category',
+          'appVersion',
+          'platform',
+          'deviceType',
+          'furthestChapter',
+          'playerLevel',
+          'resolved',
+          'createdDate',
+          'createdAt'
+        ]) &&
+        data.uid is string &&
+        data.uid == request.auth.uid &&
+        data.message is string &&
+        data.message.size() >= 1 &&
+        data.message.size() <= 500 &&
+        data.category is string &&
+        data.category in ['suggestion', 'bug', 'other'] &&
+        data.appVersion is string &&
+        data.appVersion.size() >= 1 &&
+        data.appVersion.size() <= 32 &&
+        isValidPlatform(data.platform) &&
+        isValidDeviceType(data.deviceType) &&
+        data.furthestChapter is int &&
+        data.furthestChapter >= 1 &&
+        data.furthestChapter <= 5 &&
+        data.playerLevel is int &&
+        data.playerLevel >= 1 &&
+        data.playerLevel <= 500 &&
+        data.resolved == false &&
+        isValidDateKey(data.createdDate) &&
+        data.createdAt == request.time;
+    }
+
+    // ---------- Collections ----------
+
+    // Admin allowlist: managed ONLY manually from Firebase Console
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    // Anonymous per-player telemetry documents (zero shared counters)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (
+        (isSignedIn() && request.auth.uid == userId) || isAdmin()
+      );
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserDoc(incoming(), userId) &&
+        incoming().firstSeenAt == request.time &&
+        incoming().lastSeenAt == request.time;
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserDoc(incoming(), userId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'lastSeenAt',
+          'lastSeenDate',
+          'sessionsCount',
+          'totalPlaySeconds',
+          'activeDays',
+          'furthestChapter',
+          'playerLevel',
+          'appVersion',
+          'platform',
+          'deviceType',
+          'language',
+          'timezone',
+          'funnel'
+        ]) &&
+        incoming().uid == existing().uid &&
+        incoming().firstSeenAt == existing().firstSeenAt &&
+        incoming().firstSeenDate == existing().firstSeenDate &&
+        incoming().lastSeenAt == request.time &&
+        incoming().sessionsCount >= existing().sessionsCount &&
+        incoming().totalPlaySeconds >= existing().totalPlaySeconds;
+
+      allow delete: if isAdmin();
+    }
+
+    // JS runtime errors: create-only by players with strict size limits; admin reads & resolves
+    match /errors/{errorId} {
+      allow get, list: if isAdmin();
+
+      allow create: if isSignedIn() &&
+        isValidId(errorId) &&
+        isValidErrorCreate(incoming());
+
+      allow update: if isAdmin() &&
+        isValidId(errorId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['resolved', 'resolvedAt']) &&
+        incoming().resolved is bool &&
+        (!('resolvedAt' in incoming()) || incoming().resolvedAt == request.time);
+
+      allow delete: if isAdmin();
+    }
+
+    // Player feedback/suggestions: create-only capped at 500 chars; admin reads & resolves
+    match /feedback/{feedbackId} {
+      allow get, list: if isAdmin();
+
+      allow create: if isSignedIn() &&
+        isValidId(feedbackId) &&
+        isValidFeedbackCreate(incoming());
+
+      allow update: if isAdmin() &&
+        isValidId(feedbackId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['resolved', 'resolvedAt']) &&
+        incoming().resolved is bool &&
+        (!('resolvedAt' in incoming()) || incoming().resolvedAt == request.time);
+
+      allow delete: if isAdmin();
+    }
+  }
+}

@@ -70,7 +70,27 @@ export default defineConfig(() => {
             'pwa-*.png',
             'apple-touch-icon.png',
           ],
+          globIgnores: [
+            '**/admin.html',
+            '**/assets/admin-*.js',
+            '**/assets/admin-*.css',
+          ],
+          navigateFallbackDenylist: [/\/admin(\.html)?(\?.*)?$/],
           runtimeCaching: [
+            {
+              urlPattern: ({url}) =>
+                url.pathname.endsWith('/admin.html') ||
+                url.pathname.includes('/assets/admin-'),
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: `qahwa-admin-netfirst-${cacheVersion}`,
+                networkTimeoutSeconds: 5,
+                expiration: {
+                  maxEntries: 8,
+                  maxAgeSeconds: 60,
+                },
+              },
+            },
             {
               urlPattern: ({url}) => url.pathname.includes('/assets/'),
               handler: 'CacheFirst',
@@ -139,6 +159,15 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          admin: path.resolve(__dirname, 'admin.html'),
+          privacy: path.resolve(__dirname, 'privacy.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
