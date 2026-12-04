@@ -21,6 +21,18 @@
     background-color: #1b120c;
     color: #f5ebd8;
   }
+
+  html.admin-page,
+  html.admin-page body,
+  #admin-root {
+    height: auto;
+    min-height: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 .font-display {

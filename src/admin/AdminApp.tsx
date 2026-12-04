@@ -3,6 +3,8 @@ import type { User } from 'firebase/auth';
 import {
   Activity,
   AlertTriangle,
+  ArrowDown,
+  ArrowUp,
   BarChart3,
   CheckCircle2,
   Film,
@@ -116,6 +118,47 @@ export const AdminApp: React.FC = () => {
   const [dataError, setDataError] = useState<string | null>(null);
   const [showResolvedHealth, setShowResolvedHealth] = useState<boolean>(false);
   const [busyActionId, setBusyActionId] = useState<string | null>(null);
+  const [scrollBounds, setScrollBounds] = useState<{ canUp: boolean; canDown: boolean }>({
+    canUp: false,
+    canDown: true,
+  });
+
+  const updateScrollBounds = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    const viewportH = window.innerHeight || 0;
+    const docH = Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0
+    );
+    setScrollBounds({
+      canUp: scrollY > 16,
+      canDown: scrollY + viewportH < docH - 16,
+    });
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    updateScrollBounds();
+    const onScrollOrResize = () => updateScrollBounds();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    const t = window.setTimeout(updateScrollBounds, 250);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
+  }, [activeTab, snapshot, demoMode, adminUser, updateScrollBounds]);
+
+  const handleScrollStep = useCallback((direction: 'up' | 'down') => {
+    if (typeof window === 'undefined') return;
+    const step = Math.max(260, Math.round(window.innerHeight * 0.72));
+    window.scrollBy({
+      top: direction === 'down' ? step : -step,
+      behavior: 'smooth',
+    });
+  }, []);
 
   const activeRange = useMemo<DateRangeFilter>(
     () => (preset === 'custom' ? customRange : getRangeForPreset(preset, todayKey)),
@@ -990,6 +1033,43 @@ export const AdminApp: React.FC = () => {
           />
         )}
       </main>
+
+      {/* Floating Scroll Up / Down Controls (safe above mobile bottom nav) */}
+      <div
+        aria-label="أزرار التنقل لأعلى وأسفل الصفحة"
+        className="fixed left-3 bottom-20 md:bottom-6 z-40 flex flex-col gap-2"
+      >
+        <button
+          type="button"
+          data-testid="admin-scroll-up-btn"
+          aria-label="طلوع لأعلى"
+          title="طلوع لأعلى"
+          disabled={!scrollBounds.canUp}
+          onClick={() => handleScrollStep('up')}
+          className={`w-11 h-11 rounded-xl border shadow-lg flex items-center justify-center transition-colors ${
+            scrollBounds.canUp
+              ? 'bg-[#27201b]/95 hover:bg-[#382d25] border-[#d49b38]/60 text-[#fde68a] cursor-pointer'
+              : 'bg-[#1a1512]/70 border-white/10 text-[#6e5f50] cursor-not-allowed'
+          }`}
+        >
+          <ArrowUp className="w-5 h-5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          data-testid="admin-scroll-down-btn"
+          aria-label="نزول لأسفل"
+          title="نزول لأسفل"
+          disabled={!scrollBounds.canDown}
+          onClick={() => handleScrollStep('down')}
+          className={`w-11 h-11 rounded-xl border shadow-lg flex items-center justify-center transition-colors ${
+            scrollBounds.canDown
+              ? 'bg-[#d49b38] hover:bg-[#e5ad48] border-[#fde68a]/50 text-[#17100b] cursor-pointer'
+              : 'bg-[#1a1512]/70 border-white/10 text-[#6e5f50] cursor-not-allowed'
+          }`}
+        >
+          <ArrowDown className="w-5 h-5" aria-hidden="true" />
+        </button>
+      </div>
 
       {/* Mobile Bottom Tab Navigation (Thumb Zone — 6 compact tabs) */}
       <nav
