@@ -241,3 +241,78 @@ export const FunnelBarChart: React.FC<{ steps: FunnelStepMetric[] }> = ({ steps 
     </div>
   );
 };
+
+export const AdPlacementBarChart: React.FC<{
+  placements: { label: string; opportunities: number; completions: number }[];
+}> = ({ placements }) => {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const chartRef = useRef<Chart | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    chartRef.current?.destroy();
+
+    chartRef.current = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: placements.map((p) => p.label),
+        datasets: [
+          {
+            label: 'فرص الإعلان',
+            data: placements.map((p) => p.opportunities),
+            backgroundColor: '#d49b38',
+            borderRadius: 6,
+          },
+          {
+            label: 'مشاهدات مكتملة',
+            data: placements.map((p) => p.completions),
+            backgroundColor: '#4ade80',
+            borderRadius: 6,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 200 },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'end',
+            labels: {
+              color: '#e7d6bd',
+              boxWidth: 10,
+              font: { family: 'Cairo, sans-serif', size: 11 },
+            },
+          },
+        },
+        scales: {
+          x: {
+            ticks: {
+              color: '#f5ebd8',
+              font: { family: 'Cairo, sans-serif', size: 11 },
+            },
+            grid: { display: false },
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: '#a9957a', precision: 0 },
+            grid: { color: 'rgba(255,255,255,0.06)' },
+          },
+        },
+      },
+    });
+
+    return () => {
+      chartRef.current?.destroy();
+      chartRef.current = null;
+    };
+  }, [placements]);
+
+  return (
+    <div className="relative h-56 w-full">
+      <canvas ref={canvasRef} aria-label="رسم بياني لفرص ومشاهدات الإعلانات حسب المكان" />
+    </div>
+  );
+};

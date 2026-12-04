@@ -11,6 +11,9 @@ interface AdRewardModalProps {
   placement: AdPlacementId;
   adState: AdServiceState;
   customRewardDetail?: string;
+  remoteAdsEnabled?: boolean;
+  dailyCap?: number;
+  dailyWatchedToday?: number;
   onComplete: () => void;
   onCancel: () => void;
 }
@@ -19,11 +22,23 @@ export const AdRewardModal: React.FC<AdRewardModalProps> = ({
   placement,
   adState,
   customRewardDetail,
+  remoteAdsEnabled = true,
+  dailyCap,
+  dailyWatchedToday = 0,
   onComplete,
   onCancel,
 }) => {
   const cfg = getAdPlacementConfig(placement);
   const availability = checkAdAvailability(adState);
+  const hasDailyCap = typeof dailyCap === 'number';
+  const remainingToday = hasDailyCap ? Math.max(0, dailyCap - dailyWatchedToday) : availability.remainingThisHour;
+  const effectiveAllowed =
+    remoteAdsEnabled && availability.allowed && (!hasDailyCap || remainingToday > 0);
+  const effectiveReason = !remoteAdsEnabled
+    ? 'الإعلانات مقفولة حالياً من إعدادات اللعبة.'
+    : hasDailyCap && remainingToday <= 0
+      ? `وصلت للحد اليومي (${dailyCap} إعلانات في اليوم) — نكمل بكرة يا معلم!`
+      : availability.reason;
   const [phase, setPhase] = useState<'prompt' | 'watching' | 'done'>('prompt');
   const [remaining, setRemaining] = useState<number>(AD_CONFIG.previewDurationSeconds);
 
@@ -101,16 +116,18 @@ export const AdRewardModal: React.FC<AdRewardModalProps> = ({
               <span>بموافقتك بس — مفيش إعلانات إجبارية</span>
             </span>
             <span className="tabular-nums font-bold text-[#f3cf7a]">
-              متاح: {availability.remainingThisHour}/{availability.maxPerHour} في الساعة
+              {hasDailyCap
+                ? `متاح اليوم: ${remainingToday}/${dailyCap}`
+                : `متاح: ${availability.remainingThisHour}/${availability.maxPerHour} في الساعة`}
             </span>
           </div>
 
           {phase === 'prompt' && (
             <>
-              {!availability.allowed && availability.reason && (
+              {!effectiveAllowed && effectiveReason && (
                 <div className="p-3 rounded-xl bg-[#451a14] border border-[#f87171]/50 text-xs font-bold text-[#fecaca] flex items-center gap-2">
                   <Clock className="w-4 h-4 shrink-0 text-[#fca5a5]" aria-hidden="true" />
-                  <span>{availability.reason}</span>
+                  <span>{effectiveReason}</span>
                 </div>
               )}
 
@@ -118,13 +135,13 @@ export const AdRewardModal: React.FC<AdRewardModalProps> = ({
                 <button
                   type="button"
                   data-testid="ad-start-watch"
-                  disabled={!availability.allowed}
+                  disabled={!effectiveAllowed}
                   onClick={() => {
                     setRemaining(AD_CONFIG.previewDurationSeconds);
                     setPhase('watching');
                   }}
                   className={`flex-1 py-3 px-4 rounded-xl text-sm font-extrabold transition-colors ${
-                    availability.allowed
+                    effectiveAllowed
                       ? 'bg-[#d49b38] hover:bg-[#e5ad48] text-[#1a110b] cursor-pointer'
                       : 'bg-[#35261d] text-[#8d7a64] cursor-not-allowed'
                   }`}

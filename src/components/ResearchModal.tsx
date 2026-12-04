@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   Clock,
+  Film,
   FlaskConical,
   Lock,
   Sparkles,
@@ -23,12 +24,20 @@ interface ResearchModalProps {
   state: PersistentGameState;
   onClose: () => void;
   onStartResearch: (researchId: string) => void;
+  adsEnabled?: boolean;
+  dailyAdRemaining?: number;
+  onRequestSpeedupResearchAd?: () => void;
+  onAdOpportunityShown?: () => void;
 }
 
 export const ResearchModal: React.FC<ResearchModalProps> = ({
   state,
   onClose,
   onStartResearch,
+  adsEnabled = false,
+  dailyAdRemaining = 0,
+  onRequestSpeedupResearchAd,
+  onAdOpportunityShown,
 }) => {
   const [activeBranch, setActiveBranch] = useState<ResearchBranchId>('kitchen');
   const resState = state.research;
@@ -37,6 +46,15 @@ export const ResearchModal: React.FC<ResearchModalProps> = ({
   const activeNode = activeJob ? getResearchById(activeJob.researchId) : null;
   const bonuses = getResearchBonuses(state);
   const spec = getActiveBranchSpecialization(state);
+  const canSpeedupJob = Boolean(activeJob && activeJob.remainingSeconds > 5);
+  const loggedJobIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (canSpeedupJob && activeJob && loggedJobIdRef.current !== activeJob.researchId) {
+      loggedJobIdRef.current = activeJob.researchId;
+      onAdOpportunityShown?.();
+    }
+  }, [activeJob, canSpeedupJob, onAdOpportunityShown]);
 
   const branchNodes = RESEARCH_NODES.filter((n) => n.branch === activeBranch).sort(
     (a, b) => a.tier - b.tier
@@ -143,7 +161,20 @@ export const ResearchModal: React.FC<ResearchModalProps> = ({
                     style={{ width: `${activeProgressPct}%` }}
                   />
                 </div>
-                <div className="text-[11px] text-[#bae6fd]">{activeNode.effectSummary}</div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-[11px] text-[#bae6fd]">{activeNode.effectSummary}</div>
+                  {adsEnabled && dailyAdRemaining > 0 && canSpeedupJob && onRequestSpeedupResearchAd && (
+                    <button
+                      type="button"
+                      data-testid="research-speedup-ad-btn"
+                      onClick={onRequestSpeedupResearchAd}
+                      className="min-h-[34px] px-3 py-1 rounded-lg bg-[#174837] hover:bg-[#1f5e48] border border-[#4ade80]/60 text-[#dcfce7] text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                    >
+                      <Film className="w-3.5 h-3.5 text-[#fde047]" aria-hidden="true" />
+                      <span>تسريع ٥٠٪ (إعلان اختياري)</span>
+                    </button>
+                  )}
+                </div>
               </div>
             ) : (
               <div className="text-[11.5px] text-[#a99375]">

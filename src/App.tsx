@@ -22,11 +22,26 @@ import { PauseModal } from './components/PauseModal';
 import { AnalyticsConsentModal } from './components/AnalyticsConsentModal';
 import { FeedbackModal } from './components/FeedbackModal';
 import { OfflineIndicator, PwaUpdateBanner } from './components/PwaManager';
+import { RemoteConfigOverlays } from './components/RemoteConfigOverlays';
 import {
   gameTelemetry,
   getAnalyticsConsent,
 } from './analytics/telemetryService';
 import type { AnalyticsConsentStatus, FeedbackCategory } from './analytics/metrics';
+import {
+  checkDailyAdCap,
+  evaluateRemoteConfig,
+  type RemoteAppConfig,
+  type RewardedAdOpportunityPlacement,
+} from './analytics/remoteConfig';
+import {
+  getDailyAdsWatchedToday,
+  getSeenAnnouncementIds,
+  markAnnouncementSeen,
+  recordDailyAdWatch,
+  remoteConfigService,
+} from './analytics/remoteConfigService';
+import { APP_VERSION } from './firebaseConfig';
 import { ResearchModal } from './components/ResearchModal';
 import { SeasonPassModal } from './components/SeasonPassModal';
 import { SecretKitchenModal } from './components/SecretKitchenModal';
@@ -87,6 +102,7 @@ import {
 import { applyOfflineReport, calculateOfflineProgress } from './game/offline';
 import {
   clearSavedGame,
+  exportSaveToText,
   importSaveFromText,
   loadGameState,
   saveGameState,
@@ -106,14 +122,17 @@ import {
 } from './game/buildMode';
 import {
   buyMaterialStock,
+  createInitialInventoryState,
   getInventoryAlerts,
+  getMaterialCapacity,
+  RAW_MATERIAL_ORDER,
   RAW_MATERIALS,
   restockAllLowMaterials,
   setActiveSupplier,
   SUPPLIERS,
   upgradeInventoryStorage,
 } from './game/inventory';
-import { startResearch } from './game/research';
+import { startResearch, tickResearch } from './game/research';
 import { recordExpenseInReports } from './game/reports';
 import {
   BRANCH_SPECIALIZATIONS,
@@ -290,6 +309,18 @@ export default function App() {
     getAnalyticsConsent()
   );
   const [feedbackModalOpen, setFeedbackModalOpen] = useState<boolean>(false);
+
+  // Phase B: Remote Config & Opt-In Rewarded Ads (disabled by default)
+  const [remoteConfig, setRemoteConfig] = useState<RemoteAppConfig>(() =>
+    remoteConfigService.getConfig()
+  );
+  const [seenAnnouncements, setSeenAnnouncements] = useState<string[]>(() =>
+    getSeenAnnouncementIds()
+  );
+  const [optionalUpdateDismissed, setOptionalUpdateDismissed] = useState<boolean>(false);
+  const [dailyAdsWatched, setDailyAdsWatched] = useState<number>(() =>
+    getDailyAdsWatchedToday()
+  );
 
   const toastTimerRef = useRef<number | null>(null);
   const hintTimerRef = useRef<number | null>(null);
@@ -544,6 +575,42 @@ export default function App() {
     return () => {
       gameTelemetry.stop();
     };
+  }, []);
+
+  // Phase B: Remote Config polling on startup & every 10 minutes (quiet no-op if offline/unconfigured)
+  useEffect(() => {
+    const unsub = remoteConfigService.subscribe((cfg) => {
+      setRemoteConfig(cfg);
+    });
+    remoteConfigService.start();
+    return () => {
+      unsub();
+      remoteConfigService.stop();
+    };
+  }, []);
+
+  const evaluatedRemoteConfig = evaluateRemoteConfig(
+    remoteConfig,
+    APP_VERSION,
+    seenAnnouncements
+  );
+  const dailyAdCheck = checkDailyAdCap(dailyAdsWatched, remoteConfig.ads);
+
+  const handleDismissAnnouncement = useCallback((id: string) => {
+    setSeenAnnouncements(markAnnouncementSeen(id));
+  }, []);
+
+  const handleRetryRemoteConfig = useCallback(async () => {
+    const fresh = await remoteConfigService.fetchNow();
+    setRemoteConfig(fresh);
+  }, []);
+
+  const handleExportSaveForOverlay = useCallback(() => {
+    return exportSaveToText(stateRef.current);
+  }, []);
+
+  const handleLogAdOpportunity = useCallback((placement: RewardedAdOpportunityPlacement) => {
+    void remoteConfigService.logAdEvent('opportunity', placement);
   }, []);
 
   const handleChangeAnalyticsConsent = useCallback(
@@ -2027,9 +2094,74 @@ export default function App() {
       return;
     }
 
+    if (req.placement === 'double_offline_earnings') {
+      const bonus = Math.max(0, Math.round(pendingOfflineReport?.earnedMoney ?? 0));
+      if (bonus > 0) {
+        stateRef.current.money += bonus;
+        stateRef.current.totalEarned += bonus;
+        if (stateRef.current.prestige) {
+          stateRef.current.prestige.lifetimeAllTimeEarned += bonus;
+        }
+        ahwaAudio.playUpgrade();
+        showToast(`⚡ تمت مضاعفة أرباح الأوفلاين: +${bonus.toLocaleString('ar-EG')} ج إضافي!`);
+      }
+      setDailyAdsWatched(recordDailyAdWatch());
+      void remoteConfigService.logAdEvent('rewarded_complete', 'double_offline_earnings');
+      setPendingOfflineReport(null);
+      saveGameState(stateRef.current);
+      syncHud(true);
+      return;
+    }
+
+    if (req.placement === 'instant_restock') {
+      const s = stateRef.current;
+      if (!s.inventory) {
+        s.inventory = createInitialInventoryState();
+      }
+      let refilledCount = 0;
+      for (const mat of RAW_MATERIAL_ORDER) {
+        const cap = getMaterialCapacity(s, mat);
+        if ((s.inventory.stock[mat] ?? 0) < cap) {
+          s.inventory.stock[mat] = cap;
+          s.inventory.qualityByMaterial[mat] = s.inventory.activeSupplier ?? 'standard';
+          refilledCount += 1;
+        }
+      }
+      setDailyAdsWatched(recordDailyAdWatch());
+      void remoteConfigService.logAdEvent('rewarded_complete', 'instant_restock');
+      ahwaAudio.playUpgrade();
+      showToast(
+        refilledCount > 0
+          ? `📦 تموين فوري مجاني! اتملّى ${refilledCount} خامات في المخزن للآخر!`
+          : '📦 المخزن اتملّى بالكامل!'
+      );
+      saveGameState(stateRef.current);
+      syncHud(true);
+      return;
+    }
+
+    if (req.placement === 'speedup_research') {
+      const job = stateRef.current.research?.activeJob;
+      if (job) {
+        const cutSeconds = Math.max(15, Math.ceil(job.remainingSeconds * 0.5));
+        const res = tickResearch(stateRef.current, cutSeconds, 1, Date.now());
+        setDailyAdsWatched(recordDailyAdWatch());
+        void remoteConfigService.logAdEvent('rewarded_complete', 'speedup_research');
+        ahwaAudio.playUpgrade();
+        if (res.completedNode) {
+          showToast(`🔬 مبروك! اكتمل بحث «${res.completedNode.name}» فوراً!`);
+        } else {
+          showToast(`⚡ تم تسريع البحث بـ ${cutSeconds} ثانية!`);
+        }
+      }
+      saveGameState(stateRef.current);
+      syncHud(true);
+      return;
+    }
+
     saveGameState(stateRef.current);
     syncHud(true);
-  }, [handleCollectCelebrityReward, pendingAdRequest, showToast, syncHud]);
+  }, [handleCollectCelebrityReward, pendingAdRequest, pendingOfflineReport, showToast, syncHud]);
 
   // Stage 2: Economic Crises & Neighborhood A/B/C Decisions
   const handleTriggerEconomicEventNow = useCallback(() => {
@@ -2848,6 +2980,15 @@ export default function App() {
           onBuyMaterial={handleBuyMaterial}
           onRestockAllLow={handleRestockAllLow}
           onUpgradeStorage={handleUpgradeStorage}
+          adsEnabled={remoteConfig.ads.enabled}
+          dailyAdRemaining={dailyAdCheck.remainingToday}
+          onAdOpportunityShown={() => handleLogAdOpportunity('instant_restock')}
+          onRequestInstantRestockAd={() =>
+            setPendingAdRequest({
+              placement: 'instant_restock',
+              customRewardDetail: 'ملء جميع الخامات الناقصة في المخزن مجاناً ١٠٠٪',
+            })
+          }
         />
       )}
 
@@ -2856,6 +2997,15 @@ export default function App() {
           state={hudState}
           onClose={() => setActivePanel(null)}
           onStartResearch={handleStartResearch}
+          adsEnabled={remoteConfig.ads.enabled}
+          dailyAdRemaining={dailyAdCheck.remainingToday}
+          onAdOpportunityShown={() => handleLogAdOpportunity('speedup_research')}
+          onRequestSpeedupResearchAd={() =>
+            setPendingAdRequest({
+              placement: 'speedup_research',
+              customRewardDetail: 'تقليل ٥٠٪ من الوقت المتبقي للبحث النشط فوراً',
+            })
+          }
         />
       )}
 
@@ -3134,6 +3284,21 @@ export default function App() {
           placement={pendingAdRequest.placement}
           adState={hudState.adState}
           customRewardDetail={pendingAdRequest.customRewardDetail}
+          remoteAdsEnabled={
+            pendingAdRequest.placement === 'double_offline_earnings' ||
+            pendingAdRequest.placement === 'instant_restock' ||
+            pendingAdRequest.placement === 'speedup_research'
+              ? remoteConfig.ads.enabled
+              : true
+          }
+          dailyCap={
+            pendingAdRequest.placement === 'double_offline_earnings' ||
+            pendingAdRequest.placement === 'instant_restock' ||
+            pendingAdRequest.placement === 'speedup_research'
+              ? remoteConfig.ads.dailyCap
+              : undefined
+          }
+          dailyWatchedToday={dailyAdsWatched}
           onComplete={handleCompleteAdReward}
           onCancel={() => setPendingAdRequest(null)}
         />
@@ -3181,6 +3346,15 @@ export default function App() {
             ahwaAudio.playCoin();
             setPendingOfflineReport(null);
           }}
+          adsEnabled={remoteConfig.ads.enabled}
+          dailyAdRemaining={dailyAdCheck.remainingToday}
+          onAdOpportunityShown={() => handleLogAdOpportunity('double_offline_earnings')}
+          onRequestDoubleOfflineAd={() =>
+            setPendingAdRequest({
+              placement: 'double_offline_earnings',
+              customRewardDetail: `مكافأة إضافية: +${pendingOfflineReport.earnedMoney.toLocaleString('ar-EG')} ج`,
+            })
+          }
         />
       )}
 
@@ -3231,6 +3405,16 @@ export default function App() {
           onSubmit={handleSubmitPlayerFeedback}
         />
       )}
+
+      {/* Phase B: Remote Config Overlays (Maintenance, Force/Optional Update, One-Time Announcement) */}
+      <RemoteConfigOverlays
+        evaluated={evaluatedRemoteConfig}
+        optionalUpdateDismissed={optionalUpdateDismissed}
+        onDismissOptionalUpdate={() => setOptionalUpdateDismissed(true)}
+        onDismissAnnouncement={handleDismissAnnouncement}
+        onExportSaveText={handleExportSaveForOverlay}
+        onRetryCheck={handleRetryRemoteConfig}
+      />
 
       {/* PWA Versioned Update Banner & Offline Mode Indicator */}
       <PwaUpdateBanner />

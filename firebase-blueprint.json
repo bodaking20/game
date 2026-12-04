@@ -111,6 +111,83 @@
         "createdDate",
         "createdAt"
       ]
+    },
+    "RemoteAppConfig": {
+      "title": "Remote App Configuration",
+      "description": "Single remote config document (config/app) controlling versions, maintenance mode, announcements, feature flags, and opt-in ads.",
+      "type": "object",
+      "properties": {
+        "latestVersion": { "type": "string", "maxLength": 16 },
+        "minVersion": { "type": "string", "maxLength": 16 },
+        "updateMessage": { "type": "string", "maxLength": 300 },
+        "updateUrl": { "type": "string", "maxLength": 300 },
+        "maintenance": { "type": "object" },
+        "announcement": { "type": "object" },
+        "ads": { "type": "object" },
+        "featureFlags": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "latestVersion",
+        "minVersion",
+        "updateMessage",
+        "updateUrl",
+        "maintenance",
+        "announcement",
+        "ads",
+        "featureFlags",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "ConfigChangelog": {
+      "title": "Remote Config Change Log",
+      "description": "Immutable admin audit log entry recorded whenever config/app is updated.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string", "maxLength": 128 },
+        "adminEmail": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "changes": { "type": "array" },
+        "createdDate": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "adminUid",
+        "adminEmail",
+        "summary",
+        "changes",
+        "createdDate",
+        "createdAt"
+      ]
+    },
+    "AdEvent": {
+      "title": "Rewarded Ad Opportunity & Completion Event",
+      "description": "Anonymous tracking of opt-in rewarded ad opportunities (even when ads are disabled) and completed rewarded views.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["opportunity", "rewarded_complete"] },
+        "placement": { "type": "string", "enum": ["double_offline_earnings", "instant_restock", "speedup_research"] },
+        "adsEnabledAtTime": { "type": "boolean" },
+        "appVersion": { "type": "string", "maxLength": 32 },
+        "platform": { "type": "string", "enum": ["web", "pwa", "app"] },
+        "deviceType": { "type": "string", "enum": ["mobile", "tablet", "desktop"] },
+        "createdDate": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "type",
+        "placement",
+        "adsEnabledAtTime",
+        "appVersion",
+        "platform",
+        "deviceType",
+        "createdDate",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
@@ -129,6 +206,18 @@
     "/feedback/{feedbackId}": {
       "schema": { "$ref": "#/entities/PlayerFeedback" },
       "description": "Create-only player suggestions and issue reports capped at 500 characters."
+    },
+    "/config/app": {
+      "schema": { "$ref": "#/entities/RemoteAppConfig" },
+      "description": "Remote configuration document read on startup and every 10 minutes by the game."
+    },
+    "/config_changelog/{logId}": {
+      "schema": { "$ref": "#/entities/ConfigChangelog" },
+      "description": "Immutable audit log of remote config updates saved by admins."
+    },
+    "/ad_events/{eventId}": {
+      "schema": { "$ref": "#/entities/AdEvent" },
+      "description": "Create-only anonymous opt-in ad opportunity and completion events."
     }
   }
 }

@@ -31,8 +31,19 @@ import {
   type FunnelMap,
   type PlayerTelemetryDoc,
 } from '../analytics/metrics';
+import {
+  computeConfigDiffSummary,
+  DEFAULT_REMOTE_CONFIG,
+  normalizeRemoteConfig,
+  REWARDED_AD_PLACEMENTS,
+  type AdEventDoc,
+  type AdEventType,
+  type ConfigChangelogEntry,
+  type RemoteAppConfig,
+  type RewardedAdOpportunityPlacement,
+} from '../analytics/remoteConfig';
 
-const CACHE_STORAGE_KEY = 'qahwet_admin_snapshot_cache_v1';
+const CACHE_STORAGE_KEY = 'qahwet_admin_snapshot_cache_v2';
 const READS_STORAGE_KEY = 'qahwet_admin_reads_counter_v1';
 
 export interface AdminDataSnapshot {
@@ -41,6 +52,9 @@ export interface AdminDataSnapshot {
   users: PlayerTelemetryDoc[];
   errors: ErrorEventDoc[];
   feedback: FeedbackItemDoc[];
+  remoteConfig: RemoteAppConfig;
+  changelog: ConfigChangelogEntry[];
+  adEvents: AdEventDoc[];
   sessionReads: number;
   isDemo: boolean;
 }
@@ -70,7 +84,14 @@ export function loadCachedAdminSnapshot(): AdminDataSnapshot | null {
     const raw = window.sessionStorage.getItem(CACHE_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as AdminDataSnapshot;
-    if (!parsed || !Array.isArray(parsed.users) || !Array.isArray(parsed.errors)) {
+    if (
+      !parsed ||
+      !Array.isArray(parsed.users) ||
+      !Array.isArray(parsed.errors) ||
+      !parsed.remoteConfig ||
+      !Array.isArray(parsed.changelog) ||
+      !Array.isArray(parsed.adEvents)
+    ) {
       return null;
     }
     return parsed;
@@ -191,6 +212,21 @@ function normalizeCategory(val: unknown): FeedbackCategory {
   return val === 'bug' || val === 'other' ? val : 'suggestion';
 }
 
+function normalizeAdEventType(val: unknown): AdEventType {
+  return val === 'rewarded_complete' ? 'rewarded_complete' : 'opportunity';
+}
+
+function normalizeAdPlacement(val: unknown): RewardedAdOpportunityPlacement {
+  if (
+    val === 'double_offline_earnings' ||
+    val === 'instant_restock' ||
+    val === 'speedup_research'
+  ) {
+    return val;
+  }
+  return 'double_offline_earnings';
+}
+
 /**
  * Fetches dashboard snapshot using server count() for total players + bounded reads,
  * and aggregates everything in the browser (zero shared counters).
@@ -204,18 +240,31 @@ export async function fetchAdminSnapshot(): Promise<AdminDataSnapshot> {
   const usersCol = collection(services.db, 'users');
   const errorsCol = collection(services.db, 'errors');
   const feedbackCol = collection(services.db, 'feedback');
+  const configDocRef = doc(services.db, 'config', 'app');
+  const changelogCol = collection(services.db, 'config_changelog');
+  const adEventsCol = collection(services.db, 'ad_events');
 
-  const [countSnap, usersSnap, errorsSnap, feedbackSnap] = await Promise.all([
-    getCountFromServer(usersCol),
-    getDocs(query(usersCol, orderBy('lastSeenAt', 'desc'), limit(500))),
-    getDocs(query(errorsCol, orderBy('createdAt', 'desc'), limit(250))),
-    getDocs(query(feedbackCol, orderBy('createdAt', 'desc'), limit(200))),
-  ]);
+  const [countSnap, usersSnap, errorsSnap, feedbackSnap, configSnap, changelogSnap, adEventsSnap] =
+    await Promise.all([
+      getCountFromServer(usersCol),
+      getDocs(query(usersCol, orderBy('lastSeenAt', 'desc'), limit(500))),
+      getDocs(query(errorsCol, orderBy('createdAt', 'desc'), limit(250))),
+      getDocs(query(feedbackCol, orderBy('createdAt', 'desc'), limit(200))),
+      getDoc(configDocRef),
+      getDocs(query(changelogCol, orderBy('createdAt', 'desc'), limit(40))).catch(() => null),
+      getDocs(query(adEventsCol, orderBy('createdAt', 'desc'), limit(400))).catch(() => null),
+    ]);
 
   const totalPlayersCount = countSnap.data().count;
   const countReads = Math.max(1, Math.ceil(totalPlayersCount / 1000));
   const readsThisFetch =
-    countReads + usersSnap.size + errorsSnap.size + feedbackSnap.size;
+    countReads +
+    usersSnap.size +
+    errorsSnap.size +
+    feedbackSnap.size +
+    1 +
+    (changelogSnap?.size ?? 0) +
+    (adEventsSnap?.size ?? 0);
   const sessionReads = addReadsCounter(readsThisFetch);
 
   const users: PlayerTelemetryDoc[] = usersSnap.docs.map((d) => {
@@ -280,18 +329,140 @@ export async function fetchAdminSnapshot(): Promise<AdminDataSnapshot> {
     };
   });
 
+  const remoteConfig: RemoteAppConfig = configSnap.exists()
+    ? {
+        ...normalizeRemoteConfig(configSnap.data()),
+        updatedAtMs: toMillis(configSnap.data().updatedAt, toDateKey()),
+        updatedBy:
+          typeof configSnap.data().updatedBy === 'string'
+            ? (configSnap.data().updatedBy as string)
+            : undefined,
+      }
+    : { ...DEFAULT_REMOTE_CONFIG };
+
+  const changelog: ConfigChangelogEntry[] = (changelogSnap?.docs ?? []).map((d) => {
+    const data = d.data();
+    const createdDate = typeof data.createdDate === 'string' ? data.createdDate : toDateKey();
+    return {
+      id: d.id,
+      adminUid: typeof data.adminUid === 'string' ? data.adminUid : '',
+      adminEmail: typeof data.adminEmail === 'string' ? data.adminEmail : 'admin',
+      summary: typeof data.summary === 'string' ? data.summary : 'تحديث الإعدادات',
+      changes: Array.isArray(data.changes)
+        ? data.changes.filter((x): x is string => typeof x === 'string')
+        : [],
+      createdDate,
+      createdAtMs: toMillis(data.createdAt, createdDate),
+    };
+  });
+
+  const adEvents: AdEventDoc[] = (adEventsSnap?.docs ?? []).map((d) => {
+    const data = d.data();
+    const createdDate = typeof data.createdDate === 'string' ? data.createdDate : toDateKey();
+    return {
+      id: d.id,
+      uid: typeof data.uid === 'string' ? data.uid : '',
+      type: normalizeAdEventType(data.type),
+      placement: normalizeAdPlacement(data.placement),
+      adsEnabledAtTime: Boolean(data.adsEnabledAtTime),
+      appVersion: typeof data.appVersion === 'string' ? data.appVersion : '1.0.0',
+      platform: normalizePlatform(data.platform),
+      deviceType: normalizeDevice(data.deviceType),
+      createdDate,
+      createdAtMs: toMillis(data.createdAt, createdDate),
+    };
+  });
+
   const snapshot: AdminDataSnapshot = {
     fetchedAtMs: Date.now(),
     totalPlayersCount,
     users,
     errors,
     feedback,
+    remoteConfig,
+    changelog,
+    adEvents,
     sessionReads,
     isDemo: false,
   };
 
   saveCachedAdminSnapshot(snapshot);
   return snapshot;
+}
+
+export async function saveRemoteConfigRemote(
+  nextConfig: RemoteAppConfig,
+  prevConfig: RemoteAppConfig,
+  adminUid: string,
+  adminEmail: string
+): Promise<ConfigChangelogEntry> {
+  const normalized = normalizeRemoteConfig(nextConfig);
+  const changes = computeConfigDiffSummary(prevConfig, normalized);
+  const effectiveChanges = changes.length > 0 ? changes : ['تأكيد وحفظ إعدادات التحكم الحالية'];
+  const summary = effectiveChanges.join(' · ').slice(0, 400);
+  const nowMs = Date.now();
+  const todayKey = toDateKey(nowMs);
+  const safeEmail = (adminEmail || 'admin').slice(0, 128);
+
+  const services = getFirebaseServices();
+  if (!services) {
+    throw new Error('Firebase غير مُعد بعد.');
+  }
+
+  const batch = writeBatch(services.db);
+  const configRef = doc(services.db, 'config', 'app');
+  const logRef = doc(collection(services.db, 'config_changelog'));
+
+  batch.set(configRef, {
+    latestVersion: normalized.latestVersion,
+    minVersion: normalized.minVersion,
+    updateMessage: normalized.updateMessage,
+    updateUrl: normalized.updateUrl,
+    maintenance: {
+      enabled: normalized.maintenance.enabled,
+      message: normalized.maintenance.message,
+    },
+    announcement: {
+      id: normalized.announcement.id,
+      title: normalized.announcement.title,
+      body: normalized.announcement.body,
+      expiresAt: normalized.announcement.expiresAt,
+    },
+    ads: {
+      enabled: normalized.ads.enabled,
+      dailyCap: normalized.ads.dailyCap,
+    },
+    featureFlags: {
+      buildModeEnabled: normalized.featureFlags.buildModeEnabled,
+      inventoryEnabled: normalized.featureFlags.inventoryEnabled,
+      researchEnabled: normalized.featureFlags.researchEnabled,
+      storyboardEnabled: normalized.featureFlags.storyboardEnabled,
+      celebritiesEnabled: normalized.featureFlags.celebritiesEnabled,
+    },
+    updatedAt: serverTimestamp(),
+    updatedBy: safeEmail,
+  });
+
+  batch.set(logRef, {
+    adminUid,
+    adminEmail: safeEmail,
+    summary,
+    changes: effectiveChanges.slice(0, 25),
+    createdDate: todayKey,
+    createdAt: serverTimestamp(),
+  });
+
+  await batch.commit();
+
+  return {
+    id: logRef.id,
+    adminUid,
+    adminEmail: safeEmail,
+    summary,
+    changes: effectiveChanges.slice(0, 25),
+    createdDate: todayKey,
+    createdAtMs: nowMs,
+  };
 }
 
 export async function resolveErrorDocsRemote(
@@ -477,13 +648,64 @@ export function createDemoAdminSnapshot(): AdminDataSnapshot {
     },
   ];
 
+  const remoteConfig: RemoteAppConfig = {
+    ...DEFAULT_REMOTE_CONFIG,
+    announcement: {
+      id: 'welcome_v1',
+      title: 'أهلاً بيك يا معلم في قهوة المعلم!',
+      body: 'تحديثات جديدة في الطريق — تابع الإعلانات هنا عشان تعرف الجديد أول بأول.',
+      expiresAt: addDaysToDateKey(today, 30),
+    },
+    updatedAtMs: nowMs - 86400_000,
+    updatedBy: 'admin@demo.local',
+  };
+
+  const changelog: ConfigChangelogEntry[] = [
+    {
+      id: 'demo_log_1',
+      adminUid: 'demo_admin',
+      adminEmail: 'admin@demo.local',
+      summary: 'إنشاء إعدادات التحكم المبدئية (الإعلانات مقفولة افتراضياً · حد يومي ٥)',
+      changes: [
+        'ضبط آخر نسخة على 1.0.0 والحد الأدنى 1.0.0',
+        'إيقاف الإعلانات الاختيارية افتراضياً (قياس الفرص فقط)',
+        'نشر إعلان ترحيبي (welcome_v1)',
+      ],
+      createdDate: addDaysToDateKey(today, -1),
+      createdAtMs: nowMs - 86400_000,
+    },
+  ];
+
+  // Realistic demo ad opportunities across the 3 opt-in placements (even while ads are disabled)
+  const adEvents: AdEventDoc[] = [];
+  for (let i = 0; i < 54; i++) {
+    const dayOffset = -(i % 14);
+    const createdDate = addDaysToDateKey(today, dayOffset);
+    const placement = REWARDED_AD_PLACEMENTS[i % REWARDED_AD_PLACEMENTS.length];
+    adEvents.push({
+      id: `demo_ad_opp_${i + 1}`,
+      uid: `demo_player_${(i % 24) + 1}`,
+      type: 'opportunity',
+      placement,
+      adsEnabledAtTime: false,
+      appVersion: '1.0.0',
+      platform: platforms[i % platforms.length],
+      deviceType: devices[i % devices.length],
+      createdDate,
+      createdAtMs: nowMs + dayOffset * 86400_000 - (i * 120_000),
+    });
+  }
+
   return {
     fetchedAtMs: nowMs,
     totalPlayersCount: users.length,
     users,
     errors,
     feedback,
-    sessionReads: 42,
+    remoteConfig,
+    changelog,
+    adEvents,
+    sessionReads: 48,
     isDemo: true,
   };
 }

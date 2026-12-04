@@ -195,7 +195,10 @@ export type AdPlacementId =
   | 'complete_board_order'
   | 'double_contract_reward'
   | 'double_rush_stars'
-  | 'free_antique_crate';
+  | 'free_antique_crate'
+  | 'double_offline_earnings'
+  | 'instant_restock'
+  | 'speedup_research';
 
 export interface AdServiceState {
   recentTimestamps: number[];

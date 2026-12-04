@@ -5,12 +5,14 @@ import {
   AlertTriangle,
   BarChart3,
   CheckCircle2,
+  Film,
   Filter,
   GitBranch,
   LogOut,
   MessageSquare,
   RefreshCw,
   ShieldCheck,
+  Sliders,
   Users,
 } from 'lucide-react';
 import {
@@ -27,8 +29,15 @@ import {
   type DateRangeFilter,
   type FeedbackCategory,
 } from '../analytics/metrics';
+import {
+  computeConfigDiffSummary,
+  type ConfigChangelogEntry,
+  type RemoteAppConfig,
+} from '../analytics/remoteConfig';
 import { isFirebaseConfigured } from '../firebaseConfig';
+import { AdminAdsTab } from './AdminAdsTab';
 import { ActivityTrendChart, BreakdownDoughnutChart, FunnelBarChart } from './AdminCharts';
+import { AdminControlTab } from './AdminControlTab';
 import {
   createDemoAdminSnapshot,
   fetchAdminSnapshot,
@@ -36,6 +45,7 @@ import {
   resolveErrorDocsRemote,
   resolveFeedbackDocRemote,
   saveCachedAdminSnapshot,
+  saveRemoteConfigRemote,
   signInAdmin,
   signOutAdmin,
   subscribeAdminAuth,
@@ -43,14 +53,21 @@ import {
   type AdminDataSnapshot,
 } from './adminDataService';
 
-type AdminTabId = 'overview' | 'players' | 'funnel' | 'health';
+type AdminTabId = 'overview' | 'players' | 'funnel' | 'health' | 'control' | 'ads';
 type DatePresetId = '7d' | '30d' | '60d' | 'all' | 'custom';
 
-const TABS: { id: AdminTabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'overview', label: 'نظرة عامة', icon: BarChart3 },
-  { id: 'players', label: 'اللاعبين', icon: Users },
-  { id: 'funnel', label: 'الـ Funnel', icon: GitBranch },
-  { id: 'health', label: 'الصحة', icon: Activity },
+const TABS: {
+  id: AdminTabId;
+  label: string;
+  mobileLabel: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { id: 'overview', label: 'نظرة عامة', mobileLabel: 'عامة', icon: BarChart3 },
+  { id: 'players', label: 'اللاعبين', mobileLabel: 'اللاعبين', icon: Users },
+  { id: 'funnel', label: 'الـ Funnel', mobileLabel: 'Funnel', icon: GitBranch },
+  { id: 'health', label: 'الصحة', mobileLabel: 'الصحة', icon: Activity },
+  { id: 'control', label: 'التحكم', mobileLabel: 'التحكم', icon: Sliders },
+  { id: 'ads', label: 'الإعلانات', mobileLabel: 'الإعلانات', icon: Film },
 ];
 
 const FEEDBACK_CATEGORY_LABELS: Record<FeedbackCategory, string> = {
@@ -82,6 +99,12 @@ export const AdminApp: React.FC = () => {
 
   // Dashboard state
   const [activeTab, setActiveTab] = useState<AdminTabId>('overview');
+  const handleSelectTab = useCallback((tab: AdminTabId) => {
+    setActiveTab(tab);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, []);
   const [preset, setPreset] = useState<DatePresetId>('30d');
   const [customRange, setCustomRange] = useState<DateRangeFilter>(() =>
     getRangeForPreset('30d', todayKey)
@@ -245,6 +268,54 @@ export const AdminApp: React.FC = () => {
     }
   };
 
+  const handleSaveRemoteConfig = async (nextConfig: RemoteAppConfig) => {
+    if (!snapshot) return;
+    if (snapshot.isDemo) {
+      const changes = computeConfigDiffSummary(snapshot.remoteConfig, nextConfig);
+      const effectiveChanges = changes.length > 0 ? changes : ['تأكيد وحفظ إعدادات التحكم الحالية'];
+      const demoEntry: ConfigChangelogEntry = {
+        id: `demo_log_${Date.now()}`,
+        adminUid: 'demo_admin',
+        adminEmail: 'admin@demo.local',
+        summary: effectiveChanges.join(' · '),
+        changes: effectiveChanges,
+        createdDate: todayKey,
+        createdAtMs: Date.now(),
+      };
+      setSnapshot((prev) =>
+        prev
+          ? {
+              ...prev,
+              remoteConfig: { ...nextConfig, updatedAtMs: Date.now(), updatedBy: 'admin@demo.local' },
+              changelog: [demoEntry, ...prev.changelog],
+            }
+          : prev
+      );
+      return;
+    }
+
+    const logEntry = await saveRemoteConfigRemote(
+      nextConfig,
+      snapshot.remoteConfig,
+      adminUser?.uid ?? 'admin',
+      adminUser?.email ?? 'admin'
+    );
+    setSnapshot((prev) => {
+      if (!prev) return prev;
+      const updated: AdminDataSnapshot = {
+        ...prev,
+        remoteConfig: {
+          ...nextConfig,
+          updatedAtMs: logEntry.createdAtMs,
+          updatedBy: logEntry.adminEmail,
+        },
+        changelog: [logEntry, ...prev.changelog],
+      };
+      saveCachedAdminSnapshot(updated);
+      return updated;
+    });
+  };
+
   const overview = useMemo(
     () =>
       snapshot
@@ -285,7 +356,12 @@ export const AdminApp: React.FC = () => {
       snapshot
         ? computeQuotaEstimate(
             snapshot.sessionReads,
-            snapshot.users.length + snapshot.errors.length + snapshot.feedback.length
+            snapshot.users.length +
+              snapshot.errors.length +
+              snapshot.feedback.length +
+              snapshot.changelog.length +
+              snapshot.adEvents.length +
+              1
           )
         : null,
     [snapshot]
@@ -424,7 +500,7 @@ export const AdminApp: React.FC = () => {
     : '—';
 
   return (
-    <div className="min-h-screen bg-[#14110f] text-[#f5ebd8] pb-24 md:pb-10">
+    <div className="min-h-screen bg-[#14110f] text-[#f5ebd8] [color-scheme:dark] pb-24 md:pb-10">
       {/* Compact Sticky Top Bar */}
       <header className="sticky top-0 z-30 bg-[#181411]/95 backdrop-blur-md border-b border-white/10">
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
@@ -445,7 +521,7 @@ export const AdminApp: React.FC = () => {
                   key={tab.id}
                   type="button"
                   data-testid={`desktop-tab-${tab.id}`}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => handleSelectTab(tab.id)}
                   className={`min-h-[38px] px-3.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-[#d49b38] text-[#17100b]'
@@ -893,14 +969,34 @@ export const AdminApp: React.FC = () => {
             </section>
           </div>
         )}
+
+        {/* TAB 5: REMOTE CONTROL (config/app + changelog) */}
+        {activeTab === 'control' && snapshot && (
+          <AdminControlTab
+            config={snapshot.remoteConfig}
+            changelog={snapshot.changelog}
+            isDemo={snapshot.isDemo}
+            onSaveConfig={handleSaveRemoteConfig}
+          />
+        )}
+
+        {/* TAB 6: ADS OPPORTUNITIES & REVENUE ESTIMATOR */}
+        {activeTab === 'ads' && snapshot && (
+          <AdminAdsTab
+            adEvents={snapshot.adEvents}
+            adsConfig={snapshot.remoteConfig.ads}
+            range={activeRange}
+            onJumpToControl={() => handleSelectTab('control')}
+          />
+        )}
       </main>
 
-      {/* Mobile Bottom Tab Navigation (Thumb Zone) */}
+      {/* Mobile Bottom Tab Navigation (Thumb Zone — 6 compact tabs) */}
       <nav
         aria-label="التنقل السريع"
         className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#181411]/95 backdrop-blur-md border-t border-white/10 pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-4 h-16">
+        <div className="grid grid-cols-6 h-16">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -909,13 +1005,13 @@ export const AdminApp: React.FC = () => {
                 key={tab.id}
                 type="button"
                 data-testid={`mobile-tab-${tab.id}`}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex flex-col items-center justify-center gap-1 text-[11px] font-bold cursor-pointer ${
+                onClick={() => handleSelectTab(tab.id)}
+                className={`flex flex-col items-center justify-center gap-1 px-0.5 text-[10.5px] font-bold cursor-pointer ${
                   active ? 'text-[#fde68a]' : 'text-[#a9957a]'
                 }`}
               >
-                <Icon className="w-5 h-5" aria-hidden="true" />
-                <span className="whitespace-nowrap">{tab.label}</span>
+                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span className="whitespace-nowrap truncate max-w-full">{tab.mobileLabel}</span>
               </button>
             );
           })}

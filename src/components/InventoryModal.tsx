@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   AlertTriangle,
   ArrowUpCircle,
   CheckCircle2,
+  Film,
   Package,
   RefreshCw,
   ShoppingCart,
@@ -39,6 +40,10 @@ interface InventoryModalProps {
   onBuyMaterial: (materialId: RawMaterialId, mode: 'batch' | 'fill') => void;
   onRestockAllLow: () => void;
   onUpgradeStorage: () => void;
+  adsEnabled?: boolean;
+  dailyAdRemaining?: number;
+  onRequestInstantRestockAd?: () => void;
+  onAdOpportunityShown?: () => void;
 }
 
 export const InventoryModal: React.FC<InventoryModalProps> = ({
@@ -48,6 +53,10 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
   onBuyMaterial,
   onRestockAllLow,
   onUpgradeStorage,
+  adsEnabled = false,
+  dailyAdRemaining = 0,
+  onRequestInstantRestockAd,
+  onAdOpportunityShown,
 }) => {
   const inv = state.inventory;
   const activeSupplier = inv?.activeSupplier ?? 'standard';
@@ -58,6 +67,15 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
   const storageCost = getStorageUpgradeCost(storageLevel);
   const canUpgradeStorage =
     storageLevel < MAX_STORAGE_UPGRADE_LEVEL && state.money >= storageCost;
+  const hasRestockNeed = alerts.empty.length > 0 || alerts.low.length > 0;
+  const loggedOpportunityRef = useRef(false);
+
+  useEffect(() => {
+    if (hasRestockNeed && !loggedOpportunityRef.current) {
+      loggedOpportunityRef.current = true;
+      onAdOpportunityShown?.();
+    }
+  }, [hasRestockNeed, onAdOpportunityShown]);
 
   const activeCrises = RAW_MATERIAL_ORDER.map((mId) => ({
     mat: RAW_MATERIALS[mId],
@@ -133,15 +151,28 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
               </div>
             </div>
 
-            <button
-              type="button"
-              data-testid="inventory-restock-all-btn"
-              onClick={onRestockAllLow}
-              className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#d49b38] hover:bg-[#e5ad48] text-[#1a110b] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-            >
-              <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>توريد سريع للنواقص</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              {adsEnabled && dailyAdRemaining > 0 && hasRestockNeed && onRequestInstantRestockAd && (
+                <button
+                  type="button"
+                  data-testid="inventory-instant-restock-ad-btn"
+                  onClick={onRequestInstantRestockAd}
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#174837] hover:bg-[#1f5e48] border border-[#4ade80]/60 text-[#dcfce7] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                >
+                  <Film className="w-3.5 h-3.5 text-[#fde047]" aria-hidden="true" />
+                  <span>تموين فوري مجاني (إعلان)</span>
+                </button>
+              )}
+              <button
+                type="button"
+                data-testid="inventory-restock-all-btn"
+                onClick={onRestockAllLow}
+                className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#d49b38] hover:bg-[#e5ad48] text-[#1a110b] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              >
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>توريد سريع للنواقص</span>
+              </button>
+            </div>
           </div>
 
           {/* Shortage / Locked Menu Warning */}
