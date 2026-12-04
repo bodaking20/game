@@ -11,12 +11,12 @@
  * - لو القيم دي فاضية، اللعبة تشتغل 100% طبيعي بدون أي أخطاء (No-op بهدوء).
  */
 export const firebaseConfig = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: '',
+  apiKey: 'AIzaSyB6AzeDym3GjhNxp32fxeroh7BA-zB9Ews',
+  authDomain: 'qahwet-el-moallem.firebaseapp.com',
+  projectId: 'qahwet-el-moallem',
+  storageBucket: 'qahwet-el-moallem.firebasestorage.app',
+  messagingSenderId: '918481454072',
+  appId: '1:918481454072:web:ee4e2aa2b369fb9fa4cc0d',
 };
 
 /**
