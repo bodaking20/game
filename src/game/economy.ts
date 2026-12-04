@@ -64,6 +64,10 @@ import {
   getActiveBranchSpecialization,
 } from './specializations';
 import {
+  createInitialWorldMapState,
+  getActiveDistrictLandmarkBonuses,
+} from './worldMap';
+import {
   createInitialPetState,
   createInitialPrestigeState,
   createInitialStaffProfiles,
@@ -260,6 +264,7 @@ export function calculateShopMood(state: PersistentGameState): number {
   mood += getInventoryQualityBonuses(state).moodBonus;
   mood += getResearchBonuses(state).moodBonus;
   mood += getActiveBranchSpecialization(state).moodBonus;
+  mood += getActiveDistrictLandmarkBonuses(state).moodBonus;
 
   // Staff morale & vitality gently influence shop atmosphere
   const avgStaffMood = getAverageStaffMood(state);
@@ -304,6 +309,7 @@ export function calculateCustomerArrivalInterval(state: PersistentGameState): nu
   const seasonPassBonus = getSeasonPassBonuses(state);
   const researchBonus = getResearchBonuses(state);
   const specCfg = getActiveBranchSpecialization(state);
+  const landmarkBonus = getActiveDistrictLandmarkBonuses(state);
   const branchProg = state.branches[state.activeBranch];
   const derbyBoost =
     state.derbyMatch?.active && branchProg?.hasTv
@@ -322,6 +328,7 @@ export function calculateCustomerArrivalInterval(state: PersistentGameState): nu
     seasonPassBonus.trafficMultiplier *
     researchBonus.trafficMultiplier *
     specCfg.trafficMultiplier *
+    landmarkBonus.trafficMultiplier *
     derbyBoost *
     demand *
     repFactor *
@@ -430,6 +437,7 @@ export function calculateTipAmount(
   const invQualityBonus = getInventoryQualityBonuses(state, itemId);
   const researchBonus = getResearchBonuses(state);
   const specCfg = getActiveBranchSpecialization(state);
+  const landmarkBonus = getActiveDistrictLandmarkBonuses(state);
   const derbyTipBoost = state.derbyMatch?.active ? 1.2 : 1;
   const tipRate =
     ((mood - 60) / 100) *
@@ -450,6 +458,7 @@ export function calculateTipAmount(
     invQualityBonus.tipMultiplier *
     researchBonus.tipMultiplier *
     specCfg.tipMultiplier *
+    landmarkBonus.tipMultiplier *
     derbyTipBoost;
   return Math.round(orderPrice * tipRate);
 }
@@ -506,7 +515,7 @@ export function createInitialPersistentState(now: number = Date.now()): Persiste
   };
 
   return {
-    version: 12,
+    version: 13,
     money: ECONOMY_CONFIG.startingMoney,
     totalEarned: 0,
     rareTokens: 0,
@@ -574,5 +583,6 @@ export function createInitialPersistentState(now: number = Date.now()): Persiste
     inventory: createInitialInventoryState(),
     research: createInitialResearchState(),
     specializations: createInitialSpecializationsState(),
+    worldMap: createInitialWorldMapState(),
   };
 }

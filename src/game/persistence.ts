@@ -27,6 +27,7 @@ import {
   BRANCH_SPECIALIZATIONS,
   createInitialSpecializationsState,
 } from './specializations';
+import { normalizeWorldMapState } from './worldMap';
 import type {
   BranchBuildLayout,
   BranchId,
@@ -646,7 +647,7 @@ export function migrateGameState(
   return {
     ...defaults,
     ...parsed,
-    version: 12,
+    version: 13,
     dayNumber,
     rareTokens:
       typeof parsed.rareTokens === 'number' && Number.isFinite(parsed.rareTokens)
@@ -771,6 +772,7 @@ export function migrateGameState(
     inventory: mergedInventory,
     research: mergedResearch,
     specializations: { byBranch: mergedSpecsByBranch },
+    worldMap: normalizeWorldMapState(parsed.worldMap),
   };
 }
 

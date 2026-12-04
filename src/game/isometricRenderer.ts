@@ -39,6 +39,23 @@ import {
   resolveActiveTablePosition,
   resolveBranchVisualPalette,
 } from './buildMode';
+import { EgyptianBuildingSpriteCache } from './buildingSprites';
+import { WorldChunkGroundCache } from './worldChunkCache';
+import {
+  computeBuildingXRayAlpha,
+  getDistrictWorld,
+  getLodLevel,
+  getVisibleChunks,
+  LANDMARK_SPECS,
+  shouldShowEntityLabels,
+  WORLD_CHUNK_SIZE,
+  worldToCafeIso,
+  type DistrictWorld,
+  type LodLevel,
+  type WorldBuildingInstance,
+  type XRayTarget,
+} from './worldMap';
+import { WorldTrafficPool } from './worldTraffic';
 import type {
   CarId,
   CustomerEntity,
@@ -64,7 +81,14 @@ interface Particle {
 }
 
 export interface HitTarget {
-  kind: 'mistake_customer' | 'npc' | 'pet_cat' | 'pet_birds' | 'celebrity' | 'furniture';
+  kind:
+    | 'mistake_customer'
+    | 'npc'
+    | 'pet_cat'
+    | 'pet_birds'
+    | 'celebrity'
+    | 'furniture'
+    | 'locked_block';
   id: string;
   x: number;
   y: number;
@@ -130,6 +154,9 @@ const PARTICLE_POOL_SIZE = 72;
 
 export class IsometricAhwaRenderer {
   private sprites = new AhwaSpriteAtlas();
+  private buildingSprites = new EgyptianBuildingSpriteCache();
+  private chunkGroundCache = new WorldChunkGroundCache();
+  private worldTraffic = new WorldTrafficPool();
   private particles: Particle[] = [];
   private particleCursor = 0;
   private particleEmitAcc = 0;
@@ -143,6 +170,7 @@ export class IsometricAhwaRenderer {
   private baseTileH = 43;
   private scale = 1;
   private baseScale = 1;
+  private currentZoom = 1;
   private isMobileLayout = false;
   private lastWidth = 0;
   private lastHeight = 0;
@@ -440,6 +468,7 @@ export class IsometricAhwaRenderer {
     centerYFraction?: number,
     buildOverlay?: BuildModeRenderOverlay
   ) {
+    this.currentZoom = camera?.zoom ?? 1;
     this.computeProjection(width, height, isMobileLayout, camera, centerYFraction);
     this.updateParticles(dt, state);
     this.hitTargets = [];
@@ -452,6 +481,25 @@ export class IsometricAhwaRenderer {
     const pal = resolveBranchVisualPalette(state);
     const time = runtime.elapsedSimTime;
     const quality = state.graphicsQuality ?? 'high';
+    const isNight = weatherCfg.id === 'ramadan_night';
+    const seasonCfg = getSeasonConfig(state.season);
+    const isFestive =
+      weatherCfg.lighting.showRamadanDecor ||
+      seasonCfg.visualTheme === 'lanterns' ||
+      seasonCfg.visualTheme === 'moulid_lights';
+    const lod = getLodLevel(this.currentZoom);
+
+    const world = getDistrictWorld(state.activeBranch);
+    const unlockedIds = state.worldMap?.unlockedBlocksByBranch?.[state.activeBranch] ?? [
+      'block_center',
+    ];
+    const unlockedSet = new Set(unlockedIds);
+    const unlockedKey = [...unlockedIds].sort().join(',');
+
+    this.worldTraffic.step(dt, world, this.currentZoom, quality, unlockedSet);
+
+    // Compute visible 16x16 chunks via pure frustum culler
+    const visibleChunks = getVisibleChunks(this.getProjectionMetrics(), width, height, 0);
 
     // 1. Dynamic weather sky/street backdrop
     ctx.fillStyle = lighting.backdrop;
@@ -462,7 +510,56 @@ export class IsometricAhwaRenderer {
       this.drawRamadanSky(ctx, width, height, time);
     }
 
-    // 1b. Expanded Cairo Neighborhood Ground, Back Alley, North Heritage Apartments & Rooftop Props
+    // 1a. Cached 16x16 Isometric World Chunks (96x64 district roads, sidewalks, squares & alleys)
+    this.drawVisibleWorldGroundChunks(ctx, world, visibleChunks, isNight, unlockedKey, unlockedSet);
+
+    // Collect visible cached Egyptian buildings and split back (behind café walls) vs main depth-sorted list
+    this.buildingSprites.beginFrame();
+    const visibleWorldBuildings = this.collectVisibleWorldBuildings(world, visibleChunks);
+    const xRayTargets = this.buildXRayTargets(state, runtime, buildOverlay);
+
+    // Draw far-north world buildings & far-north avenue traffic sitting behind the café back alley
+    for (const b of visibleWorldBuildings) {
+      if (b.depth < -4) {
+        this.drawCachedWorldBuilding(ctx, b, unlockedSet, xRayTargets, isNight, isFestive, lod);
+      }
+    }
+    for (const v of this.worldTraffic.vehicles) {
+      if (!v.active) continue;
+      if (v.wx > 31.5 && v.wx < 63.5 && v.wy > 16.5 && v.wy < 45.5) continue;
+      if (v.ix + v.iy < -2) {
+        const base = this.isoToScreen(v.ix, v.iy, 0);
+        this.drawSpriteAnchored(ctx, v.sprite, base.x, base.y, {
+          targetW: this.tileW * v.widthTiles,
+          anchorY: 0.78,
+          bob: v.bob,
+          flipX: v.flipX,
+          shadowRx: this.tileW * (v.widthTiles * 0.42),
+          shadowRy: this.tileH * (v.widthTiles * 0.24),
+          shadowAlpha: 0.34,
+        });
+      }
+    }
+    for (const ped of this.worldTraffic.pedestrians) {
+      if (!ped.active) continue;
+      if (ped.wx > 31.5 && ped.wx < 63.5 && ped.wy > 16.5 && ped.wy < 45.5) continue;
+      if (ped.ix + ped.iy < -2) {
+        const base = this.isoToScreen(ped.ix, ped.iy, 0);
+        const hasAnim = Boolean(this.sprites.getAnimated(ped.sprite));
+        this.drawSpriteAnchored(ctx, ped.sprite, base.x, base.y, {
+          targetH: this.tileH * ped.heightTiles,
+          anchorY: hasAnim ? 0.96 : 0.92,
+          bob: hasAnim ? 0 : Math.abs(Math.sin(ped.walkCycle)) * 2.5,
+          flipX: ped.flipX,
+          animFrame: computeAnimFrameIndex(ped.walkCycle, 1.85, 12),
+          shadowRx: this.tileW * 0.2,
+          shadowRy: this.tileH * 0.16,
+          shadowAlpha: 0.26,
+        });
+      }
+    }
+
+    // 1b. Preserved Immediate Cairo Café Courtyard, Back Alley, North Heritage Apartments & Rooftop Props
     this.drawCairoNeighborhoodBackdrop(ctx, pal, weatherCfg, time);
 
     // Warm golden ambient glow pooling around the ahwa (stronger during Ramadan Night!)
@@ -476,44 +573,44 @@ export class IsometricAhwaRenderer {
     ctx.ellipse(centerPt.x, centerPt.y - 30, this.tileW * 3.8, this.tileH * 3.8, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // 2. Extended Cairo Street Asphalt (x = -15..23, y = 7.2 .. 11.4)
-    this.drawIsoQuad(ctx, -15, 7.2, 23, 11.4, '#2d2926', '#211e1c');
-    // Road dashed centerline running the full street
+    // 2. Preserved Café Front Boulevard Asphalt (connects seamlessly to West Ave x=-9 and East Ave x=17)
+    this.drawIsoQuad(ctx, -9.2, 7.2, 17.2, 11.4, isNight ? '#1b1c26' : '#2d2926', '#211e1c');
+    // Road dashed centerline running smoothly through café boulevard
     ctx.save();
-    ctx.strokeStyle = 'rgba(240, 210, 140, 0.36)';
+    ctx.strokeStyle = 'rgba(240, 210, 140, 0.38)';
     ctx.lineWidth = Math.max(1.8, 2.2 * Math.min(1.2, this.scale));
     ctx.setLineDash([16, 14]);
-    const roadA = this.isoToScreen(-14.5, 9.25, 0);
-    const roadB = this.isoToScreen(22.5, 9.25, 0);
+    const roadA = this.isoToScreen(-9, 9.25, 0);
+    const roadB = this.isoToScreen(17, 9.25, 0);
     ctx.beginPath();
     ctx.moveTo(roadA.x, roadA.y);
     ctx.lineTo(roadB.x, roadB.y);
     ctx.stroke();
     ctx.restore();
 
-    // Opposite Sidewalk & South Promenade across the Cairo street (y = 11.4 .. 19.0)
-    this.drawIsoQuad(ctx, -15, 11.4, 23, 19.0, '#8d7f6c', '#63584b');
-    this.drawIsoBevel(ctx, -15, 11.4, 23, 11.4, -0.18, '#5a4f43');
+    // Opposite Sidewalk & South Promenade across the Cairo street (y = 11.4 .. 17.2)
+    this.drawIsoQuad(ctx, -9.2, 11.4, 17.2, 17.2, isNight ? '#3a374b' : '#8d7f6c', '#63584b');
+    this.drawIsoBevel(ctx, -9.2, 11.4, 17.2, 11.4, -0.18, '#5a4f43');
     // Subtle paving seams along opposite promenade
     ctx.strokeStyle = 'rgba(42, 26, 16, 0.13)';
     ctx.lineWidth = 1;
-    for (let sx = -13; sx <= 21; sx += 2) {
+    for (let sx = -8; sx <= 16; sx += 2) {
       const pA = this.isoToScreen(sx, 11.4, 0);
-      const pB = this.isoToScreen(sx, 18.8, 0);
+      const pB = this.isoToScreen(sx, 17.0, 0);
       ctx.beginPath();
       ctx.moveTo(pA.x, pA.y);
       ctx.lineTo(pB.x, pB.y);
       ctx.stroke();
     }
 
-    // 3. Extended Ahwa Sidewalk (الرصيف) x = -15..23, y = 5.0 .. 7.2
-    this.drawIsoQuad(ctx, -15, 5.0, 23, 7.2, pal.sidewalk, '#756858');
+    // 3. Extended Ahwa Sidewalk (الرصيف) x = -9.2..17.2, y = 5.0 .. 7.2
+    this.drawIsoQuad(ctx, -9.2, 5.0, 17.2, 7.2, pal.sidewalk, '#756858');
     // Curb edge bevel along the full sidewalk
-    this.drawIsoBevel(ctx, -15, 7.2, 23, 7.2, 0.24, '#5e5347');
+    this.drawIsoBevel(ctx, -9.2, 7.2, 17.2, 7.2, 0.24, '#5e5347');
     // Subtle sidewalk paving seams
     ctx.strokeStyle = 'rgba(42, 26, 16, 0.14)';
     ctx.lineWidth = 1;
-    for (let sx = -13; sx <= 21; sx += 2) {
+    for (let sx = -8; sx <= 16; sx += 2) {
       const sA = this.isoToScreen(sx, 5.0, 0);
       const sB = this.isoToScreen(sx, 7.2, 0);
       ctx.beginPath();
@@ -991,11 +1088,79 @@ export class IsometricAhwaRenderer {
       });
     }
 
+    // Visible Cached World Buildings (all 16 Egyptian styles, depth-sorted with X-ray transparency!)
+    for (const b of visibleWorldBuildings) {
+      if (b.depth >= -4) {
+        drawList.push({
+          depth: b.depth,
+          draw: () =>
+            this.drawCachedWorldBuilding(
+              ctx,
+              b,
+              unlockedSet,
+              xRayTargets,
+              isNight,
+              isFestive,
+              lod
+            ),
+        });
+      }
+    }
+
+    // Object-Pooled District Waypoint Traffic (avenues & far boulevards outside immediate café zone)
+    for (const v of this.worldTraffic.vehicles) {
+      if (!v.active) continue;
+      if (v.wx > 31.5 && v.wx < 63.5 && v.wy > 16.5 && v.wy < 45.5) continue;
+      if (v.ix + v.iy < -2) continue;
+      drawList.push({
+        depth: v.ix + v.iy,
+        draw: () => {
+          const base = this.isoToScreen(v.ix, v.iy, 0);
+          this.drawSpriteAnchored(ctx, v.sprite, base.x, base.y, {
+            targetW: this.tileW * v.widthTiles,
+            anchorY: 0.78,
+            bob: v.bob,
+            flipX: v.flipX,
+            shadowRx: this.tileW * (v.widthTiles * 0.42),
+            shadowRy: this.tileH * (v.widthTiles * 0.24),
+            shadowAlpha: 0.34,
+          });
+        },
+      });
+    }
+
+    // Object-Pooled District Waypoint Pedestrians (scaled by LOD & graphicsQuality)
+    for (const ped of this.worldTraffic.pedestrians) {
+      if (!ped.active) continue;
+      if (ped.wx > 31.5 && ped.wx < 63.5 && ped.wy > 16.5 && ped.wy < 45.5) continue;
+      if (ped.ix + ped.iy < -2) continue;
+      drawList.push({
+        depth: ped.ix + ped.iy,
+        draw: () => {
+          const base = this.isoToScreen(ped.ix, ped.iy, 0);
+          const hasAnim = Boolean(this.sprites.getAnimated(ped.sprite));
+          this.drawSpriteAnchored(ctx, ped.sprite, base.x, base.y, {
+            targetH: this.tileH * ped.heightTiles,
+            anchorY: hasAnim ? 0.96 : 0.92,
+            bob: hasAnim ? 0 : Math.abs(Math.sin(ped.walkCycle)) * 2.5,
+            flipX: ped.flipX,
+            animFrame: computeAnimFrameIndex(ped.walkCycle, 1.85, 12),
+            shadowRx: this.tileW * 0.2,
+            shadowRy: this.tileH * 0.16,
+            shadowAlpha: 0.26,
+          });
+        },
+      });
+    }
+
     // Sort back-to-front by isometric depth
     drawList.sort((a, b) => a.depth - b.depth);
     for (const item of drawList) {
       item.draw();
     }
+
+    // 7b. Locked-block atmospheric mist & interactive Block License badges + Unlocked Landmark pins
+    this.drawWorldBlockOverlays(ctx, world, unlockedSet, isNight, lod, showInteractiveTags);
 
     // 8. Ceiling Fan overhead (subtle translucent shadow + spinning brass blades)
     this.drawCeilingFan(ctx, 3.4, 2.7, time);
@@ -1670,17 +1835,17 @@ export class IsometricAhwaRenderer {
     const alleyFill = isNight ? '#2a283c' : '#735f4a';
     const courtyardStroke = isNight ? 'rgba(180, 195, 220, 0.08)' : 'rgba(235, 206, 162, 0.12)';
 
-    // Broad Cairo neighborhood stone ground extending far behind and around the café
-    this.drawIsoQuad(ctx, -15, -11, 23, 19, groundFill);
+    // Broad Cairo neighborhood stone ground for the preserved central café block (stops cleanly at West/East avenues!)
+    this.drawIsoQuad(ctx, -9.2, -10.5, 17.2, 17.2, groundFill);
 
     // Warm cobblestone Back Alley ("حارة السطوح") separating the café from north Cairo apartments
-    this.drawIsoQuad(ctx, -15, -4.4, 23, -1.6, alleyFill, isNight ? '#3c3650' : '#8f775c');
+    this.drawIsoQuad(ctx, -9.2, -4.4, 17.2, -1.6, alleyFill, isNight ? '#3c3650' : '#8f775c');
 
     // Subtle stone paving grid lines on the neighborhood ground
     ctx.save();
     ctx.strokeStyle = courtyardStroke;
     ctx.lineWidth = 1;
-    for (let gx = -12; gx <= 20; gx += 2) {
+    for (let gx = -8; gx <= 16; gx += 2) {
       const a = this.isoToScreen(gx, -10, 0);
       const b = this.isoToScreen(gx, 5, 0);
       ctx.beginPath();
@@ -1689,8 +1854,8 @@ export class IsometricAhwaRenderer {
       ctx.stroke();
     }
     for (let gy = -10; gy <= 4; gy += 2) {
-      const a = this.isoToScreen(-12, gy, 0);
-      const b = this.isoToScreen(20, gy, 0);
+      const a = this.isoToScreen(-9, gy, 0);
+      const b = this.isoToScreen(17, gy, 0);
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
@@ -2608,8 +2773,10 @@ export class IsometricAhwaRenderer {
             }
           );
         }
+        const isUrgentLabel = opts.labelColor === '#f87171';
         if (
           opts.label &&
+          shouldShowEntityLabels(this.currentZoom, isUrgentLabel) &&
           base.x >= 12 &&
           base.x <= this.lastWidth - 12 &&
           base.y >= 12 &&
@@ -2748,8 +2915,10 @@ export class IsometricAhwaRenderer {
 
     ctx.restore();
 
+    const isFallbackUrgent = opts.labelColor === '#f87171';
     if (
       opts.label &&
+      shouldShowEntityLabels(this.currentZoom, isFallbackUrgent) &&
       base.x >= 12 &&
       base.x <= this.lastWidth - 12 &&
       base.y >= 12 &&
@@ -2779,6 +2948,10 @@ export class IsometricAhwaRenderer {
     isWarning: boolean,
     time: number
   ) {
+    // LOD gating: hide routine NPC chat tags when zoomed far out; always keep warning alerts visible
+    if (!shouldShowEntityLabels(this.currentZoom, isWarning)) {
+      return;
+    }
     // Only queue NPC tag when the NPC is actually visible within the camera viewport
     if (x < 12 || x > this.lastWidth - 12 || y < 12 || y > this.lastHeight - 12) {
       return;
@@ -2834,19 +3007,21 @@ export class IsometricAhwaRenderer {
       }
     }
 
-    // Car prestige label queued through collision resolver so it never overlaps NPCs!
-    const lp = this.isoToScreen(ix + 0.1, iy + 0.72, 0);
-    this.pendingOverlays.push({
-      kind: 'label',
-      id: `car_lbl_${carId}`,
-      x: lp.x,
-      y: lp.y + 12,
-      text: carName,
-      color: '#fde68a',
-      fontSize: 10.5,
-      priority: 36,
-      allowHide: true,
-    });
+    // Car prestige label queued through collision resolver (hidden at far zoom LOD)
+    if (shouldShowEntityLabels(this.currentZoom, false)) {
+      const lp = this.isoToScreen(ix + 0.1, iy + 0.72, 0);
+      this.pendingOverlays.push({
+        kind: 'label',
+        id: `car_lbl_${carId}`,
+        x: lp.x,
+        y: lp.y + 12,
+        text: carName,
+        color: '#fde68a',
+        fontSize: 10.5,
+        priority: 36,
+        allowHide: true,
+      });
+    }
   }
 
   private drawCeilingFan(ctx: CanvasRenderingContext2D, ix: number, iy: number, time: number) {
@@ -3249,4 +3424,259 @@ export class IsometricAhwaRenderer {
       }
     }
   }
+
+  private drawVisibleWorldGroundChunks(
+    ctx: CanvasRenderingContext2D,
+    world: DistrictWorld,
+    visibleChunks: { cx: number; cy: number; index: number }[],
+    isNight: boolean,
+    unlockedKey: string,
+    unlockedSet: ReadonlySet<string>
+  ) {
+    this.chunkGroundCache.beginFrame();
+    for (const chunk of visibleChunks) {
+      const cached = this.chunkGroundCache.getChunkCanvas(
+        world,
+        chunk.cx,
+        chunk.cy,
+        isNight,
+        unlockedKey,
+        unlockedSet
+      );
+      const topIso = worldToCafeIso(chunk.cx * WORLD_CHUNK_SIZE, chunk.cy * WORLD_CHUNK_SIZE);
+      if (!cached) {
+        this.drawIsoQuad(
+          ctx,
+          topIso.ix,
+          topIso.iy,
+          topIso.ix + WORLD_CHUNK_SIZE,
+          topIso.iy + WORLD_CHUNK_SIZE,
+          isNight ? '#212233' : world.theme.groundColor
+        );
+        continue;
+      }
+      const topScreen = this.isoToScreen(topIso.ix, topIso.iy, 0);
+      const scale = this.tileW / cached.baseTileW;
+      const drawX = topScreen.x - cached.originX * scale;
+      const drawY = topScreen.y - cached.originY * scale;
+      ctx.drawImage(cached.canvas, drawX, drawY, cached.width * scale, cached.height * scale);
+    }
+  }
+
+  private collectVisibleWorldBuildings(
+    world: DistrictWorld,
+    visibleChunks: { cx: number; cy: number; index: number }[]
+  ): WorldBuildingInstance[] {
+    const collected: WorldBuildingInstance[] = [];
+    for (const chunk of visibleChunks) {
+      const list = world.buildingsByChunk[chunk.index];
+      if (!list || list.length === 0) continue;
+      for (const b of list) {
+        collected.push(b);
+      }
+    }
+    collected.sort((a, b) => a.depth - b.depth);
+    return collected;
+  }
+
+  private buildXRayTargets(
+    state: PersistentGameState,
+    runtime: SimRuntime,
+    buildOverlay?: BuildModeRenderOverlay
+  ): XRayTarget[] {
+    const targets: XRayTarget[] = [{ ix: 3.5, iy: 3.0, radiusIso: 3.6 }];
+    if (state.celebrities?.activeVisit) {
+      targets.push({ ix: 5.35, iy: 5.15, radiusIso: 1.8 });
+    }
+    if (buildOverlay?.active && buildOverlay.selectedItemId) {
+      const layout = getActiveBranchLayout(state);
+      const item = layout.items.find((it) => it.id === buildOverlay.selectedItemId);
+      if (item) {
+        targets.push({ ix: item.ix, iy: item.iy, radiusIso: 1.8 });
+      }
+    }
+    for (const c of runtime.customers) {
+      if (c.status === 'mistake') {
+        targets.push({ ix: c.x, iy: c.y, radiusIso: 1.4 });
+      }
+    }
+    return targets;
+  }
+
+  private drawCachedWorldBuilding(
+    ctx: CanvasRenderingContext2D,
+    building: WorldBuildingInstance,
+    unlockedSet: ReadonlySet<string>,
+    xRayTargets: readonly XRayTarget[],
+    isNight: boolean,
+    isFestive: boolean,
+    lod: LodLevel
+  ) {
+    const sprite = this.buildingSprites.getSprite(building, isNight, isFestive, lod);
+    if (!sprite) return;
+
+    const scale = this.tileW / sprite.baseTileW;
+    const drawW = sprite.width * scale;
+    const drawH = sprite.height * scale;
+    const topScreen = this.isoToScreen(building.ix, building.iy, 0);
+    const drawX = topScreen.x - sprite.originX * scale;
+    const drawY = topScreen.y - sprite.originY * scale;
+
+    // Fast screen frustum culling
+    if (
+      drawX > this.lastWidth + 48 ||
+      drawX + drawW < -48 ||
+      drawY > this.lastHeight + 48 ||
+      drawY + drawH < -48
+    ) {
+      return;
+    }
+
+    const xRayAlpha = computeBuildingXRayAlpha(building, xRayTargets);
+    const isLocked = !unlockedSet.has(building.blockId);
+    const alpha = isLocked ? Math.min(xRayAlpha, 0.72) : xRayAlpha;
+
+    if (alpha < 0.99) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(sprite.canvas, drawX, drawY, drawW, drawH);
+      ctx.restore();
+    } else {
+      ctx.drawImage(sprite.canvas, drawX, drawY, drawW, drawH);
+    }
+  }
+
+  private drawWorldBlockOverlays(
+    ctx: CanvasRenderingContext2D,
+    world: DistrictWorld,
+    unlockedSet: ReadonlySet<string>,
+    isNight: boolean,
+    lod: LodLevel,
+    showInteractiveTags: boolean
+  ) {
+    for (const block of world.blocks) {
+      const isUnlocked = unlockedSet.has(block.id);
+      const centerPt = this.isoToScreen(block.centerIx, block.centerIy, 0.4);
+      const onScreen =
+        centerPt.x >= -140 &&
+        centerPt.x <= this.lastWidth + 140 &&
+        centerPt.y >= -100 &&
+        centerPt.y <= this.lastHeight + 100;
+
+      if (!isUnlocked) {
+        // Light atmospheric fog veil over locked blocks
+        const p0 = this.isoToScreen(block.x1 - world.cafeOriginWx, block.y1 - world.cafeOriginWy);
+        const p1 = this.isoToScreen(block.x2 - world.cafeOriginWx, block.y1 - world.cafeOriginWy);
+        const p2 = this.isoToScreen(block.x2 - world.cafeOriginWx, block.y2 - world.cafeOriginWy);
+        const p3 = this.isoToScreen(block.x1 - world.cafeOriginWx, block.y2 - world.cafeOriginWy);
+
+        const minX = Math.min(p0.x, p1.x, p2.x, p3.x);
+        const maxX = Math.max(p0.x, p1.x, p2.x, p3.x);
+        const minY = Math.min(p0.y, p1.y, p2.y, p3.y);
+        const maxY = Math.max(p0.y, p1.y, p2.y, p3.y);
+        if (maxX < -40 || minX > this.lastWidth + 40 || maxY < -40 || minY > this.lastHeight + 40) {
+          continue;
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.lineTo(p3.x, p3.y);
+        ctx.closePath();
+        ctx.fillStyle = isNight ? 'rgba(18, 24, 42, 0.42)' : 'rgba(228, 214, 192, 0.34)';
+        ctx.fill();
+        ctx.strokeStyle = isNight ? 'rgba(218, 178, 96, 0.45)' : 'rgba(180, 125, 42, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 6]);
+        ctx.stroke();
+        ctx.restore();
+
+        // Interactive Lock Badge in block center (clickable to open رخصة منطقة modal)
+        if (
+          showInteractiveTags &&
+          centerPt.x >= 28 &&
+          centerPt.x <= this.lastWidth - 28 &&
+          centerPt.y >= 64 &&
+          centerPt.y <= this.lastHeight - 64
+        ) {
+          const lmSpec = block.landmarkType !== 'none' ? LANDMARK_SPECS[block.landmarkType] : null;
+          const title = lmSpec ? `🔒 ${lmSpec.icon} ${block.nameAr}` : `🔒 ${block.nameAr}`;
+          const sub = `رخصة ${block.unlockRequirement.licenseCost.toLocaleString('ar-EG')} ج`;
+          const showSub = lod !== 'far';
+
+          ctx.save();
+          ctx.font = '700 11.5px Cairo, sans-serif';
+          const tw = Math.ceil(ctx.measureText(title).width);
+          const boxW = Math.max(118, tw + 24);
+          const boxH = showSub ? 40 : 26;
+
+          ctx.fillStyle = 'rgba(26, 17, 11, 0.9)';
+          ctx.strokeStyle = 'rgba(224, 170, 66, 0.82)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(centerPt.x - boxW * 0.5, centerPt.y - boxH * 0.5, boxW, boxH, 9);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#fef3c7';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(title, centerPt.x, showSub ? centerPt.y - 7 : centerPt.y + 0.5, boxW - 14);
+
+          if (showSub) {
+            ctx.font = '600 10px Cairo, sans-serif';
+            ctx.fillStyle = '#facc15';
+            ctx.fillText(sub, centerPt.x, centerPt.y + 10, boxW - 14);
+          }
+          ctx.restore();
+
+          this.hitTargets.push({
+            kind: 'locked_block',
+            id: block.id,
+            x: centerPt.x,
+            y: centerPt.y,
+            radius: Math.max(46, boxW * 0.45),
+          });
+        }
+      } else if (
+        onScreen &&
+        block.landmarkType !== 'none' &&
+        block.landmarkWx !== null &&
+        block.landmarkWy !== null
+      ) {
+        // Unlocked Landmark pin (subtle warm gold badge)
+        const lmIso = worldToCafeIso(block.landmarkWx, block.landmarkWy);
+        const lmPt = this.isoToScreen(lmIso.ix, lmIso.iy, 3.4);
+        if (
+          lmPt.x >= 36 &&
+          lmPt.x <= this.lastWidth - 36 &&
+          lmPt.y >= 64 &&
+          lmPt.y <= this.lastHeight - 64
+        ) {
+          const spec = LANDMARK_SPECS[block.landmarkType];
+          const label = `${spec.icon} ${block.landmarkNameAr ?? spec.titleAr}`;
+          ctx.save();
+          ctx.font = '700 11px Cairo, sans-serif';
+          const tw = Math.ceil(ctx.measureText(label).width);
+          const boxW = tw + 18;
+          const boxH = 24;
+          ctx.fillStyle = 'rgba(30, 44, 34, 0.88)';
+          ctx.strokeStyle = 'rgba(134, 239, 172, 0.72)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(lmPt.x - boxW * 0.5, lmPt.y - boxH * 0.5, boxW, boxH, 8);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#ecfdf5';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, lmPt.x, lmPt.y + 0.5);
+          ctx.restore();
+        }
+      }
+    }
+  }
 }
+

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   clampCamera,
   createDefaultCamera,
+  focusCameraOnIso,
   MAX_CAMERA_ZOOM,
   MIN_CAMERA_ZOOM,
   panCamera,
@@ -10,15 +11,25 @@ import {
   zoomCameraAtPoint,
 } from './camera';
 
-test('camera pans smoothly within world bounds and clamps extreme drags', () => {
+test('camera pans smoothly within expanded 96x64 world bounds and clamps extreme drags', () => {
   const cam = createDefaultCamera();
   const moved = panCamera(cam, 90, -60, 390, 844, 110, 55);
   assert.equal(moved.panX, 90);
   assert.equal(moved.panY, -60);
 
   const clamped = panCamera(cam, 99999, -99999, 390, 844, 110, 55);
-  assert.ok(clamped.panX < 2000 && clamped.panX > 150, 'panX should clamp cleanly to street bounds');
-  assert.ok(clamped.panY > -2000 && clamped.panY < -140, 'panY should clamp cleanly to street bounds');
+  assert.ok(clamped.panX < 10000 && clamped.panX > 1000, 'panX should clamp cleanly to 96x64 world bounds');
+  assert.ok(clamped.panY > -10000 && clamped.panY < -500, 'panY should clamp cleanly to 96x64 world bounds');
+});
+
+test('focusCameraOnIso centers camera cleanly on cafe origin or distant district block', () => {
+  const cafeCam = focusCameraOnIso(3.5, 3.6, 1, 1280, 720, 100, 50);
+  assert.equal(cafeCam.panX, 0);
+  assert.equal(cafeCam.panY, 0);
+
+  const eastBlockCam = focusCameraOnIso(30, 0, 0.75, 1280, 720, 100, 50);
+  assert.ok(eastBlockCam.panX < -500, 'focusing east block shifts panX negative');
+  assert.equal(eastBlockCam.zoom, 0.75);
 });
 
 test('camera zoom clamps to min/max bounds and preserves focal anchor', () => {

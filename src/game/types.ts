@@ -615,6 +615,11 @@ export interface PersistentGameState {
   inventory: InventoryState;
   research: ResearchState;
   specializations: BranchSpecializationsState;
+  worldMap: WorldMapState;
+}
+
+export interface WorldMapState {
+  unlockedBlocksByBranch: Record<BranchId, string[]>;
 }
 
 export type RawMaterialId =

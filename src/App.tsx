@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AdRewardModal } from './components/AdRewardModal';
 import { AhwaCanvas } from './components/AhwaCanvas';
 import { AntiquesAlbumModal } from './components/AntiquesAlbumModal';
+import { BlockUnlockModal } from './components/BlockUnlockModal';
 import { BottomDock, type ActivePanel } from './components/BottomDock';
 import { BranchesAndCarsModal } from './components/BranchesAndCarsModal';
 import { BuildModeBar } from './components/BuildModeBar';
@@ -217,6 +218,7 @@ import {
   recordRushHourCompletion,
   type RushHourSession,
 } from './game/secretKitchen';
+import { getDistrictWorld, unlockWorldBlock } from './game/worldMap';
 import type {
   AdPlacementId,
   AntiqueCrateId,
@@ -321,6 +323,7 @@ export default function App() {
   const [dailyAdsWatched, setDailyAdsWatched] = useState<number>(() =>
     getDailyAdsWatchedToday()
   );
+  const [selectedLockedBlockId, setSelectedLockedBlockId] = useState<string | null>(null);
 
   const toastTimerRef = useRef<number | null>(null);
   const hintTimerRef = useRef<number | null>(null);
@@ -2636,12 +2639,16 @@ export default function App() {
           activeStoryboard !== null ||
           celebrityVisitOpen ||
           economicEventModalOpen ||
-          pendingAdRequest !== null
+          pendingAdRequest !== null ||
+          selectedLockedBlockId !== null
         }
         onHudSync={syncHud}
         onNpcClick={handleNpcCanvasClick}
         onPetClick={handlePetClick}
         onCelebrityClick={handleCelebrityCanvasClick}
+        onLockedBlockClick={(blockId) => {
+          setSelectedLockedBlockId(blockId);
+        }}
       />
 
       {/* Title Screen Overlay */}
@@ -3415,6 +3422,34 @@ export default function App() {
         onExportSaveText={handleExportSaveForOverlay}
         onRetryCheck={handleRetryRemoteConfig}
       />
+
+      {/* Stage 1: District Block License & Progression Unlock Modal */}
+      {selectedLockedBlockId && (
+        <BlockUnlockModal
+          state={hudState}
+          blockId={selectedLockedBlockId}
+          onUnlock={(blockId, method) => {
+            const branchId = stateRef.current.activeBranch;
+            const res = unlockWorldBlock(stateRef.current, branchId, blockId, method);
+            if (!res.ok) {
+              showToast(res.reason ?? 'مش قادر تفتح المنطقة دلوقتي.');
+              return;
+            }
+            if (res.costPaid > 0) {
+              recordExpenseInReports(res.state, res.costPaid, 'upgrade');
+            }
+            stateRef.current = res.state;
+            saveGameState(stateRef.current);
+            ahwaAudio.playCoin();
+            const blockName =
+              getDistrictWorld(branchId).blocksById[blockId]?.nameAr ?? 'المنطقة الجديدة';
+            showToast(`مبروك يا معلم! تم فتح «${blockName}» بنجاح 🗺️`);
+            setSelectedLockedBlockId(null);
+            syncHud(true);
+          }}
+          onClose={() => setSelectedLockedBlockId(null)}
+        />
+      )}
 
       {/* PWA Versioned Update Banner & Offline Mode Indicator */}
       <PwaUpdateBanner />

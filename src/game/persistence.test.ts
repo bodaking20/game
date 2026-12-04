@@ -51,7 +51,7 @@ test('migrateGameState preserves all legacy v1 fields while adding v2 story, mis
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const migrated = migrateGameState(legacyV1Save as any, 999999);
 
-  assert.equal(migrated.version, 12);
+  assert.equal(migrated.version, 13);
   assert.equal(migrated.money, 12345);
   assert.equal(migrated.totalServed, 188);
   assert.equal(migrated.reputation, 4.8);

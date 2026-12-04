@@ -4,8 +4,8 @@ export interface CameraState {
   zoom: number;
 }
 
-export const MIN_CAMERA_ZOOM = 0.52;
-export const MAX_CAMERA_ZOOM = 1.85;
+export const MIN_CAMERA_ZOOM = 0.34;
+export const MAX_CAMERA_ZOOM = 1.95;
 export const DRAG_THRESHOLD_PX = 7;
 
 export function createDefaultCamera(): CameraState {
@@ -21,6 +21,10 @@ export function clampZoom(zoom: number): number {
   return Math.max(MIN_CAMERA_ZOOM, Math.min(MAX_CAMERA_ZOOM, zoom));
 }
 
+/**
+ * Computes comfortable isometric pan limits spanning the expanded 96x64 district world
+ * (half-width ~48 tiles, half-height ~32 tiles) while keeping the map smoothly framed.
+ */
 export function getCameraPanBounds(
   viewportWidth: number,
   viewportHeight: number,
@@ -29,11 +33,11 @@ export function getCameraPanBounds(
 ): { maxPanX: number; maxPanY: number } {
   const safeW = Math.max(320, viewportWidth);
   const safeH = Math.max(320, viewportHeight);
-  // Allow gliding comfortably across the entire café, sidewalk, street, and neighboring corner shops
-  const worldSpanX = tileW * 6.2;
-  const worldSpanY = tileH * 7.0;
-  const maxPanX = Math.max(150, worldSpanX - safeW * 0.22);
-  const maxPanY = Math.max(140, worldSpanY - safeH * 0.2);
+  // 96x64 iso diamond spans ~80 tiles horizontally and ~80 tiles vertically in 2:1 projection
+  const worldSpanX = tileW * 42;
+  const worldSpanY = tileH * 42;
+  const maxPanX = Math.max(360, worldSpanX - safeW * 0.16);
+  const maxPanY = Math.max(320, worldSpanY - safeH * 0.16);
   return { maxPanX, maxPanY };
 }
 
@@ -73,6 +77,32 @@ export function panCamera(
     tileW,
     tileH
   );
+}
+
+/**
+ * Centers the camera directly on a target café-local isometric tile `(targetIx, targetIy)`
+ * (used by the interactive World Minimap and landmark quick-jump).
+ */
+export function focusCameraOnIso(
+  targetIx: number,
+  targetIy: number,
+  zoom: number,
+  viewportWidth: number,
+  viewportHeight: number,
+  baseTileW: number,
+  baseTileH: number
+): CameraState {
+  const clampedZoom = clampZoom(zoom);
+  const tileW = baseTileW * clampedZoom;
+  const tileH = baseTileH * clampedZoom;
+  // Matches computeIsometricProjection default anchor (ix = 3.5, iy = 3.6)
+  const focusIsoX = 3.5;
+  const focusIsoY = 3.6;
+  const dxIso = targetIx - focusIsoX;
+  const dyIso = targetIy - focusIsoY;
+  const panX = -(dxIso - dyIso) * (tileW * 0.5) || 0;
+  const panY = -(dxIso + dyIso) * (tileH * 0.5) || 0;
+  return clampCamera({ panX, panY, zoom: clampedZoom }, viewportWidth, viewportHeight, tileW, tileH);
 }
 
 /**

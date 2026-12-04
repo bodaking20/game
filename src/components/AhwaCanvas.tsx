@@ -4,6 +4,7 @@ import { ahwaAudio } from '../game/audio';
 import {
   createDefaultCamera,
   DRAG_THRESHOLD_PX,
+  focusCameraOnIso,
   panCamera,
   stepCameraInertia,
   zoomCameraAtPoint,
@@ -12,6 +13,7 @@ import {
 import { IsometricAhwaRenderer } from '../game/isometricRenderer';
 import { dispatchSabiToFixMistake, tickSimulation, type SimRuntime } from '../game/simulation';
 import type { FurnitureKind, GameScreenState, GraphicsQuality, NpcId, PersistentGameState } from '../game/types';
+import { WorldMinimap } from './WorldMinimap';
 
 interface AhwaCanvasProps {
   stateRef: React.MutableRefObject<PersistentGameState>;
@@ -29,6 +31,7 @@ interface AhwaCanvasProps {
   onNpcClick: (npcId: NpcId) => void;
   onPetClick?: (pet: 'cat' | 'birds') => void;
   onCelebrityClick?: (guestId: string) => void;
+  onLockedBlockClick?: (blockId: string) => void;
 }
 
 interface PointerPoint {
@@ -52,6 +55,7 @@ export const AhwaCanvas: React.FC<AhwaCanvasProps> = ({
   onNpcClick,
   onPetClick,
   onCelebrityClick,
+  onLockedBlockClick,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -67,6 +71,7 @@ export const AhwaCanvas: React.FC<AhwaCanvasProps> = ({
   const onNpcClickRef = useRef(onNpcClick);
   const onPetClickRef = useRef(onPetClick);
   const onCelebrityClickRef = useRef(onCelebrityClick);
+  const onLockedBlockClickRef = useRef(onLockedBlockClick);
 
   const cameraRef = useRef<CameraState>(createDefaultCamera());
   const inertiaRef = useRef<{ vx: number; vy: number }>({ vx: 0, vy: 0 });
@@ -97,6 +102,12 @@ export const AhwaCanvas: React.FC<AhwaCanvasProps> = ({
   });
 
   const [isDragging, setIsDragging] = useState(false);
+  const [minimapCam, setMinimapCam] = useState<{ ix: number; iy: number; zoom: number }>({
+    ix: 3.5,
+    iy: 3.6,
+    zoom: 1,
+  });
+  const lastMinimapSyncMsRef = useRef(0);
 
   isMobileLayoutRef.current = isMobileLayout;
   isOverlayOpenRef.current = isOverlayOpen;
@@ -109,6 +120,7 @@ export const AhwaCanvas: React.FC<AhwaCanvasProps> = ({
   onNpcClickRef.current = onNpcClick;
   onPetClickRef.current = onPetClick;
   onCelebrityClickRef.current = onCelebrityClick;
+  onLockedBlockClickRef.current = onLockedBlockClick;
 
   // Reset camera smoothly to café center whenever returning to title screen
   useEffect(() => {
@@ -118,12 +130,27 @@ export const AhwaCanvas: React.FC<AhwaCanvasProps> = ({
     }
   }, [screenState]);
 
-  const syncCameraDataset = useCallback(() => {
+  const syncCameraDataset = useCallback((forceMinimap: boolean = false) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     canvas.dataset.cameraPanX = String(Math.round(cameraRef.current.panX));
     canvas.dataset.cameraPanY = String(Math.round(cameraRef.current.panY));
     canvas.dataset.cameraZoom = cameraRef.current.zoom.toFixed(2);
+
+    const now = performance.now();
+    if (forceMinimap || now - lastMinimapSyncMsRef.current > 110) {
+      lastMinimapSyncMsRef.current = now;
+      const renderer = rendererRef.current;
+      const { w, h } = viewportSizeRef.current;
+      if (renderer) {
+        const centerIso = renderer.screenToIso(w * 0.5, h * 0.5);
+        setMinimapCam({
+          ix: centerIso.ix,
+          iy: centerIso.iy,
+          zoom: cameraRef.current.zoom,
+        });
+      }
+    }
   }, []);
 
   useEffect(() => {
@@ -472,6 +499,9 @@ export const AhwaCanvas: React.FC<AhwaCanvasProps> = ({
       } else if (hit.kind === 'celebrity') {
         ahwaAudio.playClick();
         onCelebrityClickRef.current?.(hit.id);
+      } else if (hit.kind === 'locked_block') {
+        ahwaAudio.playClick();
+        onLockedBlockClickRef.current?.(hit.id);
       }
     }
   };
@@ -494,7 +524,7 @@ export const AhwaCanvas: React.FC<AhwaCanvasProps> = ({
         metrics.baseTileW,
         metrics.baseTileH
       );
-      syncCameraDataset();
+      syncCameraDataset(true);
     },
     [syncCameraDataset]
   );
@@ -503,8 +533,31 @@ export const AhwaCanvas: React.FC<AhwaCanvasProps> = ({
     ahwaAudio.playClick();
     inertiaRef.current = { vx: 0, vy: 0 };
     cameraRef.current = createDefaultCamera();
-    syncCameraDataset();
+    syncCameraDataset(true);
   }, [syncCameraDataset]);
+
+  const handleJumpToIso = useCallback(
+    (ix: number, iy: number, targetZoom?: number) => {
+      const renderer = rendererRef.current;
+      if (!renderer) return;
+      ahwaAudio.playClick();
+      inertiaRef.current = { vx: 0, vy: 0 };
+      const { w, h } = viewportSizeRef.current;
+      const metrics = renderer.getProjectionMetrics();
+      cameraRef.current = focusCameraOnIso(
+        ix,
+        iy,
+        targetZoom ?? cameraRef.current.zoom,
+        w,
+        h,
+        metrics.baseTileW,
+        metrics.baseTileH
+      );
+      setMinimapCam({ ix, iy, zoom: cameraRef.current.zoom });
+      syncCameraDataset(true);
+    },
+    [syncCameraDataset]
+  );
 
   const btnSizeClass = isMobileLayout ? 'w-11 h-11' : 'w-10 h-10';
 
@@ -560,6 +613,19 @@ export const AhwaCanvas: React.FC<AhwaCanvasProps> = ({
             <LocateFixed className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
+      )}
+
+      {/* Interactive District Minimap (12 city blocks + landmarks + live camera reticle) */}
+      {screenState === 'playing' && !buildModeActive && !isOverlayOpen && (
+        <WorldMinimap
+          state={stateRef.current}
+          cameraIsoCenter={{ ix: minimapCam.ix, iy: minimapCam.iy }}
+          cameraZoom={minimapCam.zoom}
+          isMobileLayout={isMobileLayout}
+          onJumpToIso={handleJumpToIso}
+          onSelectLockedBlock={(blockId) => onLockedBlockClickRef.current?.(blockId)}
+          onRecenterCafe={handleRecenter}
+        />
       )}
     </div>
   );
